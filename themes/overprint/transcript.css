@@ -1,0 +1,462 @@
+/*
+ * The page beside the rail: the bands of tabs, the cover and the running head (cover.tsx), messages, steps set as a
+ * contents page, answers and their code, the phone's bar and strip.
+ */
+:root[data-theme-style="overprint"][data-theme-style] {
+	--op-stroke: linear-gradient(90deg, var(--op-you), var(--op-gold));
+
+	/* The bands of tabs: no boxes, the open tab underlined in coral and gold. */
+	[data-pane-tabs] {
+		--tab-edge: transparent;
+
+		background: var(--semantic-color-background-canvas);
+	}
+
+	[data-pane-tab]::before {
+		border-color: transparent;
+	}
+
+	[data-pane-tab][data-active] {
+		background: transparent;
+	}
+
+	[data-pane-tab][data-active] [data-pane-title] {
+		font-weight: 700;
+	}
+
+	[data-pane-tab][data-active]::after,
+	[data-coding-chip][data-active]::after {
+		content: "";
+		position: absolute;
+		inset: auto var(--op-tab-inset, 1rem) 3px;
+		block-size: 3px;
+		border-radius: 3px;
+		background: var(--op-stroke);
+		pointer-events: none;
+	}
+
+	/* A group the keys don't go to keeps its line, faint. */
+	[data-pane-tabs]:not([data-focused]) [data-pane-tab][data-active]::after {
+		opacity: 0.45;
+	}
+
+	/* A pane beside the conversation is a sheet of tinted paper. */
+	[data-pane-group]:not(:has([data-pane="transcript"])) {
+		--semantic-color-background-canvas: var(--op-surface);
+
+		background: var(--op-surface);
+	}
+
+	/* A changed file's lines are on white paper there. */
+	[data-vcs-file] {
+		--semantic-color-background-canvas: var(--op-paper);
+
+		background: var(--op-paper);
+	}
+
+	/* The phone's strip of tabs, drawn alike. */
+	[data-coding-strip] {
+		background: var(--op-paper);
+	}
+
+	[data-coding-strip]::after {
+		border-color: transparent;
+	}
+
+	[data-coding-chip] {
+		--op-tab-inset: 0.5rem;
+
+		position: relative;
+		border-color: transparent;
+	}
+
+	[data-coding-chip][data-active] {
+		background: transparent;
+		font-weight: 700;
+	}
+
+	[data-coding-chip]::before {
+		border-color: transparent;
+	}
+
+	[data-coding-chip] button::after {
+		content: none;
+	}
+
+	/* The phone's bar: the session in the serif, and no line under it. */
+	[data-title-bar][data-top-bar="phone"] {
+		border-color: transparent;
+		background: var(--op-paper);
+	}
+
+	[data-title-bar-title] h1 {
+		font-family: var(--op-serif);
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+
+	/* While the cover says the session's name, the bar says only where it is. Both stay for a screen reader. */
+	[data-title-bar-title]:has([data-coding-title="session"]) > :has(> h1) {
+		transition:
+			opacity 0.2s,
+			transform 0.2s;
+	}
+
+	&[data-pi-theme-op-cover]
+		[data-title-bar-title]:has([data-title-bar-subtitle]):has([data-coding-title="session"])
+		> :has(> h1) {
+		opacity: 0;
+		transform: translateY(5px);
+	}
+
+	/* The cover. */
+	[data-op-transcript] {
+		display: contents;
+	}
+
+	[data-row-key="edge"]:has(> [data-op-cover]) > [data-transcript-edge] {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	[data-row-key="edge"]:has(> [data-op-cover]) {
+		position: relative;
+		padding-block: 0;
+	}
+
+	[data-op-cover] {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		box-sizing: border-box;
+		min-block-size: 184px;
+		padding: 0 200px 26px 0;
+		user-select: text;
+	}
+
+	[data-op-title] {
+		display: -webkit-box;
+		margin: 0;
+		overflow: hidden;
+		color: var(--op-ink);
+		font: 700 2.5rem / 1.05 var(--op-serif);
+		letter-spacing: -0.028em;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 4;
+		line-clamp: 4;
+		padding-block-end: 0.08em;
+	}
+
+	[data-op-cover] > p {
+		margin: 0.65rem 0 0;
+		color: var(--op-ink-2);
+		font: var(--semantic-typography-ui-secondary);
+	}
+
+	[data-op-art] {
+		--d: 142px;
+		--off: 62px;
+
+		position: absolute;
+		inset: 2px -22px auto auto;
+		inline-size: calc(var(--d) + var(--off));
+		block-size: var(--d);
+		direction: ltr;
+	}
+
+	[data-op-art] i {
+		position: absolute;
+		inset: 0 auto auto 0;
+		inline-size: var(--d);
+		block-size: var(--d);
+		border-radius: 50%;
+	}
+
+	[data-op-art] > :nth-child(1) {
+		background: linear-gradient(200deg, var(--op-you-2), var(--op-you) 78%);
+	}
+
+	[data-op-art] > :nth-child(2) {
+		translate: var(--off) 0;
+		background: linear-gradient(200deg, var(--op-pi), var(--op-pi-2));
+		mask: url("./halftone.svg") 0 -90px / 10px 300px repeat-x;
+	}
+
+	[data-op-art] > :nth-child(3) {
+		overflow: hidden;
+	}
+
+	[data-op-art] > :nth-child(3) > i {
+		translate: var(--off) 0;
+		background: var(--op-lens);
+	}
+
+	/* The running head: the title over the list's top edge once the cover has gone up. A phone's bar has it. */
+	[data-op-head] {
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: 1;
+		container: none;
+		display: none;
+		block-size: 46px;
+		background: linear-gradient(var(--semantic-color-background-canvas) 72%, transparent);
+		pointer-events: none;
+		transition:
+			opacity 0.2s,
+			visibility 0.2s;
+	}
+
+	[data-op-head] > div {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		box-sizing: border-box;
+		inline-size: 100%;
+		max-inline-size: calc(var(--semantic-dimension-size-max-width-content-medium) + 4rem);
+		margin-inline: auto;
+		padding: 5px 2rem 0;
+		white-space: nowrap;
+	}
+
+	[data-op-head] :is(span, strong) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		transition: translate 0.2s;
+	}
+
+	[data-op-head] span {
+		flex: none;
+		max-inline-size: 40%;
+		color: var(--op-ink-2);
+		font: var(--semantic-typography-ui-secondary);
+	}
+
+	[data-op-head] strong {
+		color: var(--op-ink);
+		font: 700 0.97rem / 1.35 var(--op-serif);
+	}
+
+	[data-op-head="hidden"] {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	[data-op-head="hidden"] strong {
+		translate: 0 5px;
+	}
+
+	@media (width >= 48rem) {
+		[data-op-head] {
+			display: block;
+		}
+	}
+
+	/* With the rail collapsed, Pi's own bar names the session. */
+	&:has([data-coding-sidebar][data-collapsed]) [data-op-head] {
+		display: none;
+	}
+
+	@container (inline-size <= 42rem) {
+		[data-op-head] > div {
+			padding-inline: 0.75rem;
+		}
+
+		[data-op-cover] {
+			min-block-size: 128px;
+			padding: 0 118px 22px 0;
+		}
+
+		[data-op-title] {
+			font-size: 1.8rem;
+		}
+
+		[data-op-art] {
+			--d: 98px;
+			--off: 44px;
+
+			inset: 0 -44px auto auto;
+		}
+	}
+
+	/* The person's message: coral running into gold, one corner toward its writer. */
+	[data-transcript-user="own"] {
+		--op-msg-ink: light-dark(#25102e, #fffaf5);
+	}
+
+	[data-transcript-user="own"] > [class*="message-module_bubble"] {
+		--semantic-color-text-primary: var(--op-msg-ink);
+		--semantic-color-text-secondary: var(--op-msg-ink);
+		--semantic-color-icon-primary: var(--op-msg-ink);
+		--semantic-color-icon-secondary: var(--op-msg-ink);
+		--semantic-color-text-link: var(--op-msg-ink);
+		--semantic-color-background-fill-secondary: light-dark(rgb(255 255 255 / 0.45), rgb(37 16 46 / 0.35));
+		--semantic-color-background-fill-secondary-hover: light-dark(rgb(255 255 255 / 0.6), rgb(37 16 46 / 0.5));
+
+		border-radius: 18px 18px 3px;
+		background: linear-gradient(
+			100deg,
+			light-dark(#ff8468, #a93520),
+			light-dark(#ffa455, #b84a1b) 62%,
+			light-dark(#ffc04a, #a85c10)
+		);
+		color: var(--op-msg-ink);
+	}
+
+	[data-transcript-user="own"] time {
+		color: var(--op-msg-ink);
+		opacity: 0.8;
+	}
+
+	[data-transcript-user]:not([data-transcript-user="own"]) > [class*="message-module_bubble"] {
+		border-radius: 18px 18px 18px 3px;
+	}
+
+	/* A run of steps: its words, dots across to its time, as a contents page. */
+	:is([data-transcript-activity], [data-transcript-step-row]) > :not([data-transcript-working], [aria-hidden]) {
+		background:
+			radial-gradient(
+				circle at 1.5px 1.5px,
+				color-mix(in srgb, var(--op-ink-2) 60%, transparent) 1px,
+				transparent 1.3px
+			)
+			0 calc(50% + 5px) / 7px 3px repeat-x;
+	}
+
+	:is([data-transcript-activity], [data-transcript-step-row]) [data-semantic]:not([class*="rows_extra"]) {
+		inline-size: fit-content;
+		max-inline-size: 100%;
+		padding-inline-end: 0.5rem;
+		background: var(--semantic-color-background-canvas);
+	}
+
+	/* The discs say it runs: the words stand still, as their paper covers the dots. */
+	[data-transcript-activity] [data-semantic][data-current] {
+		animation: none;
+	}
+
+	:is([data-transcript-activity], [data-transcript-step-row]):hover::before {
+		background: transparent;
+	}
+
+	:is([data-transcript-activity], [data-transcript-step-row]):is(:hover, [aria-expanded="true"])
+		> :not([data-transcript-working], [aria-hidden]) {
+		background: var(--op-stroke) 0 calc(50% + 5px) / 100% 2px no-repeat;
+	}
+
+	:is([data-transcript-activity], [data-transcript-step-row])[aria-expanded="true"]::before {
+		background: transparent;
+	}
+
+	:is([data-transcript-activity], [data-transcript-step-row], [data-step]) [class*="rows_verb"] {
+		color: var(--op-ink);
+		font-family: var(--op-serif);
+		font-size: 0.94rem;
+		font-weight: 700;
+	}
+
+	[data-transcript-working] > span {
+		--d: 15px;
+		--off: 9px;
+	}
+
+	/* At the detail level "Every step" each call is a row: set close, as lines of one page. */
+	[data-row-key]:has(> * > [data-transcript-step-row]) {
+		padding-block: 0;
+	}
+
+	@media not (pointer: coarse) {
+		[data-row-key] > :has(> [data-transcript-step-row]) {
+			--semantic-dimension-size-large: 2rem;
+		}
+	}
+
+	[data-transcript-step-row] :is(bdi, code) {
+		color: var(--op-ink);
+		font-family: var(--semantic-font-family-code);
+		font-size: 0.8125rem;
+	}
+
+	/* The steps' own view: the same page, each step a line of it. */
+	[data-step] {
+		padding-block-end: 0;
+	}
+
+	[data-step]::before {
+		content: none;
+	}
+
+	[data-step] > h3 {
+		font-family: inherit;
+		letter-spacing: 0;
+	}
+
+	[data-step] > h3 > button > span:first-child > span:first-child {
+		position: relative;
+	}
+
+	[data-step] > h3 > button > span:first-child > span:first-child::after {
+		content: "";
+		display: inline-block;
+		inline-size: 100%;
+		block-size: 3px;
+		margin-inline: 0.5rem -100%;
+		vertical-align: 1px;
+		background:
+			radial-gradient(
+				circle at 1.5px 1.5px,
+				color-mix(in srgb, var(--op-ink-2) 60%, transparent) 1px,
+				transparent 1.3px
+			)
+			0 0 / 7px 3px repeat-x;
+	}
+
+	/* Answers: headings in the serif, code on a plum block in both schemes. */
+	[data-transcript-markdown] :is(h1, h2, h3, h4) {
+		font-family: var(--op-serif);
+		font-weight: 700;
+		letter-spacing: -0.018em;
+	}
+
+	[data-transcript-markdown] :is(h1, h2, h3) {
+		font-size: 1.4375rem;
+		line-height: 1.2;
+	}
+
+	[data-transcript-markdown] a {
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	[data-transcript-markdown] [data-code-snippet][data-variant="block"] {
+		/* The inks' dark set, whatever the page's: they are `light-dark()`, read where they are used. */
+		color-scheme: dark;
+		--semantic-color-background-canvas: var(--op-block-paper);
+		--semantic-color-background-fill-secondary: var(--op-block-paper);
+
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--op-block-line);
+		color: var(--op-ink);
+	}
+
+	/* Code beside the conversation (a step's input, a diff) is on paper, ruled off. */
+	[data-code-snippet][data-variant="block"] {
+		--semantic-color-background-fill-secondary: var(--op-paper);
+
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--op-line);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-op-head],
+		[data-op-head] :is(span, strong),
+		[data-title-bar-title] > :has(> h1) {
+			transition: none;
+		}
+	}
+}

@@ -1,0 +1,325 @@
+/*
+ * The rail: a gold sheet turning coral through halftone dots, in the desktop's sidebar and the phone's drawer. The open
+ * session is the page showing through it. Its rows are Pi's, inside this theme's `[data-op-row]` (rail.tsx).
+ */
+:root[data-theme-style="overprint"][data-theme-style] {
+	:is([data-coding-sidebar], [data-coding-drawer-kept]) {
+		--op-rail-ink: light-dark(#25102e, #fff3ea);
+		--op-rail-ink-2: light-dark(#4a2610, #ffe6de);
+		--op-rail-hover: light-dark(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.1));
+		--op-rail-press: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.17));
+
+		--semantic-color-text-primary: var(--op-rail-ink);
+		--semantic-color-text-secondary: var(--op-rail-ink-2);
+		--semantic-color-icon-primary: var(--op-rail-ink);
+		--semantic-color-icon-secondary: var(--op-rail-ink);
+		--semantic-color-icon-information: light-dark(#2a3bdb, #a3aeff);
+		--semantic-color-text-negative: light-dark(#a01c05, #ffb8a6);
+		--semantic-color-icon-negative: light-dark(#a01c05, #ffb8a6);
+		/* What Pi mixes its quiet text with: the sheet's own colour, not the page's. */
+		--semantic-color-background-canvas: light-dark(#ffbb33, #561a45);
+		--semantic-color-background-fill-ghost-hover: var(--op-rail-hover);
+		--semantic-color-background-fill-ghost-active: var(--op-rail-press);
+		--semantic-color-background-fill-ghost-neutral-hover: var(--op-rail-hover);
+		--semantic-color-background-fill-ghost-neutral-active: var(--op-rail-press);
+		--semantic-color-border-secondary: transparent;
+		--semantic-color-border-edge: transparent;
+		--semantic-color-focus-halo: light-dark(rgb(37 16 46 / 0.7), rgb(255 243 234 / 0.8));
+		--semantic-color-focus-ring: var(--op-rail-ink);
+
+		isolation: isolate;
+		border: 0;
+		background: linear-gradient(
+			176deg,
+			light-dark(#ffce47, #391645) 0%,
+			light-dark(#ffbb33, #561a45) 50%,
+			light-dark(#ff9d45, #87293a) 100%
+		);
+		color: var(--op-rail-ink);
+	}
+
+	[data-coding-sidebar] {
+		position: relative;
+	}
+
+	:is([data-coding-sidebar], [data-coding-drawer-kept])::after {
+		content: "";
+		position: absolute;
+		inset: auto 0 0;
+		z-index: -1;
+		block-size: 300px;
+		border: 0;
+		background: light-dark(#ff7857, #bb421f);
+		mask: url("./halftone.svg") 0 100% / 10px 300px repeat-x;
+		pointer-events: none;
+	}
+
+	/* The rail meets the page with no line; the grip shows while used. */
+	[data-coding-splitter]:not(:hover, :focus-visible) {
+		background: transparent;
+	}
+
+	/* The rows fade at the list's end into the sheet, not into a flat colour. */
+	:is([data-coding-sidebar], [data-coding-drawer-kept]) [data-overflow-y-end]::after {
+		background: none;
+	}
+
+	/* New: a plum plate, gold in the dark. */
+	[data-coding-rail-actions] > :has(> [data-coding-new]) {
+		--op-new: light-dark(#25102e, #ffc548);
+		--op-new-ink: light-dark(#ffffff, #25102e);
+		--semantic-color-text-secondary: var(--op-new-ink);
+		--semantic-color-icon-secondary: var(--op-new-ink);
+		--semantic-color-background-fill-ghost-hover: rgb(255 255 255 / 0.16);
+		--semantic-color-background-fill-ghost-neutral-hover: rgb(255 255 255 / 0.16);
+
+		min-block-size: 2.375rem;
+		margin-block-end: 0.25rem;
+		border-radius: 0.5rem;
+		background: var(--op-new);
+		color: var(--op-new-ink);
+	}
+
+	[data-coding-rail-actions] > :has(> [data-coding-new]):hover {
+		background: light-dark(#3d2049, #ffd57d);
+	}
+
+	[data-coding-new],
+	[data-coding-new] :is(span, svg),
+	[data-coding-new-more],
+	[data-coding-new-more] svg {
+		color: var(--op-new-ink);
+	}
+
+	[data-coding-new] {
+		font-weight: 700;
+	}
+
+	[data-coding-new]:hover {
+		background: transparent;
+	}
+
+	[data-coding-rail-actions] [data-command-menu-button] {
+		min-block-size: 2.25rem;
+		border-radius: 0.5rem;
+		color: var(--op-rail-ink);
+	}
+
+	[data-coding-sidebar] [data-coding-rail-scroll] {
+		padding-block-start: 0.5rem;
+	}
+
+	/* A project: its stamp, its name in the serif. */
+	[data-op-row] {
+		position: relative;
+	}
+
+	[data-op-row="project"] {
+		margin-block-start: 0.5rem;
+	}
+
+	[data-op-row="project"] [data-coding-row-name] {
+		font-family: var(--op-serif);
+		font-size: 1rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1.35;
+	}
+
+	[data-op-row="project"] [data-coding-row] {
+		color: var(--op-rail-ink);
+	}
+
+	[data-op-stamp] {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: calc(var(--rail-row-start) + var(--rail-depth, 0) * var(--rail-step, 0px) - 1px);
+		z-index: 1;
+		inline-size: 22px;
+		block-size: 22px;
+		margin-block-start: -11px;
+		overflow: hidden;
+		border-radius: 5px;
+		background: var(--op-paper);
+		pointer-events: none;
+	}
+
+	[data-op-stamp] i {
+		position: absolute;
+		border-radius: 50%;
+	}
+
+	/* The stamp stands where the folder was; the folder's place shows the fold's chevron on a hover or by the keyboard. */
+	[data-op-row="project"]:has([data-op-stamp]) [data-coding-fold] > span:not([aria-hidden]) {
+		visibility: hidden;
+	}
+
+	@media (hover: hover) {
+		[data-op-row="project"]:hover [data-op-stamp] {
+			opacity: 0;
+		}
+	}
+
+	[data-op-row="project"]:has([data-coding-fold]:focus-visible) [data-op-stamp] {
+		opacity: 0;
+	}
+
+	/* A touch screen has no hover, so Pi shows the chevron there always: it moves beside the stamp. */
+	@media (hover: none) {
+		[data-op-row="project"] [data-op-stamp] {
+			inset-inline-start: calc(var(--rail-row-start) + var(--rail-depth, 0) * var(--rail-step, 0px) + 22px);
+		}
+
+		[data-op-row="project"] [data-coding-row] {
+			margin-inline-start: 24px;
+		}
+	}
+
+	/* A session: its status in the projects' icon column, its time always at the end. */
+	[data-op-row="session"] {
+		--op-depth: max(var(--rail-depth, 0), 1);
+	}
+
+	[data-op-row="session"] > :first-child {
+		padding-inline-start: calc(var(--rail-row-start) + var(--op-depth) * var(--rail-step, 0px));
+	}
+
+	[data-op-row="session"] [data-coding-status] {
+		position: absolute;
+		/* Pi's grid cell for it would be its containing block. */
+		grid-area: auto;
+		inset-block: 0;
+		inset-inline-start: calc(var(--rail-row-start) + (var(--op-depth) - 1) * var(--rail-step, 0px));
+		display: grid;
+		place-items: center;
+		inline-size: 20px;
+		opacity: 1;
+	}
+
+	[data-op-row="session"] [data-coding-status]:not(:empty) + * {
+		position: static;
+		inline-size: auto;
+		block-size: auto;
+		clip-path: none;
+	}
+
+	[data-op-row="session"] [data-coding-status]:empty::before {
+		content: "";
+		box-sizing: border-box;
+		inline-size: 8px;
+		block-size: 8px;
+		border: 1.5px solid currentColor;
+		border-radius: 50%;
+		opacity: 0.5;
+	}
+
+	[data-op-row="session"] :is([data-coding-row], [data-coding-session-time]) {
+		color: var(--op-rail-ink);
+	}
+
+	[data-op-row="session"] [data-coding-session-time] {
+		color: var(--op-rail-ink-2);
+	}
+
+	[data-op-row="session"]:has([data-session-mark="unread"]) [data-coding-row-name] {
+		font-weight: 700;
+	}
+
+	:is([data-coding-sidebar], [data-coding-drawer-kept]) [data-session-mark="unread"] > span {
+		background: light-dark(#2a3bdb, #a3aeff);
+	}
+
+	[data-op-row] > :first-child {
+		border-radius: 0.5rem;
+	}
+
+	/* The open row is the page itself, cut into the rail: paper to the rail's edge, with two inner corners. */
+	[data-op-row]:has(> * [data-active]) {
+		--op-cut: 10px;
+		--semantic-color-text-primary: var(--op-ink);
+		--semantic-color-text-secondary: var(--op-ink-2);
+		--semantic-color-icon-primary: var(--op-ink);
+		--semantic-color-icon-secondary: var(--op-ink-2);
+		--semantic-color-background-canvas: var(--op-paper);
+		--semantic-color-background-fill-ghost-neutral-hover: var(--op-hover);
+		--semantic-color-background-fill-ghost-neutral-active: var(--op-press);
+
+		z-index: 1;
+		color: var(--op-ink);
+	}
+
+	[data-op-row]:has(> * [data-active])::before {
+		content: "";
+		position: absolute;
+		inset-block: calc(-1 * var(--op-cut));
+		inset-inline: 0 calc(-1 * var(--rail-inset, 0px));
+		z-index: -1;
+		background:
+			radial-gradient(circle at 0 0, transparent calc(var(--op-cut) - 0.5px), var(--op-paper) var(--op-cut)) 100% 0 /
+			var(--op-cut) var(--op-cut) no-repeat,
+			radial-gradient(circle at 0 100%, transparent calc(var(--op-cut) - 0.5px), var(--op-paper) var(--op-cut)) 100%
+			100% / var(--op-cut) var(--op-cut) no-repeat;
+		pointer-events: none;
+	}
+
+	[data-op-row]:has(> * [data-active])::after {
+		content: "";
+		position: absolute;
+		inset: 0 calc(-1 * var(--rail-inset, 0px)) 0 0;
+		z-index: -1;
+		border-start-start-radius: 0.5rem;
+		border-end-start-radius: 0.5rem;
+		background: var(--op-paper);
+		pointer-events: none;
+	}
+
+	[data-op-row]:has(> * [data-active]) > :first-child {
+		background: transparent;
+	}
+
+	[data-op-row]:has(> * [data-active]) :is([data-coding-row], [data-coding-row-name]) {
+		color: var(--op-ink);
+		font-weight: 700;
+	}
+
+	[data-op-row]:has(> * [data-active]) [data-coding-session-time] {
+		color: var(--op-ink-2);
+	}
+
+	[data-op-row]:has(> * [data-active]) [data-session-mark="unread"] > span {
+		background: var(--op-pi);
+	}
+
+	/* The foot: Home on a disc of paper. */
+	[data-coding-pi-mark] {
+		border-radius: 50%;
+		inline-size: 2.125rem;
+		block-size: 2.125rem;
+		background: var(--op-paper);
+	}
+
+	[data-coding-rail-foot] :is(button, a) {
+		border-radius: 50%;
+	}
+
+	[data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
+		padding-block-start: 0.5rem;
+	}
+
+	[data-coding-inbox-badge] {
+		background: light-dark(#2a3bdb, #a3aeff);
+		box-shadow: 0 0 0 2px light-dark(#ff7857, #bb421f);
+	}
+
+	/* Collapsed, New keeps its plate, as an icon. */
+	[data-coding-compact-top] > [data-icon-button]:first-child {
+		border-radius: 0.5rem;
+		background: light-dark(#25102e, #ffc548);
+		color: light-dark(#ffffff, #25102e);
+	}
+
+	/* The rail collapsed to icons keeps the sheet; Pi draws the tabs' band across its top there. */
+	[data-coding-sidebar][data-collapsed] > [data-coding-title-row] {
+		background: transparent;
+	}
+}

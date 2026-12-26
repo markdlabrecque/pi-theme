@@ -1,0 +1,167 @@
+/*
+ * The composer: one card with a coral-to-gold edge, its footer inside the frame (composer.tsx measures where), and Send
+ * as the two inks meeting under the arrow.
+ */
+:root[data-theme-style="overprint"][data-theme-style] {
+	[data-op-composer] {
+		display: contents;
+	}
+
+	[data-composer-field] {
+		--composer-radius: 16px;
+		--composer-border: 1.5px;
+		--op-edge-1: color-mix(in srgb, var(--op-you) 55%, var(--op-line));
+		--op-edge-2: color-mix(in srgb, var(--op-gold) 70%, var(--op-line));
+		--op-edge-3: var(--op-edge-2);
+
+		border-color: transparent;
+		background:
+			linear-gradient(var(--op-raised), var(--op-raised)) padding-box,
+			linear-gradient(95deg, var(--op-edge-1), var(--op-edge-2) 60%, var(--op-edge-3)) border-box;
+		box-shadow: var(--op-shadow);
+	}
+
+	[data-composer-field]:is(:hover, [data-pressed]):not([data-disabled]) {
+		background:
+			linear-gradient(var(--op-raised), var(--op-raised)) padding-box,
+			linear-gradient(95deg, var(--op-edge-1), var(--op-edge-2) 60%, var(--op-edge-3)) border-box;
+	}
+
+	[data-composer-field]:focus-within {
+		--op-edge-1: var(--op-you);
+		--op-edge-2: var(--op-gold);
+		--op-edge-3: var(--op-pi);
+	}
+
+	/* The footer lifted into the frame: over the row of buttons where it fits, else below them. */
+	[data-composer][data-op-footer] [data-composer-footer] {
+		position: relative;
+		z-index: 1;
+		align-items: center;
+		pointer-events: none;
+	}
+
+	[data-composer][data-op-footer] [data-composer-footer] > * {
+		pointer-events: auto;
+	}
+
+	[data-composer][data-op-footer="inline"] [data-composer-footer] {
+		--op-row: 2.375rem;
+
+		flex-wrap: nowrap;
+		justify-content: space-between;
+		box-sizing: border-box;
+		min-block-size: var(--op-row);
+		margin-block: calc(
+				-1 *
+				(var(--op-row) + var(--semantic-dimension-space-gap-small) + var(--semantic-dimension-space-padding-small))
+			)
+			var(--semantic-dimension-space-padding-small);
+		margin-inline: 0;
+		margin-left: calc(var(--op-foot-left) + 4px);
+		margin-right: calc(var(--op-foot-right) + 10px);
+	}
+
+	[data-composer][data-op-footer="inline"] [data-composer-footer] > * {
+		flex: none;
+		align-items: center;
+	}
+
+	[data-composer][data-op-footer="row"] [data-composer-field] {
+		padding-block-end: calc(var(--op-foot) + 0.75rem);
+	}
+
+	[data-composer][data-op-footer="row"] [data-composer-footer] {
+		margin-block: calc(-1 * (var(--op-foot) + var(--semantic-dimension-space-gap-small) + 0.5rem)) 0.5rem;
+		margin-inline: 0.5rem;
+	}
+
+	/* Send, and Stop in its place: the agent's disc, the person's, plum where they overlap. */
+	:is([data-composer-send], [data-composer-stop]) {
+		--op-disc: 2.375rem;
+		--op-gap: 0.75rem;
+
+		position: relative;
+		isolation: isolate;
+		flex: none;
+		inline-size: calc(var(--op-disc) + var(--op-gap));
+		block-size: var(--op-disc);
+		border-radius: var(--op-disc);
+		background: none;
+		color: #ffffff;
+		direction: ltr;
+	}
+
+	:is([data-composer-send], [data-composer-stop]):is(:hover, :active, [data-pressed]) {
+		background: none;
+	}
+
+	:is([data-composer-send], [data-composer-stop])::before,
+	:is([data-composer-send], [data-composer-stop])::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		inline-size: auto;
+		block-size: auto;
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		opacity: 1;
+		transform: none;
+		pointer-events: none;
+		transition: background-position 0.28s cubic-bezier(0.3, 1.3, 0.5, 1);
+	}
+
+	/* The blue disc under the coral one. */
+	:is([data-composer-send], [data-composer-stop])::before {
+		background:
+			radial-gradient(
+				circle closest-side,
+				light-dark(#ff9d3e, #ffae45) 0%,
+				light-dark(#f2552f, #ff6f49) calc(100% - 0.5px),
+				transparent
+			)
+			100% 0 / var(--op-disc) var(--op-disc) no-repeat,
+			radial-gradient(circle closest-side, var(--op-pi) calc(100% - 0.5px), transparent) var(--op-slide, 0) 0 /
+			var(--op-disc) var(--op-disc) no-repeat;
+	}
+
+	/* The overlap: a plum disc moving with the blue one, seen through the coral one's shape. */
+	:is([data-composer-send], [data-composer-stop])::after {
+		background:
+			radial-gradient(circle closest-side, #25102e calc(100% - 0.5px), transparent) var(--op-slide, 0) 0 /
+			var(--op-disc) var(--op-disc) no-repeat;
+		clip-path: circle(calc(var(--op-disc) / 2) at calc(100% - var(--op-disc) / 2) 50%);
+	}
+
+	:is([data-composer-send], [data-composer-stop]):hover:not([data-disabled]) {
+		--op-slide: var(--op-gap);
+	}
+
+	:is([data-composer-send], [data-composer-stop]) svg {
+		translate: calc(var(--op-gap) / 2) 0;
+		color: #ffffff;
+	}
+
+	[data-composer-send][data-disabled] {
+		opacity: 0.8;
+	}
+
+	@media (pointer: coarse) {
+		:is([data-composer-send], [data-composer-stop]) {
+			--op-disc: 2.75rem;
+		}
+
+		[data-composer][data-op-footer="inline"] [data-composer-footer] {
+			--op-row: 2.75rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is([data-composer-send], [data-composer-stop])::before,
+		:is([data-composer-send], [data-composer-stop])::after {
+			transition: none;
+		}
+	}
+}

@@ -1,4 +1,216 @@
-/* Overprint. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS"). */
+/*
+ * Overprint: three inks on paper. Coral is the person, blue the agent, gold the furniture; plum is what coral and blue
+ * print together. This file holds the inks, Pi's tokens set from them, and the page's small parts. The rail, the
+ * transcript and the composer have a file each. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS").
+ */
+/* Registered, so they are the page's scheme's even inside an answer's code, which is dark in both (transcript.css). */
+@property --op-block-paper {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #25102e;
+}
+
+@property --op-block-line {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #25102e;
+}
+
 :root[data-theme-style="overprint"][data-theme-style] {
-	--semantic-color-background-canvas: light-dark(#ffffff, #170e1d);
+	--op-block-paper: light-dark(#25102e, #0d0712);
+	--op-block-line: light-dark(#25102e, #382942);
+	--op-paper: light-dark(#ffffff, #170e1d);
+	--op-surface: light-dark(#faf6f8, #1f1427);
+	--op-raised: light-dark(#ffffff, #241830);
+	--op-ink: light-dark(#25102e, #f9f0f4);
+	--op-ink-2: light-dark(#68546f, #bba9c3);
+	--op-line: light-dark(#e8dfe9, #382942);
+	--op-hover: light-dark(rgb(37 16 46 / 0.07), rgb(249 240 244 / 0.08));
+	--op-press: light-dark(rgb(37 16 46 / 0.12), rgb(249 240 244 / 0.14));
+	--op-you: light-dark(#f0472b, #ff6a48);
+	--op-you-2: light-dark(#ff9a3d, #ffae45);
+	--op-you-text: light-dark(#bd2c10, #ff9276);
+	--op-pi: light-dark(#2a3bdb, #7080ff);
+	--op-pi-2: light-dark(#5b4df0, #9a86ff);
+	--op-pi-text: light-dark(#2a3bdb, #a3aeff);
+	--op-gold: light-dark(#ffc233, #ffc548);
+	/* Where two inks overlap. */
+	--op-lens: light-dark(#25102e, #fff3e2);
+	--op-add: light-dark(#e9ebff, #232556);
+	--op-add-ink: light-dark(#2131b8, #c3caff);
+	--op-del: light-dark(#ffece6, #48201f);
+	--op-del-ink: light-dark(#b02a10, #ffb8a6);
+	--op-shadow:
+		0 1px 2px light-dark(rgb(37 16 46 / 0.06), rgb(0 0 0 / 0.3)), 0 10px 30px -12px
+		light-dark(rgb(37 16 46 / 0.22), rgb(0 0 0 / 0.7));
+	--op-serif: var(--primitive-font-family-serif);
+
+	/* Pi's tokens. */
+	--semantic-color-background-canvas: var(--op-paper);
+	--semantic-color-background-surface: var(--op-surface);
+	--semantic-color-background-activity: var(--op-hover);
+	--semantic-color-background-backdrop: light-dark(rgb(37 16 46 / 0.3), rgb(11 6 14 / 0.55));
+	--semantic-color-background-skeleton: light-dark(#efe7ef, #2c1f37);
+	--semantic-color-background-switch: light-dark(#8c7a93, #7d6a88);
+	--semantic-color-background-fill-ghost-active: var(--op-press);
+	--semantic-color-background-fill-ghost-hover: var(--op-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--op-press);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--op-hover);
+	--semantic-color-background-fill-ghost-information-active: light-dark(
+		rgb(42 59 219 / 0.15),
+		rgb(112 128 255 / 0.24)
+	);
+	--semantic-color-background-fill-ghost-information-hover: light-dark(rgb(42 59 219 / 0.08), rgb(112 128 255 / 0.14));
+	--semantic-color-background-fill-ghost-positive-active: light-dark(rgb(42 59 219 / 0.15), rgb(112 128 255 / 0.24));
+	--semantic-color-background-fill-ghost-positive-hover: light-dark(rgb(42 59 219 / 0.08), rgb(112 128 255 / 0.14));
+	--semantic-color-background-fill-ghost-negative-active: light-dark(rgb(189 44 16 / 0.15), rgb(255 146 118 / 0.22));
+	--semantic-color-background-fill-ghost-negative-hover: light-dark(rgb(189 44 16 / 0.08), rgb(255 146 118 / 0.12));
+	--semantic-color-background-fill-inverse: var(--op-ink);
+	--semantic-color-background-fill-inverse-active: light-dark(#4b3355, #d9cdd6);
+	--semantic-color-background-fill-inverse-hover: light-dark(#3a2145, #ebe0e6);
+	--semantic-color-background-fill-primary: light-dark(#2a3bdb, #7080ff);
+	--semantic-color-background-fill-primary-active: light-dark(#1b29a8, #98a4ff);
+	--semantic-color-background-fill-primary-hover: light-dark(#2232c4, #8794ff);
+	--semantic-color-background-fill-primary-information: light-dark(#2a3bdb, #7080ff);
+	--semantic-color-background-fill-primary-information-active: light-dark(#1b29a8, #98a4ff);
+	--semantic-color-background-fill-primary-information-hover: light-dark(#2232c4, #8794ff);
+	--semantic-color-background-fill-primary-positive: light-dark(#2a3bdb, #7080ff);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#1b29a8, #98a4ff);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#2232c4, #8794ff);
+	--semantic-color-background-fill-primary-negative: light-dark(#bd2c10, #ff8568);
+	--semantic-color-background-fill-primary-negative-active: light-dark(#8f1f09, #ffab96);
+	--semantic-color-background-fill-primary-negative-hover: light-dark(#a6260d, #ff9980);
+	--semantic-color-background-fill-primary-neutral: light-dark(#68546f, #bba9c3);
+	--semantic-color-background-fill-primary-neutral-active: light-dark(#46334d, #dccfe2);
+	--semantic-color-background-fill-primary-neutral-hover: light-dark(#57435e, #ccbcd3);
+	--semantic-color-background-fill-primary-warning: light-dark(#8a5300, #ffc548);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#5f3900, #ffdc90);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#754600, #ffd170);
+	--semantic-color-background-fill-secondary: light-dark(#f5eef5, #291c34);
+	--semantic-color-background-fill-secondary-active: light-dark(#e5d9e6, #3b2b48);
+	--semantic-color-background-fill-secondary-hover: light-dark(#eee4ee, #32233e);
+	--semantic-color-background-fill-secondary-information: var(--op-add);
+	--semantic-color-background-fill-secondary-information-active: light-dark(#d2d7ff, #333675);
+	--semantic-color-background-fill-secondary-information-hover: light-dark(#dee2ff, #2b2e66);
+	--semantic-color-background-fill-secondary-positive: var(--op-add);
+	--semantic-color-background-fill-secondary-positive-active: light-dark(#d2d7ff, #333675);
+	--semantic-color-background-fill-secondary-positive-hover: light-dark(#dee2ff, #2b2e66);
+	--semantic-color-background-fill-secondary-negative: var(--op-del);
+	--semantic-color-background-fill-secondary-negative-active: light-dark(#ffd2c6, #64302d);
+	--semantic-color-background-fill-secondary-negative-hover: light-dark(#ffdfd6, #562826);
+	--semantic-color-background-fill-secondary-warning: light-dark(#fff1cf, #42300f);
+	--semantic-color-background-fill-secondary-warning-active: light-dark(#ffe0a0, #5c4417);
+	--semantic-color-background-fill-secondary-warning-hover: light-dark(#ffe9b8, #4f3a13);
+	--semantic-color-background-fill-selected: light-dark(#2a3bdb, #7080ff);
+	--semantic-color-background-fill-selected-active: light-dark(#1b29a8, #98a4ff);
+	--semantic-color-background-fill-selected-hover: light-dark(#2232c4, #8794ff);
+	--semantic-color-border-edge: var(--op-line);
+	--semantic-color-border-primary: light-dark(#8c7a93, #7d6a88);
+	--semantic-color-border-secondary: var(--op-line);
+	--semantic-color-border-information: var(--op-pi);
+	--semantic-color-border-positive: var(--op-pi);
+	--semantic-color-border-negative: light-dark(#d23a1c, #ff8568);
+	--semantic-color-border-warning: light-dark(#b87400, #ffc548);
+	--semantic-color-focus-halo: light-dark(rgb(42 59 219 / 0.5), rgb(130 145 255 / 0.65));
+	--semantic-color-focus-ring: var(--op-pi);
+	--semantic-color-focus-ring-positive: var(--op-pi);
+	--semantic-color-focus-ring-negative: light-dark(#d23a1c, #ff8568);
+	--semantic-color-focus-halo-negative: light-dark(rgb(210 58 28 / 0.45), rgb(255 133 104 / 0.55));
+	--semantic-color-icon-on-selected-fill: light-dark(#ffffff, #170e1d);
+	--semantic-color-text-on-primary-fill: light-dark(#ffffff, #170e1d);
+	--semantic-color-text-on-inverse-fill: light-dark(#ffffff, #25102e);
+	--semantic-color-text-on-secondary-fill: var(--op-ink-2);
+	--semantic-color-text-on-secondary-fill-information: var(--op-add-ink);
+	--semantic-color-text-on-secondary-fill-positive: var(--op-add-ink);
+	--semantic-color-text-on-secondary-fill-negative: var(--op-del-ink);
+	--semantic-color-text-on-secondary-fill-warning: light-dark(#7a4a00, #ffd880);
+	--semantic-color-text-primary: var(--op-ink);
+	--semantic-color-text-secondary: var(--op-ink-2);
+	--semantic-color-text-information: var(--op-pi-text);
+	--semantic-color-text-link: var(--op-pi-text);
+	--semantic-color-text-positive: var(--op-add-ink);
+	--semantic-color-text-negative: var(--op-you-text);
+	--semantic-color-text-warning: light-dark(#8a5300, #ffc548);
+	--semantic-color-text-code: light-dark(#25102e, #f6ecf2);
+	--semantic-color-text-code-comment: light-dark(#75617c, #b7a3bf);
+	--semantic-color-text-code-function: light-dark(#2a3bdb, #a9b3ff);
+	--semantic-color-text-code-keyword: light-dark(#c02d10, #ff9478);
+	--semantic-color-text-code-number: light-dark(#8a5300, #ffd066);
+	--semantic-color-text-code-punctuation: light-dark(#68546f, #cbb8d2);
+	--semantic-color-text-code-string: light-dark(#8a5300, #ffd066);
+	--semantic-color-text-code-type: light-dark(#6d3fc4, #d3b4ff);
+	--semantic-color-text-code-variable: light-dark(#25102e, #f6ecf2);
+	--semantic-color-text-message-sender-1: var(--op-pi-text);
+	--semantic-color-text-message-sender-2: var(--op-you-text);
+	--semantic-color-text-message-sender-3: light-dark(#8a5300, #ffc548);
+	--semantic-color-text-message-sender-4: light-dark(#6d3fc4, #d3b4ff);
+	--semantic-color-text-message-sender-5: light-dark(#25102e, #f9f0f4);
+	--semantic-color-text-message-sender-6: light-dark(#a02564, #ff9ec4);
+	/* The Pi mark, in this theme's inks. */
+	--semantic-color-logo-symbol-1: var(--op-pi);
+	--semantic-color-logo-symbol-2: var(--op-you);
+	--semantic-color-logo-symbol-3: var(--op-gold);
+	--semantic-color-logo-symbol-4: var(--op-pi-2);
+
+	--semantic-dimension-radius-small: 0.375rem;
+	--semantic-dimension-radius-medium: 0.625rem;
+	--semantic-dimension-radius-large: 0.875rem;
+	--semantic-shadow-popup: var(--op-shadow);
+
+	/* The Pi mark is drawn in its brand colours as attributes: here, in the inks, wherever it stands. */
+	svg > rect[fill="rgb(228 138 122)"] {
+		fill: var(--op-you);
+	}
+
+	svg > rect[fill="rgb(79 142 179)"] {
+		fill: var(--op-pi);
+	}
+
+	svg > rect[fill="rgb(234 182 93)"] {
+		fill: var(--op-gold);
+	}
+
+	/* A person's initial is a coral disc: coral is the person. */
+	[data-person-initial] {
+		background: linear-gradient(135deg, var(--op-you), var(--op-you-2));
+		color: #25102e;
+		font-weight: 700;
+	}
+
+	/* The desktop account shows its name's first letter in the same disc. The link keeps the whole name. */
+	[data-top-bar]:not([data-top-bar="phone"]) [data-account] {
+		border-radius: 50%;
+		padding: 0;
+		block-size: 1.625rem;
+		inline-size: 1.625rem;
+	}
+
+	[data-top-bar]:not([data-top-bar="phone"]) [data-account] > span {
+		display: block;
+		flex: none;
+		box-sizing: border-box;
+		inline-size: 1.625rem;
+		block-size: 1.625rem;
+		overflow: hidden;
+		padding: 0;
+		border-radius: 50%;
+		background: linear-gradient(135deg, var(--op-you), var(--op-you-2));
+		color: #25102e;
+		font-size: 0;
+		line-height: 1.625rem;
+		text-align: center;
+		text-overflow: clip;
+	}
+
+	[data-top-bar]:not([data-top-bar="phone"]) [data-account] > span::first-letter {
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+
+	/* Headings: the pages' own (Home, Settings, dialogs) and the start's. */
+	:is(h1, h2):not([data-op-title]) {
+		font-family: var(--op-serif);
+		letter-spacing: -0.015em;
+	}
 }

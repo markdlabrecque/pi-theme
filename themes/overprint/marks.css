@@ -1,0 +1,75 @@
+/*
+ * The theme's sign: a coral disc and a blue one, and the plum their overlap prints. Drawn on one empty element, so it
+ * works on markup the theme doesn't own: the element is the coral disc's field, `::after` the blue disc, `::before` a
+ * window the coral disc's shape through which a plum disc passes exactly over the blue one.
+ */
+:root[data-theme-style="overprint"][data-theme-style] {
+	:is([data-op-discs], [data-transcript-working] > span) {
+		--d: 9px;
+		--off: 5px;
+
+		position: relative;
+		display: inline-block;
+		flex: none;
+		box-sizing: content-box;
+		inline-size: calc(var(--d) + var(--off));
+		block-size: var(--d);
+		background:
+			radial-gradient(circle closest-side, var(--op-you) calc(100% - 0.5px), transparent) 0 0 / var(--d) var(--d)
+			no-repeat;
+		direction: ltr;
+		opacity: 1;
+		animation: none;
+	}
+
+	:is([data-op-discs], [data-transcript-working] > span)::after,
+	:is([data-op-discs], [data-transcript-working] > span)::before {
+		content: "";
+		position: absolute;
+		inset: 0 auto auto 0;
+		inline-size: calc(var(--d) + var(--off) * 1.25);
+		block-size: var(--d);
+		background:
+			radial-gradient(circle closest-side, var(--op-pi) calc(100% - 0.5px), transparent) var(--off) 0 / var(--d)
+			var(--d) no-repeat;
+	}
+
+	:is([data-op-discs], [data-transcript-working] > span)::before {
+		z-index: 1;
+		background-image: radial-gradient(circle closest-side, var(--op-lens) calc(100% - 0.5px), transparent);
+		clip-path: circle(calc(var(--d) / 2) at calc(var(--d) / 2) 50%);
+	}
+
+	/* While an agent works, the discs slide together and apart. */
+	:is([data-op-discs][data-working], [data-transcript-working] > span)::after,
+	:is([data-op-discs][data-working], [data-transcript-working] > span)::before {
+		animation: op-meet 1.9s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
+	}
+
+	[data-op-discs]:not([data-working]) {
+		opacity: 0.5;
+	}
+
+	/* Something new for you is the agent's ink alone. */
+	[data-session-mark="unread"] > span {
+		inline-size: 9px;
+		block-size: 9px;
+		background: var(--op-pi);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is([data-op-discs], [data-transcript-working] > span)::after,
+		:is([data-op-discs], [data-transcript-working] > span)::before {
+			animation: none;
+		}
+	}
+}
+
+@keyframes op-meet {
+	from {
+		background-position-x: calc(var(--off) * 1.25);
+	}
+	to {
+		background-position-x: 0;
+	}
+}
