@@ -1,0 +1,4 @@
+/* Airglow. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS"). */
+:root[data-theme-style="airglow"][data-theme-style] {
+	--semantic-color-background-canvas: light-dark(#eef4fb, #0c1523);
+}

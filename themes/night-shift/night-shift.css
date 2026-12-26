@@ -1,0 +1,4 @@
+/* Night Shift. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS"). */
+:root[data-theme-style="night-shift"][data-theme-style] {
+	--semantic-color-background-canvas: light-dark(#fdfdfd, #000000);
+}

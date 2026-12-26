@@ -1,0 +1,137 @@
+/*
+ * The Style row (switcher.tsx): the row's title and line as the kit's rows have them, then the options as pictures side
+ * by side, two to a line on a phone. Elanor's tokens, but inside a miniature, which has its theme's own colours.
+ */
+.row {
+	padding: var(--semantic-dimension-space-padding-small);
+}
+
+.choice {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.label {
+	padding: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+
+.line {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+	gap: var(--semantic-dimension-space-gap-medium);
+	margin-block-start: var(--semantic-dimension-space-padding-medium);
+}
+
+.option {
+	position: relative;
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	cursor: pointer;
+}
+
+/* The radio covers its option, unseen: a press, the arrow keys and a screen reader find a real one. */
+.input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.name {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: center;
+}
+
+.input:checked ~ .name {
+	color: var(--semantic-color-text-primary);
+	font-weight: 600;
+}
+
+.miniature {
+	--canvas: var(--canvas-light);
+	--rail: var(--rail-light);
+	--message: var(--message-light);
+	--accent: var(--accent-light);
+
+	display: grid;
+	grid-template: 1fr 1fr 0.8fr / 30% 1fr;
+	block-size: 4.75rem;
+	overflow: hidden;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--canvas);
+	outline: 1px solid var(--semantic-color-border-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]) .miniature {
+		--canvas: var(--canvas-dark);
+		--rail: var(--rail-dark);
+		--message: var(--message-dark);
+		--accent: var(--accent-dark);
+	}
+}
+
+:root[data-color-scheme="dark"] .miniature {
+	--canvas: var(--canvas-dark);
+	--rail: var(--rail-dark);
+	--message: var(--message-dark);
+	--accent: var(--accent-dark);
+}
+
+.input:hover ~ .miniature {
+	outline-color: var(--semantic-color-text-secondary);
+}
+
+.input:checked ~ .miniature {
+	outline: 2px solid var(--semantic-color-text-primary);
+}
+
+.input:focus-visible ~ .miniature {
+	outline: 2px solid var(--semantic-color-text-primary);
+	outline-offset: 2px;
+}
+
+.rail {
+	grid-row: 1 / -1;
+	background: var(--rail);
+}
+
+.message {
+	align-self: center;
+	justify-self: end;
+	inline-size: 55%;
+	block-size: 0.75rem;
+	margin-inline-end: 0.5rem;
+	border-radius: 0.375rem;
+	background: var(--message);
+}
+
+.answer {
+	align-self: start;
+	inline-size: 70%;
+	block-size: 0.25rem;
+	margin: 0.25rem 0.5rem;
+	border-radius: 0.125rem;
+	background: color-mix(in srgb, currentColor 35%, transparent);
+	color: light-dark(#222, #eee);
+}
+
+.composer {
+	align-self: start;
+	block-size: 0.5rem;
+	margin-inline: 0.5rem;
+	border-radius: 0.25rem;
+	background: var(--accent);
+}

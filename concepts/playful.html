@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarter Turn: a Pi Roam theme concept</title>
+<style>
+/* ---------- Tokens. In the plugin these become --semantic-* overrides. ---------- */
+:root {
+	--ink: #1b1a24;
+	--sans: -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+	--display: "Avenir Next", "Segoe UI Variable Display", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+	--mono: ui-monospace, "SF Mono", "JetBrains Mono", "JetBrainsMono Nerd Font Mono", "JetBrainsMono NFM", Menlo, Consolas, "Liberation Mono", monospace;
+	--q: 18px;
+	--snap: cubic-bezier(.3, 1.5, .5, 1);
+}
+[data-theme="light"] {
+	color-scheme: light;
+	--page: #e9e9ee; --floor: #f0f0f4; --sheet: #fff; --raised: #fff; --text: var(--ink); --soft: #5d5b6b; --line: #e3e2ea;
+	--hover: rgb(27 26 36 / .06); --slab: var(--ink); --slab-text: #fff; --slab-edge: #000; --code: #1b1a24;
+	--band-text: var(--ink); --band-hover: rgb(27 26 36 / .12);
+	--tint-mix: 13%; --tint2-mix: 30%; --add: #17764a; --add-bg: #e2f6ea; --del: #b3273c; --del-bg: #fde8eb;
+}
+[data-theme="dark"] {
+	color-scheme: dark;
+	--page: #09080d; --floor: #100f16; --sheet: #1a1922; --raised: #252430; --text: #f3f1fa; --soft: #aba8bb; --line: #302e3c;
+	--hover: rgb(255 255 255 / .07); --slab: #f3f1fa; --slab-text: var(--ink); --slab-edge: #a9a6ba; --code: #111017;
+	--band-text: #fff; --band-hover: rgb(255 255 255 / .14);
+	--tint-mix: 11%; --tint2-mix: 26%; --add: #7fe0ac; --add-bg: #17342a; --del: #ff9dab; --del-bg: #3d1c26;
+}
+/* One set of colors per project: a and b make its gradient, c is its contrast piece, d its text color. */
+[data-hue="punch"]    { --a: #ff7597; --b: #ffb84d; --c: #6334dd; --dl: #a5123f; --dd: #ffa3ba; }
+[data-hue="lagoon"]   { --a: #21cfa9; --b: #c3f05e; --c: #0c5e86; --dl: #00604c; --dd: #6ee9cb; }
+[data-hue="sky"]      { --a: #55b2ff; --b: #7feede; --c: #2b3fd4; --dl: #0b4ea6; --dd: #94cfff; }
+[data-hue="marigold"] { --a: #ffb52b; --b: #ffe768; --c: #e2481f; --dl: #7b4700; --dd: #ffd07a; }
+[data-hue="lilac"]    { --a: #b494ff; --b: #ffabe4; --c: #ff6b3d; --dl: #582bb4; --dd: #cfbaff; }
+[data-hue] {
+	--grad: linear-gradient(100deg, var(--a), var(--b));
+	--tint: color-mix(in oklab, var(--a) var(--tint-mix), var(--sheet));
+	--tint2: color-mix(in oklab, var(--a) var(--tint2-mix), var(--sheet));
+	--edge: color-mix(in oklab, var(--a) 72%, #3a1030);
+	--d: var(--dl);
+}
+[data-theme="dark"] [data-hue] { --d: var(--dd); }
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--text); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; padding: 10px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 3px solid var(--c, #6334dd); outline-offset: 2px; }
+[data-theme="dark"] :focus-visible { outline-color: var(--b, #fff); }
+svg { display: block; flex: none; }
+.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+code, pre, .diff, .diff *, .term, .codeblock header { font-variant-ligatures: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+b, strong { font-weight: 700; }
+
+/* ---------- Concept controls, outside the app ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 4px 10px; }
+.controls h1 { font: 800 16px/1.2 var(--display); letter-spacing: -.01em; margin-right: auto; display: flex; align-items: center; gap: 9px; }
+.seg { display: flex; padding: 3px; border-radius: 11px; background: var(--hover); }
+.seg button { padding: 4px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; color: var(--soft); }
+.seg button[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / .18); }
+.stage { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.app { flex: 1 1 100%; min-width: 0; height: 790px; border-radius: 16px; overflow: hidden; container: app / inline-size; box-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 18px 40px -22px rgb(0 0 0 / .45); }
+[data-form="phone"] .app { flex: 0 1 390px; border-radius: 38px; box-shadow: 0 0 0 7px #1b1a24, 0 0 0 8px #55536a, 0 24px 40px -18px rgb(0 0 0 / .5); margin: 8px; }
+[data-form="phone"] .about { flex: 1 1 340px; }
+
+/* ---------- The window: the project's gradient is its floor ---------- */
+.window { position: relative; height: 100%; display: grid; grid-template-rows: 56px minmax(0, 1fr); color: var(--text);
+	--ba: var(--a); --bb: var(--b);
+	background: linear-gradient(180deg, transparent 40px, var(--floor) 520px), linear-gradient(100deg, var(--ba), var(--bb)) var(--floor); }
+[data-theme="dark"] .window { --ba: oklch(from var(--a) .45 calc(c * .95) h); --bb: oklch(from color-mix(in oklab, var(--a) 40%, var(--b)) .43 c h); }
+.bar { display: flex; align-items: center; gap: 12px; padding: 0 12px 0 14px; color: var(--band-text); min-width: 0; }
+.bar .title { min-width: 0; display: flex; align-items: center; gap: 11px; }
+.bar .title > div { min-width: 0; }
+.bar .name { font: 800 17px/1.15 var(--display); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .where { font-size: 12px; line-height: 1.3; opacity: .86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pimark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px 9px 9px 0; background: var(--ink); flex: none; margin: 1px 4px 1px 2px; }
+[data-theme="dark"] .pimark { background: #0b0a10; }
+.frieze { flex: 1; height: 56px; min-width: 0; overflow: hidden; display: flex; justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 10px; background: var(--raised); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chip:hover { background: color-mix(in oklab, var(--raised) 88%, var(--text)); }
+.me { width: 32px; height: 32px; border-radius: 50% 50% 0 50%; background: var(--ink); color: #fff; font: 800 14px/32px var(--display); text-align: center; flex: none; }
+.icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; color: var(--soft); position: relative; }
+.icon:hover { background: var(--hover); color: var(--text); }
+.menu { display: none; color: inherit; }
+.body { display: grid; grid-template-columns: 272px minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; padding: 0 8px 8px; min-height: 0; }
+
+/* ---------- Tiles: two by two, made from quarter circles ---------- */
+.tile { width: 24px; height: 24px; border-radius: 6px; overflow: visible; }
+.tile .fa { fill: var(--a); } .tile .fb { fill: var(--b); } .tile .fc { fill: var(--c); } .tile .fi { fill: var(--ink); } .tile .fw { fill: #fff; }
+.tile[data-state="idle"] .fa { fill: color-mix(in oklab, var(--a) 34%, var(--sheet)); }
+.tile[data-state="idle"] .fb { fill: color-mix(in oklab, var(--b) 40%, var(--sheet)); }
+.tile[data-state="idle"] :is(.fc, .fi) { fill: color-mix(in oklab, var(--a) 66%, var(--soft)); }
+.tile[data-state="idle"] .fw { fill: var(--sheet); }
+.turn, .go { transform-box: fill-box; transform-origin: center; }
+.tile[data-state="working"] .turn, .frieze[data-state="working"] .go { animation: turn 4.8s var(--snap) infinite; animation-delay: var(--w, 0s); }
+@keyframes turn { 0%, 12% { rotate: 0deg } 25%, 37% { rotate: 90deg } 50%, 62% { rotate: 180deg } 75%, 87% { rotate: 270deg } 100% { rotate: 360deg } }
+.row[aria-current="page"] .tile { width: 22px; height: 22px; margin: 1px; box-shadow: 0 0 0 2px #fff; }
+.bar .title .tile { box-shadow: 0 0 0 2.5px #fff; border-radius: 8px; margin: 2px; }
+.tile[data-state="failed"] .out { translate: 2.5px 3px; rotate: 24deg; transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Sidebar: one colored tray per project ---------- */
+.rail { display: flex; flex-direction: column; min-height: 0; background: var(--sheet); border-radius: var(--q) var(--q) 8px 8px; overflow: hidden; }
+.railtop { display: flex; gap: 6px; padding: 10px 10px 12px; align-items: center; }
+.key { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 11px; font-weight: 700; background: var(--slab); color: var(--slab-text); box-shadow: 0 3px 0 var(--slab-edge); transition: translate .08s, box-shadow .08s; }
+[data-theme="light"] .key.new { box-shadow: 0 3px 0 #77748a; }
+.key:active { translate: 0 3px; box-shadow: 0 0 0 transparent !important; }
+.new { flex: 1; }
+.trays { flex: 1; overflow-y: auto; padding: 0 8px 8px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.tray { background: var(--tint); border-radius: 14px 14px 14px 4px; padding: 4px; }
+.place { display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 8px 0 5px; border-radius: 10px; font: 800 13.5px/1 var(--display); letter-spacing: -.01em; }
+.place .i { width: 15px; height: 15px; margin-left: auto; color: var(--d); transition: rotate .2s; }
+.place[aria-expanded="false"] .i { rotate: -90deg; }
+.place .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+.place .count { margin-left: auto; font: 600 12px/1 var(--sans); color: var(--d); } .place .count + .i { margin-left: 0; }
+.place[aria-expanded="true"] .count, .place[aria-expanded="false"] + ul { display: none; }
+.place:hover, .row:hover { background: var(--hover); }
+.tray ul { list-style: none; padding: 0; }
+.row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 0 9px 0 5px; border-radius: 10px; }
+.row .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .e { font-size: 12px; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row[data-state="working"] .e, .row[data-state="failed"] .e { color: var(--d); font-weight: 600; }
+.row[data-state="unread"] .n { font-weight: 700; }
+.row[data-state="unread"] .e { background: var(--c); color: #fff; font-weight: 700; font-size: 11.5px; line-height: 18px; min-width: 18px; text-align: center; padding: 0 5px; border-radius: 9px 9px 9px 0; }
+.tray[data-hue="marigold"] .row[data-state="unread"] .e { background: #c2370f; } .tray[data-hue="lilac"] .row[data-state="unread"] .e { background: #b83a10; }
+.row[aria-current="page"] { background: var(--grad); color: var(--ink); font-weight: 700; border-radius: 10px 10px 10px 0; box-shadow: 0 2px 0 var(--edge); }
+.row[aria-current="page"] .e { color: var(--ink); }
+.railfoot { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--line); }
+.railfoot .pimark + .icon { margin-right: auto; }
+.badge { position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; background: var(--c); border-radius: 50% 50% 50% 0; box-shadow: 0 0 0 2px var(--sheet); }
+
+/* ---------- Panes: tabs cut from the sheet ---------- */
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tabs { display: flex; height: 38px; align-items: stretch; padding: 0 var(--q) 0 0; color: var(--band-text); overflow: hidden; flex: none; }
+.tab { position: relative; display: flex; align-items: center; gap: 7px; padding: 0 13px; font-size: 13px; font-weight: 600; white-space: nowrap; min-width: 0; }
+.tab .i { width: 16px; height: 16px; }
+.tab::before { content: ""; position: absolute; inset: 5px 2px; border-radius: 9px; }
+.tab:not([aria-selected="true"]):hover::before { background: var(--band-hover); }
+.tab > * { position: relative; }
+.tab[aria-selected="true"] { background: var(--sheet); color: var(--text); font-weight: 700; border-radius: var(--q) var(--q) 0 0; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 100%; bottom: 0; width: 14px; height: 14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--sheet) 14px); }
+.tab[aria-selected="true"]:not(:first-child)::before { inset: auto 100% 0 auto; width: 14px; height: 14px; border-radius: 0; background: radial-gradient(circle at 0 0, transparent 13.5px, var(--sheet) 14px); }
+.tabs .icon { color: inherit; align-self: center; } .tabs .icon:hover { background: var(--band-hover); }
+.sheet { position: relative; flex: 1; min-height: 0; background: var(--sheet); border-radius: 0 var(--q) 8px 8px; display: flex; flex-direction: column; overflow: hidden; }
+.sheet[data-first="no"] { border-top-left-radius: var(--q); }
+.strip { display: none; }
+
+/* ---------- Transcript ---------- */
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 24px 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.col { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.said { align-self: flex-end; max-width: 86%; padding: 11px 16px; background: var(--grad); color: var(--ink); border-radius: 20px 20px 0 20px; font-size: 14.5px; }
+.answer { display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; line-height: 1.6; }
+.answer ul { padding: 0; list-style: none; display: grid; gap: 5px; }
+.answer li { position: relative; padding-left: 20px; }
+.answer li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 9px; height: 9px; background: var(--a); border-radius: 0 100% 0 0; }
+code { font: .88em var(--mono); }
+.ic { padding: .12em .42em; border-radius: 6px 6px 6px 0; background: var(--tint2); }
+.path { display: inline-flex; vertical-align: -4px; align-items: center; gap: 5px; height: 22px; padding: 0 8px 0 5px; border-radius: 7px 7px 7px 0; background: var(--tint2); font: 600 12.5px/1 var(--mono); color: var(--text); }
+.path .i { width: 14px; height: 14px; color: var(--d); }
+.path:hover { background: color-mix(in oklab, var(--tint2), var(--a) 25%); }
+.codeblock { background: var(--code); color: #edebf6; border-radius: 16px 16px 16px 0; overflow: hidden; }
+[data-theme="dark"] .codeblock { box-shadow: inset 0 0 0 1px var(--line); }
+.codeblock header { display: flex; align-items: center; gap: 9px; padding: 8px 8px 0 14px; font: 600 12.5px/1 var(--mono); color: #c6c2d8; }
+.codeblock .corner { width: 12px; height: 12px; background: var(--grad); border-radius: 0 100% 0 0; }
+.codeblock .icon { margin-left: auto; color: #c6c2d8; width: 28px; height: 28px; } .codeblock .icon:hover { background: rgb(255 255 255 / .12); color: #fff; }
+.codeblock pre { overflow-x: auto; padding: 6px 14px 14px; font: 12.5px/1.65 var(--mono); tab-size: 2; scrollbar-width: thin; scrollbar-color: #4a475c transparent; }
+.k { color: color-mix(in oklab, var(--a), #fff 25%); } .s { color: color-mix(in oklab, var(--b), #fff 15%); } .f { color: #9fd0ff; } .m { color: #a19db5; }
+.foot { display: flex; align-items: center; gap: 2px; margin: -6px 0 0 -6px; color: var(--soft); font-size: 12px; }
+.foot .icon { width: 28px; height: 28px; } .foot .i { width: 16px; height: 16px; } .foot time { margin-left: 6px; }
+
+/* A run of work: a string of pieces, one per step. Shape is the tool, color is the project. */
+.run { border-radius: 14px 14px 14px 4px; background: var(--tint); }
+.runline { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 6px 12px; border-radius: inherit; }
+.runline:hover { background: var(--hover); }
+.beads { display: flex; gap: 3px; flex: none; }
+.piece { width: 14px; height: 14px; }
+.piece .p { fill: var(--c); } .piece.read .p { fill: var(--a); } .piece.edit .p { fill: var(--text); } .piece.thought .p { fill: var(--b); stroke: color-mix(in oklab, var(--b), var(--ink) 35%); stroke-width: .7; }
+[data-theme="dark"] .piece:is(.command, .search) .p { fill: color-mix(in oklab, var(--c), #fff 32%); }
+.piece.live .p { transform-box: fill-box; transform-origin: center; animation: turn 2.4s var(--snap) infinite; }
+.runline .words { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.runline .fig { color: var(--soft); font-size: 12.5px; white-space: nowrap; }
+.runline .i { width: 16px; height: 16px; color: var(--soft); transition: rotate .2s; } .runline[aria-expanded="false"] .i { rotate: -90deg; }
+.steps { padding: 0 12px 10px; list-style: none; } .runline[aria-expanded="false"] + .steps { display: none; }
+.steps li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 28px; font-size: 13px; }
+.steps li > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.steps em { font-style: normal; color: var(--soft); font-size: 12px; }
+.plus { color: var(--add); font-weight: 600; } .minus { color: var(--del); font-weight: 600; }
+
+/* ---------- Composer ---------- */
+.dock { padding: 6px 24px 14px; flex: none; }
+.composer { max-width: 716px; margin: 0 auto; border-radius: 20px 20px 0 20px; padding: 2px; background: var(--tint2); transition: background .2s; }
+.composer:focus-within { background: var(--grad); }
+.field { background: var(--raised); border-radius: 18px 18px 0 18px; padding: 11px 8px 8px 15px; }
+.field textarea { width: 100%; border: 0; resize: none; background: none; color: inherit; font: 14.5px/1.5 var(--sans); outline: 0; display: block; height: 24px; }
+.field textarea::placeholder { color: var(--soft); opacity: 1; }
+.tools { display: flex; align-items: center; gap: 4px; margin: 8px 0 0 -7px; min-width: 0; }
+.pick { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; min-width: 0; }
+.pick:hover { background: var(--hover); } .pick .i { width: 15px; height: 15px; color: var(--soft); }
+.pick.model { background: var(--tint); }
+.dial { width: 18px; height: 18px; } .dial .off { fill: var(--line); } .dial .on { fill: var(--d); }
+.space { flex: 1; }
+.gauge { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--d) 31%, var(--line) 0); }
+.figs { color: var(--soft); font-weight: 500; font-variant-numeric: tabular-nums; }
+.send { width: 44px; height: 36px; border-radius: 13px 13px 0 13px; background: var(--grad); color: var(--ink); box-shadow: 0 3px 0 var(--edge); margin: 0 0 3px 6px; flex: none; }
+.send .i { stroke-width: 2.4; }
+
+/* ---------- Side pane ---------- */
+.view { flex: 1; min-height: 0; overflow: auto; padding: 14px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .view[hidden] { display: none; }
+.sum { display: flex; align-items: center; gap: 10px; margin: 0 2px 12px; font-size: 13px; color: var(--soft); } .sum strong { font: 800 16px/1.2 var(--display); letter-spacing: -.015em; color: var(--text); }
+.sum .bars { display: flex; gap: 2px; margin-left: auto; } .sum .bars i { width: 9px; height: 9px; background: var(--add); border-radius: 0 100% 0 0; } .sum .bars i.x { background: var(--del); border-radius: 100% 0 0 0; }
+.file { border: 1px solid var(--line); border-radius: 12px 12px 12px 0; overflow: hidden; margin-bottom: 10px; }
+.file header { display: flex; align-items: center; gap: 8px; padding: 0 10px; height: 36px; font: 600 12.5px/1 var(--mono); }
+.file header .p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .file header .z { margin-left: auto; font: 600 12px var(--sans); white-space: nowrap; }
+.diff { font: 12px/1.7 var(--mono); overflow-x: auto; border-top: 1px solid var(--line); padding: 5px 0; scrollbar-width: thin; }
+.diff div { white-space: pre; padding: 0 10px; width: max-content; min-width: 100%; } .diff .hunk { color: var(--soft); }
+.diff .ad { background: var(--add-bg); } .diff .de { background: var(--del-bg); } .diff .ad::before { content: "+ "; color: var(--add); } .diff .de::before { content: "- "; color: var(--del); } .diff .ct::before { content: "  "; }
+.line { list-style: none; padding: 2px 4px; } .line li { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding-bottom: 15px; }
+.line li:not(:last-child)::before { content: ""; position: absolute; left: 12px; top: 26px; bottom: 0; width: 2px; background: var(--tint2); }
+.line .piece { width: 26px; height: 26px; } .line b { display: block; line-height: 1.35; } .line small { font-size: 12.5px; color: var(--soft); overflow-wrap: anywhere; }
+.term { background: var(--code); color: #edebf6; font: 12.5px/1.65 var(--mono); white-space: pre-wrap; } .term .ok { color: #8be8b6; } .term .m { color: #a19db5; }
+
+/* ---------- The note ---------- */
+.about { flex: 1 1 100%; min-width: 0; background: var(--sheet); border-radius: 16px 16px 16px 0; padding: 18px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px 28px; font-size: 13.5px; }
+.about h2 { font: 800 20px/1.2 var(--display); letter-spacing: -.02em; margin-bottom: 6px; } .about h3 { font: 800 14px/1.3 var(--display); margin-bottom: 5px; }
+.about p + p { margin-top: 7px; } .about ul { padding-left: 17px; display: grid; gap: 4px; } .about ul li::marker { color: var(--d); }
+.sw { display: grid; gap: 5px; margin-top: 4px; } .sw div { display: grid; grid-template-columns: 24px 1fr 22px 22px; gap: 6px; align-items: center; } .sw span { height: 24px; border-radius: 7px; background: var(--grad); color: var(--ink); font: 600 12px/24px var(--sans); padding: 0 9px; } .sw i { height: 24px; border-radius: 0 100% 0 0; background: var(--c); } .sw i + i { background: var(--d); }
+
+/* ---------- Narrower windows: a rail of tiles ---------- */
+.scrim { display: none; }
+@container app (width < 1120px) {
+	.body { grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr); }
+	.window:not([data-drawer]) .rail :is(.place .label, .place .i, .place .count, .row .n, .row .e, .new span, .railtop > .icon) { display: none; }
+	.window:not([data-drawer]) .trays { padding: 0 6px 8px; scrollbar-width: none; }
+	.window:not([data-drawer]) .tray { padding: 4px 0; border-radius: 12px 12px 12px 4px; }
+	.window:not([data-drawer]) .place { display: none; }
+	.window:not([data-drawer]) .place[aria-expanded="false"] { display: flex; justify-content: center; padding: 0; }
+	.window:not([data-drawer]) .row { display: grid; grid-template-columns: 24px; justify-content: center; padding: 0; min-height: 36px; }
+	.window:not([data-drawer]) .railtop { padding: 8px 8px 12px; }
+	.window:not([data-drawer]) .railfoot { flex-direction: column; padding: 6px 0; } .window:not([data-drawer]) .railfoot .pimark + .icon { margin: 0; order: 4; }
+	.window:not([data-drawer]) .railfoot .pimark { order: 5; margin: 4px 0; }
+	.frieze { max-width: 224px; margin-left: auto; }
+	.scroll { padding-inline: 18px; } .dock { padding-inline: 14px; }
+	.figs, .pick .long { display: none; }
+	.bar .chip span { display: none; }
+}
+/* ---------- Phone, the app's own 48rem line ---------- */
+@container app (width < 768px) {
+	.window { grid-template-rows: 54px 44px minmax(0, 1fr); background: linear-gradient(180deg, transparent 60px, var(--floor) 420px), linear-gradient(100deg, var(--ba), var(--bb)) var(--floor); }
+	.bar { padding: 0 12px 0 8px; gap: 8px; } .bar .chip { display: none; }
+	.menu { display: grid; width: 40px; height: 40px; color: inherit !important; }
+	.bar .title .tile { display: none; } .bar .title { flex: 1 1 auto; } .bar .name { font-size: 16px; }
+	.frieze { max-width: 84px; flex: 0 1 84px; height: 54px; }
+	.strip { display: flex; align-items: center; gap: 4px; padding: 0 10px; overflow-x: auto; scrollbar-width: none; color: var(--band-text); }
+	.strip button { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 11px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+	.strip button[aria-selected="true"] { background: var(--sheet); color: var(--text); border-radius: 11px 11px 11px 0; } .strip .i { width: 16px; height: 16px; }
+	.body { grid-template-columns: minmax(0, 1fr); padding: 2px 0 0; }
+	.tabs { display: none; } .sheet, .sheet[data-first] { border-radius: 24px 24px 0 0; }
+	.window[data-view="chat"] .side, .window:not([data-view="chat"]) .main { display: none; }
+	.window .rail { display: none; }
+	.window[data-drawer] .rail { display: flex; position: absolute; inset: 0 auto 0 0; width: min(320px, 86%); z-index: 3; border-radius: 0 28px 0 0; padding-top: 6px; }
+	.window[data-drawer] .scrim { display: block; position: absolute; inset: 0; z-index: 2; background: rgb(12 10 20 / .5); width: 100%; }
+	.row, .place { min-height: 42px; } .railfoot { padding: 10px 14px 18px; } .railfoot .icon { width: 40px; height: 40px; }
+	.scroll { padding: 18px 16px 6px; } .dock { padding: 6px 10px 16px; }
+	.field textarea { font-size: 16px; } .key.send { width: 48px; height: 40px; }
+	.codeblock pre { font-size: 12px; }
+	.pick.where { display: none; }
+}
+@container app (width < 480px) { .took { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="controls" data-hue="punch">
+	<h1><span id="logo"></span>Quarter Turn</h1>
+	<div class="seg" role="group" aria-label="Theme"><button data-set-theme="light" aria-pressed="true">Light</button><button data-set-theme="dark" aria-pressed="false">Dark</button></div>
+	<div class="seg" role="group" aria-label="Layout"><button data-set-form="desktop" aria-pressed="true">Desktop</button><button data-set-form="phone" aria-pressed="false">Phone</button></div>
+</div>
+<div class="stage">
+	<div class="app"><div class="window" id="window" data-hue="punch" data-view="chat"></div></div>
+	<section class="about" id="about" data-hue="punch"></section>
+</div>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- Icons ---------- */
+const PATHS = {
+	plus: "M12 5v14M5 12h14", search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4", down: "M6 9l6 6 6-6", up: "M12 19V5M5.5 11.5 12 5l6.5 6.5",
+	inbox: "M4 13l2.5-8h11L20 13v6H4zM4 13h5a3 3 0 0 0 6 0h5", gear: "M4 7h9M19 7h1M4 17h1M11 17h9M16 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z",
+	dock: "M5 5h14v14H5zM10 5v14", things: "M4 5h7v7H4zM17 12a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM13 20l4-6 4 6zM4 16h7M4 20h5",
+	chat: "M5 5h14v11h-8l-4 4v-4H5z", diff: "M12 4v8M8 8h8M8 18h8", files: "M7 3h7l4 4v14H7zM14 3v4h4", steps: "M6 6h.01M6 12h.01M6 18h.01M11 6h8M11 12h8M11 18h5", term: "M5 7l5 5-5 5M12 18h7",
+	copy: "M9 9h11v11H9zM5 15H4V4h11v1", quote: "M5 17c3-1 4-3 4-6H5V6h5v5M14 17c3-1 4-3 4-6h-4V6h5v5", clip: "M19 11l-7.500 7.500a4.500 4.500 0 0 1-6.400-6.400L12.600 4.600a3 3 0 0 1 4.300 4.300l-7.400 7.400a1.500 1.500 0 0 1-2.100-2.100l6.600-6.600",
+	plug: "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4", menu: "M5 7h14M5 12h14M5 17h9", computer: "M4 5h16v11H4zM9 20h6M12 16v4",
+};
+const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
+const piMark = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 4 4" shape-rendering="crispEdges" aria-hidden="true"><path fill="rgb(228 138 122)" d="M0 0h3v2h-1v-1h-2z"/><path fill="rgb(79 142 179)" d="M0 1h1v1h1v1h-1v1h-1z"/><path fill="rgb(234 182 93)" d="M3 2h1v2h-1z"/></svg>`;
+
+/* ---------- Tiles: every session's id draws its own ---------- */
+const SHAPES = ["M0 0H10A10 10 0 0 1 0 10Z", "M0 0H10A10 10 0 0 1 0 10Z", "M0 0H5A5 5 0 0 1 10 5V10H5A5 5 0 0 1 0 5Z", "M0 10V5a5 5 0 0 1 10 0V10Z", "M5 0a5 5 0 1 0 0 10A5 5 0 0 0 5 0Z"];
+const PAIRS = [["fa", "fc"], ["fb", "fi"], ["fa", "fw"], ["fc", "fb"], ["fb", "fa"], ["fi", "fa"], ["fb", "fc"]];
+function random(text) {
+	let h = 2166136261;
+	for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+	return () => { h = Math.imul(h ^ (h >>> 15), 2246822507) + 0x6d2b79f5 | 0; const t = h ^ (h >>> 13); return (t >>> 0) / 4294967296; };
+}
+let clips = 0;
+function tile(id, state = "on", size) {
+	const r = random(id), id2 = `t${clips++}`, used = [];
+	let cells = "";
+	for (let n = 0; n < 4; n++) {
+		let pair; do pair = Math.floor(r() * PAIRS.length); while (used.includes(pair)); used.push(pair);
+		const [ground, figure] = PAIRS[pair], shape = SHAPES[Math.floor(r() * SHAPES.length)], turn = Math.floor(r() * 4) * 90;
+		const x = (n % 2) * 10, y = n > 1 ? 10 : 0, order = [0, 1, 3, 2][n];
+		cells += `<g transform="translate(${x} ${y})"><g class="${n === 3 ? "out" : ""}"><svg width="10.050" height="10.050" overflow="hidden"><rect class="${ground}" width="10.050" height="10.050"/><g transform="rotate(${turn} 5 5)"><path class="${figure} turn" style="--w:${order * .3}s" d="${shape}"/></g></svg></g></g>`;
+	}
+	return `<svg class="tile" data-state="${state}" viewBox="0 0 20 20" ${size ? `style="width:${size}px;height:${size}px"` : ""} aria-hidden="true">${state === "failed" ? cells : `<clipPath id="${id2}"><rect width="20" height="20" rx="4.500"/></clipPath><g clip-path="url(#${id2})">${cells}</g>`}</svg>`;
+}
+/** The title bar's frieze: the session's tile unrolled, denser towards the end. */
+function frieze(id) {
+	const r = random(`${id} frieze`), columns = 24; let out = "";
+	for (let c = 0; c < columns; c++) for (let row = 0; row < 2; row++) {
+		if (r() > .12 + c / columns * .95) continue;
+		const pair = PAIRS[Math.floor(r() * PAIRS.length)], shape = SHAPES[Math.floor(r() * SHAPES.length)], bare = r() > .25 + c / columns * .5;
+		out += `<svg x="${c * 10}" y="${row * 10}" width="10.050" height="10.050" overflow="hidden">${bare ? "" : `<rect class="${pair[0]}" width="10.050" height="10.050"/>`}<g transform="rotate(${Math.floor(r() * 4) * 90} 5 5)"><path class="${pair[1]} ${r() > .55 ? "go" : ""}" style="--w:${(r() * 4).toFixed(1)}s" d="${shape}"/></g></svg>`;
+	}
+	return `<svg class="tile" viewBox="0 0 ${columns * 10} 20" style="width:${columns * 28}px;height:56px;border-radius:0" aria-hidden="true">${out}</svg>`;
+}
+/** A step's piece: the shape says which kind of tool. */
+const PIECES = { read: SHAPES[4], edit: SHAPES[0], command: "M0 0H10V10H0Z", thought: SHAPES[2], search: "M0 10V5a5 5 0 0 1 10 0V10Z" };
+const piece = (kind, live) => `<svg class="piece ${kind} ${live ? "live" : ""}" viewBox="-.5 -.5 11 11" aria-hidden="true"><path class="p" d="${PIECES[kind]}"/></svg>`;
+
+/* ---------- Content ---------- */
+const PROJECTS = [
+	{ name: "pi-roam-plugins", hue: "punch", sessions: [["Dispatcher retries", "working", "working"], ["Voice mode barge-in", "unread", "2"], ["Issue tracker labels", "idle", "3h"], ["Tasks: drag to reorder", "failed", "failed"]] },
+	{ name: "convoke", hue: "sky", sessions: [["Turn-taking latency", "working", "working"], ["Pair a phone by code", "unread", "1"], ["Trim the wake phrase", "idle", "Tue"]] },
+	{ name: "nix-setup", hue: "lagoon", sessions: [["Bump flake inputs", "unread", "4"], ["Suspend on lid close", "idle", "Mon"]] },
+	{ name: "side-ideas", hue: "marigold", closed: true, sessions: [["Compare hosting costs", "idle", "2w"], ["Landing page copy", "idle", "3w"], ["Name shortlist", "idle", "4w"]] },
+	{ name: "vault", hue: "lilac", closed: true, sessions: [["File last month's scans", "idle", "5d"], ["Reading list", "idle", "2w"]] },
+];
+const WORDS = { working: "working", unread: "new answers", idle: "idle", failed: "failed" };
+const TABS = [["changes", "Changes", "diff"], ["steps", "Steps", "steps"], ["terminal", "Terminal", "term"]];
+
+const rail = () => `
+<nav class="rail" aria-label="Projects and sessions">
+	<div class="railtop"><button class="key new" title="New session">${icon("plus")}<span>New</span></button><button class="icon" title="Search">${icon("search")}</button></div>
+	<div class="trays">${PROJECTS.map((p) => `<div class="tray" data-hue="${p.hue}">
+		<button class="place" aria-expanded="${!p.closed}" title="${p.name}">${tile(p.name, "on")}<span class="label">${p.name}</span><span class="count">${p.sessions.length}</span>${icon("down")}</button>
+		<ul>${p.sessions.map(([name, state, end], n) => `<li><button class="row" data-state="${state}" data-name="${name}" data-project="${p.name}" title="${name}, ${WORDS[state]}" ${p === PROJECTS[0] && n === 0 ? 'aria-current="page"' : ""}>${tile(name, state)}<span class="n">${name}</span><span class="e">${end}</span></button></li>`).join("")}</ul>
+	</div>`).join("")}</div>
+	<div class="railfoot"><button class="pimark" title="Home">${piMark(16)}</button><button class="icon" title="Collapse sidebar">${icon("dock")}</button><button class="icon" title="Inbox, 1 request waiting">${icon("inbox")}<span class="badge"></span></button><button class="icon" title="Things">${icon("things")}</button><button class="icon" title="Settings">${icon("gear")}</button></div>
+</nav>`;
+
+const step = (kind, words, end = "") => `<li>${piece(kind)}<span>${words}</span><em>${end}</em></li>`;
+const transcript = `
+<div class="scroll" tabindex="0" aria-label="Conversation"><div class="col">
+	<div class="said">The dispatcher drops a session when its machine is asleep. Make it wake the machine and try again, and show me what you changed.</div>
+	<div class="run"><button class="runline" aria-expanded="true"><span class="beads">${["thought", "search", "read", "read", "edit", "edit", "command"].map((k) => piece(k)).join("")}</span><span class="words">Edited 2 files</span><span class="fig">7 steps<span class="took">, 1m 12s</span></span>${icon("down")}</button>
+		<ul class="steps">${step("search", `Searched <code>startSession(</code>`, "4 matches")}${step("read", "Read <code>server.ts</code> and <code>machines.ts</code>", "312 lines")}${step("edit", "Edited <code>start.ts</code>", '<span class="plus">+14</span> <span class="minus">-3</span>')}${step("command", "Ran <code>npm run typecheck</code>", "4.1s")}</ul></div>
+	<div class="answer">
+		<p>It gave up on the first <code class="ic">asleep</code> answer. Now it wakes the machine and tries three times, waiting a little longer each time.</p>
+		<div class="codeblock"><header><span class="corner"></span>pi-dispatcher/start.ts<button class="icon" title="Copy code">${icon("copy")}</button></header><pre><span class="k">export async function</span> <span class="f">startAwake</span>(start: Start, machine: Machine) {
+  <span class="k">for</span> (<span class="k">const</span> wait <span class="k">of</span> [<span class="s">1</span>, <span class="s">4</span>, <span class="s">15</span>]) {
+    <span class="k">const</span> answer = <span class="k">await</span> <span class="f">start</span>(machine);
+    <span class="k">if</span> (answer.kind !== <span class="s">"asleep"</span>) <span class="k">return</span> answer;
+    <span class="k">await</span> machine.<span class="f">wake</span>({ within: <span class="f">seconds</span>(wait) });
+  }
+  <span class="k">return</span> { kind: <span class="s">"gaveUp"</span>, tries: <span class="s">3</span> }; <span class="m">// the sender sees why</span>
+}</pre></div>
+		<ul><li>The waits are in <button class="path">${icon("files")}start.ts</button> if 20 seconds in all feels long.</li><li>After the third try, the sender gets an error that names the machine.</li></ul>
+	</div>
+	<div class="foot"><button class="icon" title="Copy answer">${icon("copy")}</button><button class="icon" title="Quote">${icon("quote")}</button><time>14:05</time></div>
+	<div class="said">Good. Add a test for the third try.</div>
+	<div class="run"><button class="runline" data-open="steps"><span class="beads">${piece("read")}${piece("edit")}${piece("command", true)}</span><span class="words">Running <code>node --test start.test.ts</code></span><span class="fig">18s</span></button></div>
+</div></div>
+<div class="dock"><div class="composer"><div class="field"><textarea rows="1" aria-label="Message" placeholder="Ask for a change, or type @ to mention"></textarea>
+	<div class="tools"><button class="icon" title="Attach a file">${icon("clip")}</button><button class="pick model" title="Model">Claude Sonnet${icon("down")}</button><button class="pick" title="Thinking: high"><svg class="dial" viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M9 9V0A9 9 0 0 0 0 9Z"/><path class="on" d="M11 9h9A9 9 0 0 0 11 0Z"/><path class="on" d="M11 11v9a9 9 0 0 0 9-9Z"/><path class="off" d="M9 11H0a9 9 0 0 0 9 9Z"/></svg><span class="long">High</span></button><span class="space"></span><button class="pick where" title="Works on This device">${icon("computer")}</button><button class="pick" title="Context: 31% used, $0.42"><span class="gauge"></span><span class="figs">31%</span></button><button class="key send" title="Send">${icon("up")}</button></div>
+</div></div></div>`;
+
+const views = `
+<div class="view" data-pane="changes"><div class="sum"><strong>2 files changed</strong><span class="plus">+31</span><span class="minus">-3</span><span class="bars"><i></i><i></i><i></i><i></i><i class="x"></i></span></div>
+	<div class="file"><header>${piece("edit")}<span class="p">start.ts</span><span class="z"><span class="plus">+14</span> <span class="minus">-3</span></span></header><div class="diff"><div class="hunk">@@ 41,9 @@ startSession</div><div class="ct">const target = await pick(project);</div><div class="de">const answer = await start(target);</div><div class="de">if (answer.kind === "asleep")</div><div class="de">  return { kind: "gone" };</div><div class="ad">const answer = await startAwake(</div><div class="ad">  start,</div><div class="ad">  target,</div><div class="ad">);</div><div class="ad">if (answer.kind === "gaveUp")</div><div class="ad">  return failed(target.name);</div><div class="ct">return answer;</div></div></div>
+	<div class="file"><header>${piece("edit")}<span class="p">start.test.ts</span><span class="z"><span class="plus">+17</span></span></header><div class="diff"><div class="ad">test("gives up after three", async () => {</div><div class="ad">  const machine = sleeper({ wakes: false });</div><div class="ad">  const answer = await startAwake(</div><div class="ad">    start,</div><div class="ad">    machine,</div><div class="ad">  );</div><div class="ad">  assert.equal(answer.kind, "gaveUp");</div><div class="ad">});</div></div></div></div>
+<div class="view" data-pane="steps" hidden><div class="sum"><strong>3 steps</strong><span>18s so far</span></div><ol class="line">${[["read", "Read start.test.ts", "88 lines"], ["edit", "Edited start.test.ts", "Added one test"], ["command", "Running the test", "node --test start.test.ts"]].map(([k, t, s], n) => `<li>${piece(k, n === 2)}<div><b>${t}</b><small>${s}</small></div></li>`).join("")}</ol></div>
+<div class="view term" data-pane="terminal" hidden><span class="m">~/Projects/pi-roam-plugins/pi-dispatcher</span>
+$ node --test start.test.ts
+<span class="ok">✔</span> starts on a machine that is awake <span class="m">(3ms)</span>
+<span class="ok">✔</span> wakes a sleeping machine once <span class="m">(6ms)</span>
+<span class="m">…</span> gives up after three</div>`;
+
+const win = $("#window");
+win.innerHTML = `
+<header class="bar"><button class="icon menu" title="Projects and sessions">${icon("menu")}</button>
+	<div class="title"><span id="titletile" style="display:contents"></span><div><div class="name" id="name"></div><div class="where"><span id="project"></span> on This device</div></div></div>
+	<div class="frieze" id="frieze" data-state="working"></div>
+	<button class="chip" title="Plugins">${icon("plug")}<span>Plugins</span></button><button class="me" title="Mark">M</button></header>
+<div class="strip" role="tablist" aria-label="Views">${[["chat", "Conversation", "chat"], ...TABS].map(([id, name, i]) => `<button role="tab" data-view="${id}">${icon(i)}${name}</button>`).join("")}</div>
+<div class="body">${rail()}
+	<main class="pane main"><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">${icon("chat")}<span>Conversation</span></button><button class="icon" title="Add a view">${icon("plus")}</button></div><div class="sheet">${transcript}</div></main>
+	<aside class="pane side"><div class="tabs" role="tablist">${TABS.map(([id, name, i]) => `<button class="tab" role="tab" data-view="${id}">${icon(i)}<span>${name}</span></button>`).join("")}<button class="icon" title="Add a view">${icon("plus")}</button></div><div class="sheet" id="side">${views}</div></aside>
+</div><button class="scrim" aria-label="Close the sidebar"></button>`;
+
+$("#about").innerHTML = `
+<div><h2>Quarter Turn</h2><p>Pi's own mark is a small grid of colored cells. This theme takes that idea and cuts the cells into quarter circles.</p><p><b>Color says which project, shape says what kind, motion says it's working.</b> Click any session and the window takes on its project's color.</p></div>
+<div><h3>Signature elements</h3><ul><li>A 2 by 2 tile per session, drawn from its id. It turns while the agent works, goes pale when idle and loses a corner when a run fails.</li><li>The tile unrolled as a frieze in the title bar, on the project's gradient.</li><li>Runs as a string of pieces: circle for read, arch for search, quarter for edit, square for command.</li><li>One square corner on every bubble, key and selected row.</li></ul></div>
+<div><h3>Palette, one set per project</h3><div class="sw">${PROJECTS.map((p) => `<div data-hue="${p.hue}">${tile(p.name, "on")}<span>${p.hue[0].toUpperCase() + p.hue.slice(1)}</span><i title="Contrast piece"></i><i title="Text"></i></div>`).join("")}</div></div>
+<div><h3>Tokens and CSS only</h3><ul><li>Surfaces, text, borders and radii in light and dark</li><li>Bubbles, code blocks, composer frame, pressed keys, the floor gradient</li></ul><h3 style="margin-top:10px">Component replacements</h3><ul><li><code>RailView</code>, <code>RailRowView</code>: trays and tiles, also in the collapsed rail</li><li><code>TitleBarView</code>: the frieze, plus a small page hold that sets the open project's color</li><li><code>PaneTabBar</code>, <code>SessionStripView</code>: cut tabs</li><li><code>WorkingMark</code>, <code>SessionMark</code>: the turning tile</li><li>Run lines have no token of their own, so the pieces need a new <code>Transcript</code> or a hook upstream</li></ul></div>`;
+$("#logo").innerHTML = tile("Quarter Turn", "working", 26);
+
+/* ---------- Behaviour ---------- */
+function open(row) {
+	const project = PROJECTS.find((p) => p.name === row.dataset.project), name = row.dataset.name;
+	$$(".row", win).forEach((r) => r.toggleAttribute("aria-current", false)); row.setAttribute("aria-current", "page");
+	$(".place", row.closest(".tray")).setAttribute("aria-expanded", "true");
+	for (const el of [win, $("#about"), $(".controls")]) el.dataset.hue = project.hue;
+	$("#name").textContent = name; $("#project").textContent = project.name;
+	$("#titletile").innerHTML = tile(name, row.dataset.state === "idle" ? "on" : row.dataset.state, 34);
+	$("#frieze").innerHTML = frieze(name); $("#frieze").dataset.state = row.dataset.state;
+	win.removeAttribute("data-drawer");
+}
+function show(view) {
+	win.dataset.view = view;
+	const side = view === "chat" ? ($(".side .tab[aria-selected=true]")?.dataset.view ?? "changes") : view;
+	$$(".strip button").forEach((b) => b.setAttribute("aria-selected", b.dataset.view === view));
+	$$(".side .tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.view === side));
+	$$("#side .view").forEach((v) => { v.hidden = v.dataset.pane !== side; });
+	$("#side").dataset.first = side === "changes" ? "yes" : "no"; $("#side").style.background = side === "terminal" ? "var(--code)" : "";
+}
+const press = (key, value) => $$(`[data-set-${key}]`).forEach((b) => b.setAttribute("aria-pressed", b.getAttribute(`data-set-${key}`) === value));
+document.addEventListener("click", (event) => {
+	const b = event.target.closest("button"); if (!b) return;
+	if (b.dataset.setTheme) { document.documentElement.dataset.theme = b.dataset.setTheme; press("theme", b.dataset.setTheme); }
+	else if (b.dataset.setForm) { document.documentElement.dataset.form = b.dataset.setForm; press("form", b.dataset.setForm); win.removeAttribute("data-drawer"); }
+	else if (b.matches(".row")) open(b);
+	else if (b.dataset.view) show(b.dataset.view);
+	else if (b.dataset.open) show(b.dataset.open);
+	else if (b.matches(".place, .runline")) b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
+	else if (b.matches(".menu")) win.toggleAttribute("data-drawer");
+	else if (b.matches(".scrim")) win.removeAttribute("data-drawer");
+});
+open($(".row", win)); show("chat");
+/* #dark, #phone, #drawer, #steps, #project=convoke open a given state. */
+for (const part of location.hash.slice(1).split("&")) {
+	if (part === "dark") $("[data-set-theme=dark]").click();
+	if (part === "phone") $("[data-set-form=phone]").click();
+	if (part === "drawer") win.setAttribute("data-drawer", "");
+	if (part === "steps" || part === "terminal") show(part);
+	if (part.startsWith("project=")) $(`.row[data-project="${part.slice(8)}"]`)?.click();
+}
+</script>
+</body>
+</html>

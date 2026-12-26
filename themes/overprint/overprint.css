@@ -1,0 +1,4 @@
+/* Overprint. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS"). */
+:root[data-theme-style="overprint"][data-theme-style] {
+	--semantic-color-background-canvas: light-dark(#ffffff, #170e1d);
+}

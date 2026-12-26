@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" data-color-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overprint: a theme concept for Pi Roam</title>
+<style>
+/* ---------- Tokens: what the theme would set over --semantic-* ---------- */
+:root{
+  --serif:"Niphra Serif","Charter","Bitstream Charter","Century Schoolbook","TeX Gyre Schola","Georgia",serif;
+  --sans:"Niphra Sans","Helvetica Neue","TeX Gyre Heros","Arial",sans-serif;
+  --mono:"Niphra Mono","SF Mono","JetBrainsMono NF","Cascadia Mono","Menlo","Consolas",monospace;
+  --tone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='300' viewBox='0 0 10 300'%3E%3Ccircle cx='5' cy='15' r='0.51'/%3E%3Ccircle cy='20' r='0.57'/%3E%3Ccircle cx='10' cy='20' r='0.57'/%3E%3Ccircle cx='5' cy='25' r='0.63'/%3E%3Ccircle cy='30' r='0.7'/%3E%3Ccircle cx='10' cy='30' r='0.7'/%3E%3Ccircle cx='5' cy='35' r='0.77'/%3E%3Ccircle cy='40' r='0.84'/%3E%3Ccircle cx='10' cy='40' r='0.84'/%3E%3Ccircle cx='5' cy='45' r='0.91'/%3E%3Ccircle cy='50' r='0.98'/%3E%3Ccircle cx='10' cy='50' r='0.98'/%3E%3Ccircle cx='5' cy='55' r='1.05'/%3E%3Ccircle cy='60' r='1.13'/%3E%3Ccircle cx='10' cy='60' r='1.13'/%3E%3Ccircle cx='5' cy='65' r='1.2'/%3E%3Ccircle cy='70' r='1.28'/%3E%3Ccircle cx='10' cy='70' r='1.28'/%3E%3Ccircle cx='5' cy='75' r='1.36'/%3E%3Ccircle cy='80' r='1.43'/%3E%3Ccircle cx='10' cy='80' r='1.43'/%3E%3Ccircle cx='5' cy='85' r='1.51'/%3E%3Ccircle cy='90' r='1.59'/%3E%3Ccircle cx='10' cy='90' r='1.59'/%3E%3Ccircle cx='5' cy='95' r='1.67'/%3E%3Ccircle cy='100' r='1.75'/%3E%3Ccircle cx='10' cy='100' r='1.75'/%3E%3Ccircle cx='5' cy='105' r='1.83'/%3E%3Ccircle cy='110' r='1.91'/%3E%3Ccircle cx='10' cy='110' r='1.91'/%3E%3Ccircle cx='5' cy='115' r='1.99'/%3E%3Ccircle cy='120' r='2.08'/%3E%3Ccircle cx='10' cy='120' r='2.08'/%3E%3Ccircle cx='5' cy='125' r='2.16'/%3E%3Ccircle cy='130' r='2.24'/%3E%3Ccircle cx='10' cy='130' r='2.24'/%3E%3Ccircle cx='5' cy='135' r='2.33'/%3E%3Ccircle cy='140' r='2.41'/%3E%3Ccircle cx='10' cy='140' r='2.41'/%3E%3Ccircle cx='5' cy='145' r='2.5'/%3E%3Ccircle cy='150' r='2.58'/%3E%3Ccircle cx='10' cy='150' r='2.58'/%3E%3Ccircle cx='5' cy='155' r='2.67'/%3E%3Ccircle cy='160' r='2.75'/%3E%3Ccircle cx='10' cy='160' r='2.75'/%3E%3Ccircle cx='5' cy='165' r='2.84'/%3E%3Ccircle cy='170' r='2.93'/%3E%3Ccircle cx='10' cy='170' r='2.93'/%3E%3Ccircle cx='5' cy='175' r='3.01'/%3E%3Ccircle cy='180' r='3.1'/%3E%3Ccircle cx='10' cy='180' r='3.1'/%3E%3Ccircle cx='5' cy='185' r='3.19'/%3E%3Ccircle cy='190' r='3.28'/%3E%3Ccircle cx='10' cy='190' r='3.28'/%3E%3Ccircle cx='5' cy='195' r='3.37'/%3E%3Ccircle cy='200' r='3.46'/%3E%3Ccircle cx='10' cy='200' r='3.46'/%3E%3Ccircle cx='5' cy='205' r='3.54'/%3E%3Ccircle cy='210' r='3.63'/%3E%3Ccircle cx='10' cy='210' r='3.63'/%3E%3Ccircle cx='5' cy='215' r='3.72'/%3E%3Ccircle cy='220' r='3.81'/%3E%3Ccircle cx='10' cy='220' r='3.81'/%3E%3Ccircle cx='5' cy='225' r='3.91'/%3E%3Ccircle cy='230' r='4.0'/%3E%3Ccircle cx='10' cy='230' r='4.0'/%3E%3Ccircle cx='5' cy='235' r='4.09'/%3E%3Ccircle cy='240' r='4.18'/%3E%3Ccircle cx='10' cy='240' r='4.18'/%3E%3Ccircle cx='5' cy='245' r='4.27'/%3E%3Ccircle cy='250' r='4.36'/%3E%3Ccircle cx='10' cy='250' r='4.36'/%3E%3Ccircle cx='5' cy='255' r='4.46'/%3E%3Ccircle cy='260' r='4.55'/%3E%3Ccircle cx='10' cy='260' r='4.55'/%3E%3Ccircle cx='5' cy='265' r='4.64'/%3E%3Ccircle cy='270' r='4.74'/%3E%3Ccircle cx='10' cy='270' r='4.74'/%3E%3Ccircle cx='5' cy='275' r='4.83'/%3E%3Ccircle cy='280' r='4.92'/%3E%3Ccircle cx='10' cy='280' r='4.92'/%3E%3Ccircle cx='5' cy='285' r='5.02'/%3E%3Ccircle cy='290' r='5.11'/%3E%3Ccircle cx='10' cy='290' r='5.11'/%3E%3Ccircle cx='5' cy='295' r='5.21'/%3E%3Ccircle cy='300' r='5.3'/%3E%3Ccircle cx='10' cy='300' r='5.3'/%3E%3C/svg%3E");
+}
+[data-color-scheme=light]{
+  color-scheme:light;
+  --paper:#fff; --surface:#faf6f8; --raised:#fff;
+  --ink:#25102e; --ink2:#68546f; --line:#e8dfe9; --hover:rgba(37,16,46,.07);
+  --you:#f0472b; --you2:#ff9a3d; --you-text:#bd2c10;
+  --pi:#2a3bdb; --pi2:#5b4df0; --pi-text:#2a3bdb;
+  --gold:#ffc233; --lens:#25102e;
+  --rail:linear-gradient(176deg,#ffce47 0%,#ffbb33 52%,#ff9d45 100%);
+  --rail-dot:#ff7857; --rail-ink:#25102e; --rail-ink2:#4a2610; --rail-hover:rgba(255,255,255,.34);
+  --new:#25102e; --new-ink:#fff;
+  --msg:linear-gradient(100deg,#ff8468,#ffa455 62%,#ffc04a); --msg-ink:#25102e;
+  --add:#e9ebff; --add-ink:#2131b8; --del:#ffece6; --del-ink:#b02a10;
+  --block:#25102e; --desk:#ece4ee;
+  --shadow:0 1px 2px rgba(37,16,46,.06),0 10px 30px -12px rgba(37,16,46,.22);
+}
+[data-color-scheme=dark]{
+  color-scheme:dark;
+  --paper:#170e1d; --surface:#1f1427; --raised:#241830;
+  --ink:#f9f0f4; --ink2:#bba9c3; --line:#382942; --hover:rgba(249,240,244,.08);
+  --you:#ff6a48; --you2:#ffae45; --you-text:#ff9276;
+  --pi:#7080ff; --pi2:#9a86ff; --pi-text:#a3aeff;
+  --gold:#ffc548; --lens:#fff3e2;
+  --rail:linear-gradient(176deg,#391645 0%,#561a45 50%,#87293a 100%);
+  --rail-dot:#bb421f; --rail-ink:#fff3ea; --rail-ink2:#ffe6de; --rail-hover:rgba(255,255,255,.1);
+  --new:#ffc548; --new-ink:#25102e;
+  --msg:linear-gradient(100deg,#a93520,#b84a1b 62%,#a85c10); --msg-ink:#fffaf5;
+  --add:#232556; --add-ink:#c3caff; --del:#48201f; --del-ink:#ffb8a6;
+  --block:#0d0712; --desk:#0b060e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+pre,code,.w,.diff{font-variant-ligatures:none!important;font-feature-settings:"calt" 0,"liga" 0!important}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--pi);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- The signature: two inks and what they print together ---------- */
+.reg{--d:9px;--off:5px;position:relative;display:inline-block;flex:none;width:calc(var(--d) + var(--off));height:var(--d)}
+.reg i{position:absolute;top:0;left:0;width:var(--d);height:var(--d);border-radius:50%}
+.reg .a{background:var(--you)}
+.reg .b{background:var(--pi);transform:translateX(var(--off))}
+.reg .l{overflow:hidden;background:none}
+.reg .l i{background:var(--lens);transform:translateX(var(--off))}
+.reg.run .b,.reg.run .l i{animation:meet 1.9s cubic-bezier(.6,0,.4,1) infinite alternate}
+@keyframes meet{from{transform:translateX(calc(var(--off)*1.25))}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.reg i{animation:none!important}}
+
+/* ---------- Concept bar (not part of the theme) ---------- */
+.bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:9px 14px;font-size:13px}
+.bar b{font:700 17px/1 var(--serif);letter-spacing:-.01em}
+.bar .sp{flex:1}
+.seg{display:flex;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:99px;padding:2px}
+.seg button{padding:4px 12px;border-radius:99px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.link{text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+
+/* ---------- App frame ---------- */
+.stage{padding:0 14px 14px}
+.app{position:relative;display:flex;height:clamp(620px,calc(100vh - var(--bar,62px)),940px);background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);isolation:isolate}
+.stage[data-view=phone] .app{width:390px;max-width:100%;height:clamp(620px,calc(100vh - var(--bar,62px)),800px);margin:auto;border-radius:30px}
+
+/* Rail */
+.rail{position:relative;width:252px;flex:none;display:flex;flex-direction:column;background:var(--rail);color:var(--rail-ink);isolation:isolate}
+.rail::after{content:"";position:absolute;inset:auto 0 0;height:300px;z-index:-1;background:var(--rail-dot);-webkit-mask:var(--tone) 0 100%/10px 300px repeat-x;mask:var(--tone) 0 100%/10px 300px repeat-x}
+.rtop{padding:12px 12px 8px;display:grid;gap:4px}
+.new{display:flex;align-items:center;gap:9px;background:var(--new);color:var(--new-ink);border-radius:8px;padding:9px 12px;font-weight:700}
+.new kbd,.find kbd{margin-left:auto;font:12px var(--mono);opacity:.75}
+.find{display:flex;align-items:center;gap:9px;border-radius:8px;padding:8px 12px}
+.find:hover,.row:hover{background:var(--rail-hover)}
+.rows{flex:1;overflow:auto;padding:4px 0 20px 12px;scrollbar-width:none}
+.proj{display:flex;align-items:center;gap:10px;width:100%;padding:14px 12px 6px 6px;font:700 16px/1.2 var(--serif);letter-spacing:-.01em}
+.stamp{position:relative;width:22px;height:22px;border-radius:5px;overflow:hidden;background:var(--paper);flex:none}
+.stamp i{position:absolute;border-radius:50%}
+.stamp .x{overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:6px 12px 6px 9px;border-radius:8px 0 0 8px;color:var(--rail-ink)}
+.row .m{width:16px;display:grid;place-items:center;flex:none}
+.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t{font-size:12px;color:var(--rail-ink2);font-variant-numeric:tabular-nums}
+.row.unread .n{font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--pi)}
+[data-color-scheme=dark] .rail .dot{background:var(--pi-text)}
+.ring{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
+/* the open session is the page itself, cut into the rail */
+.row[aria-current]{background:var(--paper);color:var(--ink);font-weight:700}
+.row[aria-current] .t{color:var(--ink2);font-weight:400}
+.row[aria-current]::before,.row[aria-current]::after{content:"";position:absolute;right:0;width:10px;height:10px;pointer-events:none}
+.row[aria-current]::before{top:-10px;background:radial-gradient(circle at 0 0,transparent 9.5px,var(--paper) 10px)}
+.row[aria-current]::after{bottom:-10px;background:radial-gradient(circle at 0 100%,transparent 9.5px,var(--paper) 10px)}
+.foot{display:flex;align-items:center;gap:2px;padding:10px 12px}
+.ib{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;position:relative}
+.ib:hover{background:var(--hover)}
+.rail .ib:hover{background:var(--rail-hover)}
+.foot .sp,.tb .sp{flex:1}
+.foot .home,.rail .home:hover{background:var(--paper)}
+.badge{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--pi);box-shadow:0 0 0 2px var(--rail-dot)}
+[data-color-scheme=dark] .badge{background:var(--pi-text)}
+
+/* compact rail */
+.app[data-compact] .rail{width:60px}
+.app[data-compact] :is(.new span,.new kbd,.find span,.find kbd,.proj span:last-child,.row .n,.row .t,.foot .hidec){display:none}
+.app[data-compact] :is(.new,.find){justify-content:center;padding:9px 0}
+.app[data-compact] .proj{padding:12px 6px 5px 7px}
+.app[data-compact] .foot{flex-direction:column}
+.app[data-compact] .foot .sp{display:none}
+
+/* Main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--paper)}
+.tb{display:flex;align-items:center;gap:6px;height:48px;padding:0 10px 0 30px;flex:none}
+.crumb{min-width:0;display:flex;align-items:center;gap:8px;color:var(--ink2);white-space:nowrap}
+.crumb strong{font:700 15.5px/1.2 var(--serif);color:var(--ink);overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s}
+.app[data-past] .crumb strong,.app[data-show=side][data-size=phone] .crumb strong{opacity:1;transform:none}
+.face{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 12px/1 var(--sans);color:#25102e;background:linear-gradient(135deg,var(--you),var(--you2));margin:0 4px}
+.only-phone{display:none}
+.scroll{flex:1;overflow:auto;position:relative;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.col{max-width:720px;margin:auto;padding:0 28px 28px}
+
+/* The cover */
+.cover{position:relative;min-height:196px;padding:22px 190px 26px 0;display:flex;flex-direction:column;justify-content:flex-end}
+.cover h1{margin:0;font:700 40px/1.03 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+.cover p{margin:12px 0 0;color:var(--ink2)}
+.art{--d:142px;--off:62px;position:absolute;right:-22px;top:14px}
+.art .a{background:linear-gradient(200deg,var(--you2),var(--you) 78%)}
+.art .b{background:linear-gradient(200deg,var(--pi),var(--pi2));-webkit-mask:var(--tone) 0 -90px/10px 300px repeat-x;mask:var(--tone) 0 -90px/10px 300px repeat-x}
+.art .l i{background:var(--lens)}
+
+.you{display:flex;justify-content:flex-end;margin:6px 0 24px}
+.you p{margin:0;max-width:min(88%,500px);background:var(--msg);color:var(--msg-ink);padding:13px 18px 14px;border-radius:18px 18px 3px 18px;font-size:15.5px;line-height:1.5}
+
+/* Steps, set as a contents page */
+.runline{display:flex;align-items:center;gap:10px;color:var(--ink2);padding:6px 0;width:100%}
+.runline:hover{color:var(--ink)}
+.runline .i{width:16px;height:16px;transition:transform .2s}
+.runline[aria-expanded=true] .i{transform:rotate(90deg)}
+.steps{list-style:none;margin:2px 0 20px;padding:0}
+.steps[hidden]{display:none}
+.steps button{display:flex;align-items:baseline;width:100%;padding:5px 0;gap:8px}
+.steps b{font:700 15px/1.3 var(--serif)}
+.steps .w{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.4 var(--mono);color:var(--ink)}
+.steps .d{flex:1;min-width:18px;height:3px;align-self:center;margin-top:6px;background:radial-gradient(circle at 1.5px 1.5px,color-mix(in srgb,var(--ink2) 60%,transparent) 1px,transparent 1.3px) 0 0/7px 3px repeat-x}
+.steps .r{white-space:nowrap;color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.steps button:hover .d{background:linear-gradient(90deg,var(--you),var(--gold)) center/100% 2px no-repeat}
+.plus{color:var(--add-ink)}.minus{color:var(--del-ink)}
+
+.ans{font-size:15.5px;line-height:1.62}
+.ans h2{font:700 23px/1.2 var(--serif);letter-spacing:-.018em;margin:0 0 8px}
+.ans p{margin:0 0 14px}
+.ans code{font:.88em var(--mono);background:var(--hover);padding:.12em .36em;border-radius:4px}
+.ans a{color:var(--pi-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.code{margin:18px 0;border-radius:10px;background:var(--block);color:#f6ecf2;overflow:hidden;position:relative}
+[data-color-scheme=dark] .code{box-shadow:inset 0 0 0 1px var(--line)}
+.code header{display:flex;align-items:center;justify-content:space-between;padding:9px 8px 0 18px;font:12.5px var(--mono);color:#cbb8d2}
+.code header button{padding:5px 10px;border-radius:6px;font-family:var(--sans)}
+.code header button:hover{background:rgba(255,255,255,.1);color:#fff}
+.code pre{margin:0;padding:8px 18px 17px;overflow:auto;font:13px/1.65 var(--mono);scrollbar-width:thin;scrollbar-color:#5a4364 transparent}
+.k{color:#ff9478}.s{color:#ffd066}.f{color:#a9b3ff}.c{color:#b7a3bf}
+.afoot{display:flex;align-items:center;gap:2px;color:var(--ink2);font-size:13px;margin:2px 0 26px -8px}
+.afoot .ib{width:32px;height:32px}.afoot span{margin-left:8px}
+.live{display:flex;align-items:center;gap:12px;font-size:15px}
+.live .reg{--d:16px;--off:10px}
+.live em{font-style:normal;color:var(--ink2)}
+
+/* Composer */
+.dock{flex:none;width:100%;max-width:720px;margin:auto;padding:0 28px 14px}
+.comp{background:linear-gradient(var(--raised),var(--raised)) padding-box,linear-gradient(95deg,color-mix(in srgb,var(--you) 55%,var(--line)),color-mix(in srgb,var(--gold) 70%,var(--line))) border-box;border:1.5px solid transparent;border-radius:16px;box-shadow:var(--shadow)}
+.comp:focus-within{background:linear-gradient(var(--raised),var(--raised)) padding-box,linear-gradient(95deg,var(--you),var(--gold) 45%,var(--pi)) border-box}
+.comp textarea{display:block;width:100%;border:0;background:none;resize:none;outline:0;padding:14px 18px 4px;font-size:15.5px;line-height:1.5;height:52px}
+.comp textarea::placeholder{color:var(--ink2);opacity:1}
+.cf{display:flex;align-items:center;gap:4px;padding:4px 8px 8px 10px}
+.pick{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:99px;white-space:nowrap}
+.pick:hover,.pick[aria-expanded=true]{background:var(--hover)}
+.pick .i{width:14px;height:14px}
+.cf .sp{flex:1}
+.fig{color:var(--ink2);font-size:13px;margin-right:8px;white-space:nowrap}
+.send{position:relative;width:52px;height:38px;flex:none}
+.send i{position:absolute;top:0;width:38px;height:38px;border-radius:50%;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
+.send .a{right:0;background:linear-gradient(135deg,var(--you),var(--you2))}
+.send .b{right:0;background:var(--pi);transform:translateX(-12px)}
+.send .l{right:0;overflow:hidden;background:none}
+.send .l i{left:0;background:#25102e;transform:translateX(-12px)}
+.send svg{position:absolute;right:7px;top:7px;width:24px;height:24px;color:#fff;stroke-width:2.2}
+.send:hover .b,.send:hover .l i{transform:none}
+.menu{position:absolute;bottom:52px;left:8px;z-index:5;width:270px;padding:6px;background:var(--raised);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border-radius:8px}
+.menu button:hover{background:var(--hover)}
+.menu button span:last-child{margin-left:auto;color:var(--ink2);font-size:13px}
+.menu .on{font-weight:700}.menu .on span:last-child{font-weight:400}
+.compwrap{position:relative}
+.compwrap::before{content:"";position:absolute;inset:-28px 0 auto;height:28px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+
+/* Side pane */
+.side{width:min(35%,392px);flex:none;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line)}
+.app[data-noside]:not([data-size=phone]) .side{display:none}
+.tabs{display:flex;align-items:stretch;height:48px;flex:none;padding-left:6px;overflow:hidden}
+.tabs [role=tab]{position:relative;padding:0 13px;color:var(--ink2);white-space:nowrap}
+.tabs [role=tab]:hover{color:var(--ink)}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:700}
+.tabs [aria-selected=true]::after{content:"";position:absolute;inset:auto 13px 8px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--you),var(--gold))}
+.tabs .ib{margin:7px 6px 0 auto}
+.pane{flex:1;overflow:auto;padding:8px 18px 20px}
+.pane[hidden]{display:none}
+.pane h3{font:700 23px/1.15 var(--serif);letter-spacing:-.02em;margin:6px 0 2px}
+.pane .sub{margin:0 0 14px;color:var(--ink2)}
+.fr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:8px}
+.fr:hover{background:var(--hover)}
+.fr .w{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr.on{font-weight:700}
+.fr small{font-size:13px;font-weight:400;white-space:nowrap}
+.diff{margin:12px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:auto;font:12.5px/1.7 var(--mono);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.diff>div{width:max-content;min-width:100%;padding:8px 0}
+.diff span{display:block;padding:0 14px 0 0;white-space:pre}
+.diff span::before{content:attr(n);display:inline-block;width:34px;margin-right:10px;text-align:right;color:var(--ink2)}
+.diff .p{background:var(--add);color:var(--add-ink)}.diff .q{background:var(--del);color:var(--del-ink)}
+.tree{line-height:2.1}.tree div{display:flex;gap:9px;align-items:center}
+.term{font:12.5px/1.7 var(--mono);white-space:pre-wrap;margin:4px 0;overflow-wrap:anywhere}
+
+/* Phone */
+.strip{display:none}
+.scrim{display:none}
+.app[data-size=phone] .only-phone{display:grid}
+.app[data-size=phone] .no-phone{display:none}
+.app[data-size=phone]{flex-direction:column}
+.app[data-size=phone] .tb{padding:0 8px;height:52px}
+.app[data-size=phone] .ib{width:44px;height:44px}
+.app[data-size=phone] .crumb strong{font-size:17px}
+.app[data-size=phone] .rail{position:absolute;inset:0 auto 0 0;width:min(84%,310px);z-index:9;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.app[data-size=phone][data-drawer] .rail{transform:none;visibility:visible}
+.app[data-size=phone][data-drawer] .scrim{display:block;position:absolute;inset:0;z-index:8;background:rgba(37,16,46,.45)}
+.app[data-size=phone] .row{min-height:44px}
+.app[data-size=phone] .main{min-height:0}
+.app[data-size=phone] .strip{display:flex;gap:4px;padding:0 12px 6px;overflow:auto;scrollbar-width:none;flex:none}
+.strip button{position:relative;padding:9px 10px;white-space:nowrap;color:var(--ink2);min-height:40px}
+.strip [aria-pressed=true]{color:var(--ink);font-weight:700}
+.strip [aria-pressed=true]::after{content:"";position:absolute;inset:auto 10px 3px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--you),var(--gold))}
+.app[data-size=phone] .col{padding:0 18px 20px}
+.app[data-size=phone] .dock{padding:0 10px 10px}
+.app[data-size=phone] .cover{min-height:122px;padding:14px 122px 22px 0}
+.app[data-size=phone] .cover h1{font-size:29px}
+.app[data-size=phone] .art{--d:98px;--off:44px;right:-40px;top:4px}
+.app[data-size=phone] .fig{display:none}
+.app[data-size=phone] .side{display:none}
+.app[data-size=phone][data-show=side] .side{display:flex;width:auto;flex:1;min-height:0;border:0;background:var(--paper)}
+.app[data-size=phone][data-show=side] .tabs,.app[data-size=phone][data-show=side] :is(.scroll,.dock){display:none}
+.app[data-size=phone][data-show=side] .main{flex:none}
+.app[data-size=phone] .send{width:56px;height:44px}
+.app[data-size=phone] .send i{width:44px;height:44px}.app[data-size=phone] .send svg{top:10px;right:10px}
+.app:is([data-size=mid],[data-size=cozy]) .tb{padding-left:20px}
+.app:is([data-size=mid],[data-size=cozy]) .cover{padding-right:150px}
+.app:is([data-size=mid],[data-size=cozy]) .cover h1{font-size:31px}
+.app:is([data-size=mid],[data-size=cozy]) .art{--d:112px;--off:46px}
+.app[data-size=mid] .side{width:36%}
+.app[data-size=cozy] .side{width:29%}
+.app[data-size=cozy]:not([data-compact]) .rail{width:220px}
+.app[data-size=cozy] .tabs [role=tab]{padding:0 10px}
+.app[data-size=cozy] .tabs [aria-selected=true]::after{left:10px;right:10px}
+.app:is([data-size=mid],[data-size=cozy]) .fig{display:none}
+.app:is([data-size=mid],[data-size=cozy]) :is(.col,.dock){padding-left:20px;padding-right:20px}
+
+.app[data-size=phone]:is([data-past],[data-show=side]) .where{display:none}
+.app[data-size=phone]:not([data-past],[data-show=side]) .crumb strong{display:none}
+@media (max-width:780px){.bar .what{display:none}.bar{padding:9px 14px;gap:8px 10px}}
+
+/* Note */
+.note{max-width:1080px;margin:14px auto 40px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 40px;line-height:1.5}
+.note h2{font:700 30px/1.05 var(--serif);letter-spacing:-.025em;margin:0 0 8px}
+.note h3{font:700 16px/1.2 var(--serif);margin:0 0 8px}
+.note p{margin:0 0 10px}.note ul{margin:0;padding-left:17px}.note li{margin-bottom:6px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-radius:8px;overflow:hidden;margin-top:12px}
+.sw div{height:46px}
+.swl{display:grid;grid-template-columns:repeat(6,1fr);font-size:12px;margin-top:5px;color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plus" viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11"/></symbol>
+<symbol id="find" viewBox="0 0 18 18"><circle cx="8" cy="8" r="4.7"/><path d="m11.6 11.6 3.4 3.4"/></symbol>
+<symbol id="side" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M7 3.5v11"/></symbol>
+<symbol id="sider" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M11 3.5v11"/></symbol>
+<symbol id="inbox" viewBox="0 0 18 18"><path d="M3 10 4.8 4h8.4L15 10v4H3zM3 10h3.5l1 1.8h3l1-1.8H15"/></symbol>
+<symbol id="gear" viewBox="0 0 18 18"><path d="M3 5.5h6M13 5.5h2M3 12.5h2M9 12.5h6"/><circle cx="11" cy="5.5" r="1.9"/><circle cx="7" cy="12.5" r="1.9"/></symbol>
+<symbol id="chev" viewBox="0 0 18 18"><path d="m7 4.5 4.5 4.5L7 13.5"/></symbol>
+<symbol id="down" viewBox="0 0 18 18"><path d="M4.5 7 9 11.5 13.5 7"/></symbol>
+<symbol id="copy" viewBox="0 0 18 18"><rect x="6.5" y="6.5" width="8" height="8" rx="1.6"/><path d="M11.5 4.5v-1h-8v8h1"/></symbol>
+<symbol id="quote" viewBox="0 0 18 18"><path d="M3.5 4.5h11v7.5H9l-3.2 2.7V12H3.5z"/></symbol>
+<symbol id="share" viewBox="0 0 18 18"><path d="M9 11V3M6 5.8 9 3l3 2.8M4 9.5V15h10V9.5"/></symbol>
+<symbol id="lines" viewBox="0 0 18 18"><path d="M3 6h12M3 12h8"/></symbol>
+<symbol id="up" viewBox="0 0 18 18"><path d="M9 14.5v-11M4.5 8 9 3.5 13.5 8"/></symbol>
+<symbol id="file" viewBox="0 0 18 18"><path d="M5 2.8h5l3.5 3.5v9H5zM10 2.8v3.5h3.5"/></symbol>
+<symbol id="fold" viewBox="0 0 18 18"><path d="M2.5 14V4h4.6l1.6 2h6.8v8z"/></symbol>
+</defs></svg>
+
+<div class="bar">
+  <b>Overprint</b><span class="what">Theme concept for Pi Roam</span><span class="sp"></span>
+  <button class="link" id="why">What makes this one</button>
+  <div class="seg" role="group" aria-label="Color scheme"><button data-scheme="light" aria-pressed="true">Light</button><button data-scheme="dark" aria-pressed="false">Dark</button></div>
+  <div class="seg" role="group" aria-label="Layout"><button data-view="desktop" aria-pressed="true">Desktop</button><button data-view="phone" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="stage" data-view="desktop"><div class="app" data-size="wide" data-show="chat">
+
+<nav class="rail" aria-label="Projects and sessions">
+  <div class="rtop">
+    <button class="new" title="New session"><svg class="i"><use href="#plus"/></svg><span>New session</span><kbd>⌘J</kbd></button>
+    <button class="find" title="Search"><svg class="i"><use href="#find"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  </div>
+  <div class="rows" id="rows"></div>
+  <div class="foot">
+    <a class="ib home" href="#" title="Home" aria-label="Home"><svg width="16" height="16" viewBox="0 0 4 4" shape-rendering="crispEdges"><g id="pim"><rect width="3" height="1" fill="var(--you)"/><rect x="2" y="1" width="1" height="1" fill="var(--you)"/><rect y="1" width="1" height="3" fill="var(--pi)"/><rect x="1" y="2" width="1" height="1" fill="var(--pi)"/><rect x="3" y="2" width="1" height="2" fill="var(--gold)"/></g></svg></a>
+    <button class="ib no-phone" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar"><svg class="i"><use href="#side"/></svg></button>
+    <span class="sp"></span>
+    <button class="ib" title="Inbox, 1 waiting" aria-label="Inbox, 1 waiting"><svg class="i"><use href="#inbox"/></svg><span class="badge"></span></button>
+    <button class="ib hidec" title="Settings" aria-label="Settings"><svg class="i"><use href="#gear"/></svg></button>
+  </div>
+</nav>
+<div class="scrim"></div>
+
+<section class="main">
+  <header class="tb">
+    <button class="ib only-phone" id="burger" aria-label="Open sidebar"><svg class="i"><use href="#lines"/></svg></button>
+    <div class="crumb"><span class="where">pi-roam-plugins</span><strong>Hold to talk, swipe to scroll</strong></div>
+    <span class="sp"></span>
+    <span class="face no-phone" title="Mark is here">M</span>
+    <button class="ib" title="Share" aria-label="Share"><svg class="i"><use href="#share"/></svg></button>
+    <button class="ib no-phone" id="toggleside" title="Side pane" aria-label="Show or hide the side pane"><svg class="i"><use href="#sider"/></svg></button>
+  </header>
+  <div class="strip" role="group" aria-label="Session tabs">
+    <button data-go="chat" aria-pressed="true">Chat</button><button data-go="changes" aria-pressed="false">Changes</button><button data-go="files" aria-pressed="false">Files</button><button data-go="terminal" aria-pressed="false">Terminal</button>
+  </div>
+  <div class="scroll" id="scroll" tabindex="-1"><div class="col">
+    <div class="cover">
+      <span class="reg art" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="l"><i></i></i></span>
+      <h1>Hold to talk, swipe to scroll</h1>
+      <p>Started by Mark at 9:12, on This device</p>
+    </div>
+
+    <div class="you"><p>Holding the mic button on my phone scrolls the page instead of recording. Make a hold record, but a swipe that starts on the button should still scroll.</p></div>
+
+    <button class="runline" aria-expanded="true" aria-controls="steps"><svg class="i"><use href="#chev"/></svg><span>Worked for 2 min 14 s, 5 steps</span></button>
+    <ol class="steps" id="steps">
+      <li><button><b>Read</b><span class="w">hold-button.tsx</span><span class="d"></span><span class="r">148 lines</span></button></li>
+      <li><button><b>Searched</b><span class="w">touch-action</span><span class="d"></span><span class="r">3 matches</span></button></li>
+      <li><button><b>Edited</b><span class="w">hold-button.tsx</span><span class="d"></span><span class="r"><span class="plus">+14</span> <span class="minus">−5</span></span></button></li>
+      <li><button><b>Edited</b><span class="w">voice.module.css</span><span class="d"></span><span class="r"><span class="plus">+1</span> <span class="minus">−1</span></span></button></li>
+      <li><button><b>Ran</b><span class="w">pnpm test hold-button</span><span class="d"></span><span class="r">12 passed</span></button></li>
+    </ol>
+
+    <article class="ans">
+      <h2>A hold now records and a swipe still scrolls</h2>
+      <p>The button started recording on the first touch, then the browser took that touch for scrolling and cancelled it. It now waits 180 ms. If you swipe before that, the page scrolls and nothing records.</p>
+      <div class="code"><header><span>hold-button.tsx</span><button>Copy</button></header><pre><span class="k">const</span> HOLD_MS = <span class="s">180</span>;
+
+<span class="k">function</span> <span class="f">onPointerDown</span>() {
+  timer = <span class="f">setTimeout</span>(() =&gt; recorder.<span class="f">start</span>(), HOLD_MS);
+}
+
+<span class="c">// A swipe: the browser takes the touch first.</span>
+<span class="k">function</span> <span class="f">onPointerCancel</span>() {
+  <span class="f">clearTimeout</span>(timer);
+}</pre></div>
+      <p>Once recording starts, <code>touchmove</code> is blocked, so your thumb can drift without the page moving. The tests cover both gestures, but I haven't tried it on a real phone.</p>
+    </article>
+    <div class="afoot"><button class="ib" title="Copy" aria-label="Copy answer"><svg class="i"><use href="#copy"/></svg></button><button class="ib" title="Quote" aria-label="Quote answer"><svg class="i"><use href="#quote"/></svg></button><span>9:41</span></div>
+
+    <div class="you"><p>Good. Add a small vibration when recording starts.</p></div>
+    <div class="live" role="status"><span class="reg run" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="l"><i></i></i></span><span><b>Editing</b> hold-button.tsx <em>12 s</em></span></div>
+  </div></div>
+
+  <div class="dock"><div class="compwrap">
+    <div class="menu" id="menu" hidden>
+      <button class="on"><span>Claude Opus 4.5</span><span>In use</span></button>
+      <button><span>Claude Sonnet 4.5</span><span>Faster</span></button>
+      <button><span>GPT-5.1 Codex</span><span>OpenAI</span></button>
+    </div>
+    <div class="comp">
+      <textarea aria-label="Message" placeholder="Message Pi, or @ to mention"></textarea>
+      <div class="cf">
+        <button class="ib" title="Add a file" aria-label="Add a file"><svg class="i"><use href="#plus"/></svg></button>
+        <button class="pick" id="pick" aria-expanded="false"><span id="mname">Claude Opus 4.5</span><svg class="i"><use href="#down"/></svg></button>
+        <button class="pick no-phone">High<svg class="i"><use href="#down"/></svg></button>
+        <span class="sp"></span><span class="fig">38% of context</span>
+        <button class="send" title="Send" aria-label="Send"><i class="b"></i><i class="a"></i><i class="l"><i></i></i><svg class="i"><use href="#up"/></svg></button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<aside class="side" aria-label="Side pane">
+  <div class="tabs" role="tablist"><button role="tab" data-tab="changes" aria-selected="true">Changes</button><button role="tab" data-tab="files" aria-selected="false">Files</button><button role="tab" data-tab="terminal" aria-selected="false">Terminal</button><button class="ib" title="Open another tab" aria-label="Open another tab"><svg class="i"><use href="#plus"/></svg></button></div>
+  <div class="pane" data-pane="changes" role="tabpanel">
+    <h3>2 files changed</h3><p class="sub"><span class="plus">15 lines added</span>, <span class="minus">6 removed</span></p>
+    <button class="fr on"><svg class="i"><use href="#file"/></svg><span class="w">hold-button.tsx</span><small><span class="plus">+14</span> <span class="minus">−5</span></small></button>
+    <button class="fr"><svg class="i"><use href="#file"/></svg><span class="w">voice.module.css</span><small><span class="plus">+1</span> <span class="minus">−1</span></small></button>
+    <div class="diff" tabindex="0" aria-label="Diff of hold-button.tsx"><div><span n="31">export function HoldButton() {</span><span n="32">  const timer = useRef(0);</span><span class="q" n="33">  const down = () =&gt; recorder.start();</span><span class="p" n="33">  const down = () =&gt; {</span><span class="p" n="34">    timer.current = setTimeout(</span><span class="p" n="35">      () =&gt; recorder.start(),</span><span class="p" n="36">      HOLD_MS,</span><span class="p" n="37">    );</span><span class="p" n="38">  };</span><span n="39"> </span><span class="q" n="40">  const cancel = () =&gt; recorder.stop();</span><span class="p" n="40">  const cancel = () =&gt; {</span><span class="p" n="41">    clearTimeout(timer.current);</span><span class="p" n="42">    recorder.stop();</span><span class="p" n="43">  };</span></div></div>
+  </div>
+  <div class="pane" data-pane="files" role="tabpanel" hidden><h3>pi-voice-mode</h3><div class="tree"><div><svg class="i"><use href="#fold"/></svg>src</div><div style="padding-left:26px"><svg class="i"><use href="#file"/></svg><b>hold-button.tsx</b></div><div style="padding-left:26px"><svg class="i"><use href="#file"/></svg>recorder.ts</div><div style="padding-left:26px"><svg class="i"><use href="#file"/></svg><b>voice.module.css</b></div><div><svg class="i"><use href="#fold"/></svg>test</div><div><svg class="i"><use href="#file"/></svg>plugin.json</div><div><svg class="i"><use href="#file"/></svg>README.md</div></div></div>
+  <div class="pane" data-pane="terminal" role="tabpanel" hidden><pre class="term"><span class="plus">~/pi-roam-plugins/pi-voice-mode</span>
+$ pnpm test hold-button
+
+ ✓ records after a 180 ms hold
+ ✓ scrolls on a swipe
+ ✓ keeps recording while the thumb drifts
+
+ 12 passed in 1.84 s
+$ </pre></div>
+</aside>
+</div></div>
+
+<section class="note" id="note">
+  <div><h2>Overprint</h2>
+    <p>The Pi mark is already printed in three colors: coral, blue and gold. This theme turns them into inks. You are the coral ink, the agent is the blue one, and where they overlap, work is happening.</p>
+    <div class="sw" aria-hidden="true"><div style="background:#ffc233"></div><div style="background:#ff8468"></div><div style="background:#f0472b"></div><div style="background:#2a3bdb"></div><div style="background:#25102e"></div><div style="background:#fff"></div></div>
+    <div class="swl"><span>Gold</span><span>Coral</span><span>Red</span><span>Blue</span><span>Plum</span><span>Paper</span></div></div>
+  <div><h3>What you would remember</h3><ul>
+    <li>Two discs that slide together while an agent works. A blue dot means it has something for you.</li>
+    <li>A gold sidebar that turns coral through halftone dots. The open session is cut out of it.</li>
+    <li>A cover with a big headline and disc art at the top of each session. The title moves to the bar as you scroll.</li>
+    <li>Tool calls set like a contents page, with dotted leaders.</li></ul></div>
+  <div><h3>What it takes to build</h3><ul>
+    <li><b>Tokens:</b> both palettes, text and border colors, corner radii, code colors.</li>
+    <li><b>Plugin CSS:</b> sidebar gradient and dots, cut-out row, message gradient, composer edge, tab underline, blue and red diffs.</li>
+    <li><b>Replaced components:</b> project stamps in the sidebar, the session and working marks, the send button, and the title that appears on scroll.</li>
+    <li><b>Riskiest:</b> the cover. Pi has no slot for one, so it means wrapping the transcript, which loads and scrolls in parts. The dotted step rows also need checking against each tool's own card.</li>
+    <li><b>Type:</b> Pi already ships Niphra Serif and Niphra Sans. This mockup uses your system's fonts instead.</li></ul></div>
+</section>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $(".app"), stage = $(".stage"), root = document.documentElement;
+const reg = '<span class="reg run"><i class="a"></i><i class="b"></i><i class="l"><i></i></i></span>';
+const mark = { run: reg, unread: '<span class="dot"></span>', idle: '<span class="ring"></span>' };
+const says = { run: "Running", unread: "Unread", idle: "Idle" };
+// A project's stamp: two discs placed by a seed, so each project keeps its own print.
+const stamp = ([ax, ay, as, bx, by, bs, a, b]) => `<span class="stamp"><i style="left:${ax}px;top:${ay}px;width:${as}px;height:${as}px;background:${a}"></i><i style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px;background:${b}"></i><i class="x" style="left:${ax}px;top:${ay}px;width:${as}px;height:${as}px"><i style="left:${bx-ax}px;top:${by-ay}px;width:${bs}px;height:${bs}px;background:var(--lens)"></i></i></span>`;
+const Y = "var(--you)", P = "var(--pi)", G = "var(--gold)";
+const data = [
+  ["pi-roam-plugins", [-4,-3,18,7,6,18,Y,P], [["Hold to talk, swipe to scroll","run","now",1],["Sync issues from GitLab","unread","6 min"],["Theme concepts","run","12 min"],["Task list due dates","idle","Tue"]]],
+  ["conveyor", [3,-7,16,3,11,16,P,G], [["Retry failed webhooks","unread","1 h"],["Sort measures by cost","idle","Mon"]]],
+  ["nix-setup", [-6,3,16,9,3,18,G,Y], [["Update flake inputs","idle","3 d"],["Bluetooth after suspend","idle","5 d"]]],
+];
+$("#rows").innerHTML = data.map(([p, s, list]) => `<button class="proj" title="${p}">${stamp(s)}<span>${p}</span></button>` + list.map(([n, st, t, cur]) => `<button class="row ${st}" ${cur ? 'aria-current="page"' : ""} title="${n}: ${says[st]}"><span class="m">${mark[st]}</span><span class="n">${n}</span><span class="sr">${says[st]}</span><span class="t">${t}</span></button>`).join("")).join("");
+
+let collapsed = false;
+const fit = () => {
+  const w = app.clientWidth, size = w < 720 ? "phone" : w < 860 ? "mid" : w < 1140 ? "cozy" : "wide";
+  root.style.setProperty("--bar", $(".bar").offsetHeight + 14 + "px");
+  app.dataset.size = size;
+  app.toggleAttribute("data-compact", size !== "phone" && (size === "mid") !== collapsed);
+  if (size !== "phone") app.removeAttribute("data-drawer");
+};
+new ResizeObserver(fit).observe(app); fit();
+const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed", b === on));
+const scheme = (v) => { root.dataset.colorScheme = v; press($$("[data-scheme]"), $(`[data-scheme=${v}]`)); };
+const view = (v) => { stage.dataset.view = v; press($$(".seg [data-view]"), $(`.seg [data-view=${v}]`)); fit(); };
+$$("[data-scheme]").forEach((b) => b.onclick = () => scheme(b.dataset.scheme));
+$$(".seg [data-view]").forEach((b) => b.onclick = () => view(b.dataset.view));
+$("#why").onclick = () => $("#note").scrollIntoView({ behavior: "smooth" });
+$("#collapse").onclick = () => { collapsed = !collapsed; fit(); };
+$("#toggleside").onclick = () => app.toggleAttribute("data-noside");
+$("#burger").onclick = () => app.setAttribute("data-drawer", "");
+$(".scrim").onclick = () => app.removeAttribute("data-drawer");
+$$(".row").forEach((r) => r.onclick = () => { $(".row[aria-current]").removeAttribute("aria-current"); r.setAttribute("aria-current", "page"); app.removeAttribute("data-drawer"); });
+$$('a[href="#"]').forEach((a) => a.onclick = (e) => e.preventDefault());
+const tab = (t) => { $$("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === t)); $$("[data-pane]").forEach((p) => p.hidden = p.dataset.pane !== t); $$("[data-go]").forEach((b) => { if (app.dataset.show === "side") b.setAttribute("aria-pressed", b.dataset.go === t); }); };
+$$("[data-tab]").forEach((b) => b.onclick = () => tab(b.dataset.tab));
+$$("[data-go]").forEach((b) => b.onclick = () => { app.dataset.show = b.dataset.go === "chat" ? "chat" : "side"; press($$("[data-go]"), b); if (b.dataset.go !== "chat") tab(b.dataset.go); });
+$(".runline").onclick = (e) => { const b = e.currentTarget, open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open); $("#steps").hidden = !open; };
+$("#scroll").onscroll = (e) => app.toggleAttribute("data-past", e.target.scrollTop > 150);
+const menu = $("#menu"), pick = $("#pick"), open = (v) => { menu.hidden = !v; pick.setAttribute("aria-expanded", v); };
+pick.onclick = (e) => { e.stopPropagation(); open(menu.hidden); };
+$$("button", menu).forEach((b) => b.onclick = () => { $("#mname").textContent = b.firstElementChild.textContent; $$("button", menu).forEach((x) => x.classList.toggle("on", x === b)); });
+document.addEventListener("click", () => open(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { open(false); app.removeAttribute("data-drawer"); } });
+})();
+</script>
+</body>
+</html>

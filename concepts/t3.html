@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-frame="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift: a Pi Roam theme concept</title>
+<style>
+/* Registered so the sky can cross-fade when the project changes. */
+@property --s1 { syntax: "<color>"; inherits: true; initial-value: #080d2b; }
+@property --s2 { syntax: "<color>"; inherits: true; initial-value: #2b2c86; }
+@property --s3 { syntax: "<color>"; inherits: true; initial-value: #c2477f; }
+@property --s4 { syntax: "<color>"; inherits: true; initial-value: #ffa066; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #ffa27f; }
+@property --b1 { syntax: "<color>"; inherits: true; initial-value: #2c2b7c; }
+@property --b2 { syntax: "<color>"; inherits: true; initial-value: #7a2b63; }
+
+:root {
+  color-scheme: dark;
+  --canvas: #000;
+  --rail: #000;
+  --card: #111112;
+  --card-2: #191a1d;
+  --text: #f5f5f5;
+  --text-2: #a3a3a3;
+  --text-3: #8f8f8f;
+  --line: rgb(255 255 255 / 9%);
+  --line-2: rgb(255 255 255 / 15%);
+  --hover: rgb(255 255 255 / 7%);
+  --press: rgb(255 255 255 / 11%);
+  --primary: oklch(0.571 0.21 264);
+  --lamp: #ffd27a;
+  --done: #34d399;
+  --add: #34d399;
+  --del: #fb7185;
+  --add-bg: rgb(52 211 153 / 11%);
+  --del-bg: rgb(251 113 133 / 11%);
+  --k-think: #85858e;
+  --k-read: #6ea8ff;
+  --k-edit: #ffb35c;
+  --k-run: #34d399;
+  --window: rgb(255 255 255 / 11%);
+  --bubble-text: #fff;
+  --stage: #0c0c0e;
+  --shadow: 0 24px 60px -20px rgb(0 0 0 / 80%);
+  --sans: -apple-system, BlinkMacSystemFont, "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fdfdfd;
+  --rail: #f8f8f9;
+  --card: #fff;
+  --card-2: #f1f1f3;
+  --text: #18181b;
+  --text-2: #5c5c66;
+  --text-3: #6a6a74;
+  --line: rgb(24 24 27 / 11%);
+  --line-2: rgb(24 24 27 / 20%);
+  --hover: rgb(24 24 27 / 5%);
+  --press: rgb(24 24 27 / 9%);
+  --primary: oklch(0.488 0.217 264);
+  --lamp: #8a5600;
+  --done: #047857;
+  --add: #047857;
+  --del: #be123c;
+  --add-bg: rgb(4 120 87 / 9%);
+  --del-bg: rgb(190 18 60 / 7%);
+  --k-think: #9a9aa5;
+  --k-read: #2563eb;
+  --k-edit: #b45309;
+  --k-run: #047857;
+  --window: rgb(24 24 27 / 13%);
+  --bubble-text: #18181b;
+  --stage: #ececf0;
+  --shadow: 0 24px 50px -26px rgb(24 24 60 / 35%);
+}
+
+/* One sky per project. s1 is the top, s4 the horizon; b1 and b2 the message; t1 and t2 the monogram. */
+[data-sky="dusk"]     { --s1:#080d2b; --s2:#2b2c86; --s3:#c2477f; --s4:#ffa066; --accent:#ffa27f; --b1:#2c2b7c; --b2:#7a2b63; --t1:#3a3aa0; --t2:#b23d74; }
+[data-sky="midnight"] { --s1:#040a20; --s2:#0f2c78; --s3:#2476ee; --s4:#84e4ff; --accent:#7cc7ff; --b1:#12307e; --b2:#0d5a86; --t1:#1b3f9c; --t2:#1f6bd6; }
+[data-sky="dawn"]     { --s1:#04161d; --s2:#0c4f5c; --s3:#35a184; --s4:#ffe38c; --accent:#7fe0b8; --b1:#0c4654; --b2:#1d6450; --t1:#0f5866; --t2:#1d7a5e; }
+[data-sky="small"]    { --s1:#0e0626; --s2:#3a1a80; --s3:#8f45e8; --s4:#ff9fd6; --accent:#cda6ff; --b1:#371c7a; --b2:#6b2a86; --t1:#432090; --t2:#8540d6; }
+[data-theme="light"] [data-sky="dusk"]     { --s1:#d5dcff; --s2:#dcd3fb; --s3:#ffc6cf; --s4:#ffd3a3; --accent:#b0304f; --b1:#e6e5ff; --b2:#ffe2e4; }
+[data-theme="light"] [data-sky="midnight"] { --s1:#cfe0ff; --s2:#c4ddff; --s3:#b0e2ff; --s4:#d6fbff; --accent:#0b5cad; --b1:#e0e9ff; --b2:#d9f1fd; }
+[data-theme="light"] [data-sky="dawn"]     { --s1:#cdebee; --s2:#c8efe2; --s3:#d9f3c9; --s4:#fff0ae; --accent:#0c6b52; --b1:#dbf1f1; --b2:#e4f5dc; }
+[data-theme="light"] [data-sky="small"]    { --s1:#e0d6ff; --s2:#e2d0ff; --s3:#f0cdfb; --s4:#ffd6ea; --accent:#7430b8; --b1:#ebe3ff; --b2:#fae3f5; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--stage); color: var(--text); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mono { font-family: var(--mono); font-size: .915em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- mockup controls (not part of the theme) ---------- */
+.bar { display: flex; align-items: center; gap: 10px; padding: 8px 14px; font-size: 13px; flex-wrap: wrap; }
+.bar strong { font-weight: 600; }
+.bar span.hint { color: var(--text-2); }
+.bar .sp { flex: 1; }
+.seg { display: inline-flex; background: var(--hover); border-radius: 8px; padding: 2px; }
+.seg button { padding: 3px 11px; border-radius: 6px; color: var(--text-2); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+.stage { padding: 0 12px; display: flex; justify-content: center; }
+.frame { width: 100%; height: clamp(560px, calc(100dvh - 92px), 980px); border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-2), var(--shadow); }
+[data-frame="phone"] .frame { width: 390px; max-width: 100%; height: min(844px, max(620px, calc(100dvh - 92px))); border-radius: 34px; box-shadow: 0 0 0 1px var(--line-2), 0 0 0 7px var(--card-2), var(--shadow); margin-top: 7px; }
+
+/* ---------- the app ---------- */
+.shell { container: app / inline-size; width: 100%; height: 100%; }
+.app { position: relative; display: grid; grid-template-columns: 272px minmax(0, 1fr); height: 100%; background: var(--canvas); overflow: hidden;
+  transition: --s1 .55s, --s2 .55s, --s3 .55s, --s4 .55s, --accent .55s, --b1 .55s, --b2 .55s; }
+
+/* rail */
+.rail { position: relative; z-index: 5; background: var(--rail); border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.sky { position: relative; flex: none; height: 158px; background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 46%, var(--s3) 78%, var(--s4) 100%); overflow: hidden; }
+.sky .city { position: absolute; inset: auto 0 -1px; width: 100%; height: 62px; display: block; }
+.sky .stars { position: absolute; inset: 0 0 auto; width: 100%; height: 100px; fill: #fff; }
+[data-theme="light"] .sky .stars { opacity: 0; }
+.city .bld { fill: var(--rail); }
+.city .win { fill: var(--window); }
+.city .win.lit { fill: #ffd27a; }
+[data-theme="light"] .city .win.lit { fill: #f0a020; }
+.railtop { position: relative; padding: 10px 8px 0; display: grid; gap: 2px; }
+.railtop .rowbtn { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; color: #fff; font-weight: 500; }
+[data-theme="light"] .railtop .rowbtn { color: var(--text); }
+.railtop .rowbtn:hover { background: rgb(255 255 255 / 13%); }
+[data-theme="light"] .railtop .rowbtn:hover { background: rgb(255 255 255 / 55%); }
+.railtop kbd { margin-inline-start: auto; font: 11px var(--mono); opacity: .8; }
+.lights { display: flex; align-items: center; gap: 7px; padding: 7px 18px 5px; color: var(--lamp); font-size: 12px; font-weight: 500; }
+.lights i { width: 5px; height: 7px; border-radius: 1px; background: currentColor; }
+.lights.off { color: var(--text-3); }
+.list { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 8px 12px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.proj { display: flex; align-items: center; gap: 8px; padding: 11px 10px 4px; color: var(--text-2); font-size: 13px; }
+.proj .count { margin-inline-start: auto; font-size: 12px; color: var(--text-3); }
+.mg { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 5px; background: linear-gradient(155deg, var(--t1), var(--t2)); color: #fff; font: 700 9px/1 var(--mono); letter-spacing: -.02em; }
+.sess { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; width: 100%; padding: 6px 10px; border-radius: 9px; }
+.sess:hover { background: var(--hover); }
+.sess .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, var(--text) 78%, var(--rail)); }
+.sess .meta { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 12px; min-width: 0; }
+.sess .meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sess .meta svg { width: 13px; height: 13px; }
+.sess .end { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.sess[data-state="done"] .t, .sess[data-state="needs"] .t, .sess[data-state="working"] .t, .sess[aria-current] .t { color: var(--text); font-weight: 500; }
+.sess[aria-current] { background: linear-gradient(100deg, color-mix(in srgb, var(--b1) 88%, transparent), color-mix(in srgb, var(--b2) 46%, transparent) 85%); }
+.sess[aria-current] .meta { color: color-mix(in srgb, var(--text) 80%, transparent); }
+.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.st.working { color: var(--lamp); }
+.st.done { color: var(--done); }
+.st.needs { background: var(--primary); color: #fff; border-radius: 99px; padding: 1px 8px; }
+.moon { width: 12px; height: 12px; flex: none; }
+.moon .ring { fill: none; stroke: currentColor; stroke-width: 1; opacity: .5; }
+.moon .disc { fill: currentColor; }
+.moon .shade { fill: #000; animation: phase 3.2s steps(12) infinite; }
+@keyframes phase { from { transform: translateX(-13px); } to { transform: translateX(13px); } }
+.foot { flex: none; display: flex; gap: 2px; padding: 8px; border-top: 1px solid var(--line); }
+.ib { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--text-2); flex: none; }
+.ib:hover { background: var(--hover); color: var(--text); }
+.ib[aria-pressed="true"] { background: var(--press); color: var(--text); }
+.ib .dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 9px; background: oklch(0.62 0.2 264); box-shadow: 0 0 0 2px var(--rail); }
+.pi { font: 700 17px/1 var(--mono); color: var(--text); }
+
+/* main */
+.main { display: grid; grid-template-rows: 52px minmax(0, 1fr); min-width: 0; min-height: 0; }
+.title { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 20px; min-width: 0; }
+.crumb { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.crumb .p { color: var(--text-2); white-space: nowrap; }
+.crumb .s { color: var(--text-3); }
+.crumb .n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; font-size: 14px; }
+.title .sp { flex: 1; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.chip:hover { background: var(--hover); color: var(--text); }
+.me { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 12px; font-weight: 600; margin-inline-start: 4px; }
+.burger { display: none; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; min-width: 0; position: relative; }
+.app[data-wide-pane="open"] .body { grid-template-columns: minmax(0, 1fr) clamp(320px, 33cqi, 440px); }
+.app[data-wide-pane="closed"] .pane { display: none; }
+.strip { display: none; }
+
+/* transcript */
+.chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 20px 26px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.col { max-width: 46rem; margin: 0 auto; }
+.bubble { width: fit-content; max-width: 82%; margin: 18px 0 22px auto; padding: 10px 15px; border-radius: 16px 16px 5px 16px; color: var(--bubble-text); background: linear-gradient(105deg, var(--b1), var(--b2)); line-height: 1.6; overflow-wrap: anywhere; }
+.worked { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 0; color: var(--text-2); }
+.worked:hover { color: var(--text); }
+.worked .lab { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.worked .i { transition: transform .15s; width: 14px; height: 14px; }
+.worked[aria-expanded="true"] .i { transform: rotate(90deg); }
+.span { flex: 1; display: flex; gap: 2px; height: 6px; }
+.span i { border-radius: 2px; min-width: 3px; }
+.span i:first-child { border-radius: 4px 2px 2px 4px; } .span i:last-child { border-radius: 2px 4px 4px 2px; }
+.k-think { --k: var(--k-think); } .k-read { --k: var(--k-read); } .k-edit { --k: var(--k-edit); } .k-run { --k: var(--k-run); }
+.span i { background: var(--k); }
+.steps { padding: 2px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.steps[hidden] { display: block; height: 0; padding: 0; overflow: hidden; visibility: hidden; }
+.step { display: flex; align-items: center; gap: 9px; min-height: 28px; color: var(--text-2); min-width: 0; }
+.step > svg { color: var(--k); width: 15px; height: 15px; }
+.step b { font-weight: 500; color: var(--text); }
+.step .a { font: 12.5px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.step .r { margin-inline-start: auto; font: 12px var(--mono); white-space: nowrap; color: var(--text-3); }
+.plus { color: var(--add) !important; } .minus { color: var(--del) !important; }
+.answer { line-height: 1.65; font-size: 14.5px; }
+.answer p { margin: 0 0 12px; }
+.answer ul { margin: 0 0 14px; padding-inline-start: 20px; } .answer li { margin: 4px 0; } .answer li::marker { color: var(--accent); }
+.file { font: 500 13px var(--mono); color: var(--accent); }
+.file:hover { text-decoration: underline; }
+.code { margin: 0 0 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.code header { display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 14px; color: var(--text-2); font: 12px var(--mono); border-bottom: 1px solid var(--line); }
+.code header .ib { margin-inline-start: auto; width: 26px; height: 26px; } .code header svg { width: 14px; height: 14px; }
+pre { margin: 0; padding: 12px 14px; overflow-x: auto; font: 12.5px/1.65 var(--mono); tab-size: 2; scrollbar-width: thin; }
+.c { color: var(--text-3); } .kw { color: var(--accent); } .str { color: var(--add); } .fn { color: var(--k-read); }
+.afoot { display: flex; align-items: center; gap: 2px; color: var(--text-3); font-size: 12px; margin-inline-start: -7px; }
+.afoot .ib { width: 28px; height: 28px; } .afoot svg { width: 14px; height: 14px; }
+.live { display: flex; align-items: center; gap: 9px; color: var(--lamp); font-weight: 500; min-width: 0; }
+.live .moon { width: 15px; height: 15px; }
+.live .a { color: var(--text-2); font: 12.5px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.now { display: flex; align-items: center; gap: 10px; margin: 14px 0 2px; color: var(--lamp); font-weight: 500; }
+.now .moon { width: 15px; height: 15px; } .now .lab { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.now .span i:last-child { animation: grow 2.4s steps(8) infinite alternate; }
+@keyframes grow { from { opacity: 1; } to { opacity: .45; } }
+.ask { border: 1px solid var(--line-2); background: var(--card); border-radius: 14px; padding: 14px; margin-top: 6px; }
+.ask b { font-weight: 600; } .ask pre { margin: 8px 0 12px; padding: 9px 12px; border-radius: 8px; background: var(--canvas); border: 1px solid var(--line); }
+.ask .btn { height: 34px; padding: 0 16px; border-radius: 99px; font-weight: 500; margin-inline-end: 6px; } .ask .yes { background: var(--primary); color: #fff; } .ask .no { color: var(--del); } .ask .btn:hover { filter: brightness(1.1); }
+
+/* composer */
+.dock { flex: none; padding: 0 20px 16px; container: dock / inline-size; }
+.composer { position: relative; max-width: 46rem; margin: 0 auto; border-radius: 18px; border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(100deg, var(--s2), var(--s3) 55%, var(--s4)) border-box; }
+[data-theme="light"] .composer { background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(100deg, var(--t1), var(--t2)) border-box; }
+.composer:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--s3) 32%, transparent); }
+.composer textarea { display: block; width: 100%; min-height: 58px; max-height: 180px; resize: none; background: none; border: 0; outline: 0; padding: 14px 16px 4px; font-size: 14.5px; line-height: 1.55; field-sizing: content; }
+.composer textarea::placeholder { color: var(--text-3); opacity: 1; }
+.cfoot { display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px; }
+.cfoot .sp { flex: 1; }
+@container dock (max-width: 520px) { .fig .x { display: none; } }
+@container dock (max-width: 380px) { .fig { display: none; } .cfoot .model em { display: none; } }
+.model { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 9px; border-radius: 8px; font-weight: 500; white-space: nowrap; }
+.model:hover, .model[aria-expanded="true"] { background: var(--hover); }
+.model em { font-style: normal; font-weight: 400; color: var(--text-2); } .model .i { width: 13px; height: 13px; color: var(--text-3); }
+.composer .i.spark { width: 15px; height: 15px; color: #e08a63; }
+[data-theme="light"] .composer .i.spark { color: #b4532a; }
+.fig { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; margin: 0 6px; }
+.stop { color: var(--del); } .stop svg { fill: currentColor; stroke: none; width: 12px; height: 12px; }
+.send { position: relative; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, var(--s1), var(--s2) 42%, var(--s3) 72%, var(--s4) 92%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%); transition: transform .15s; }
+[data-theme="light"] .send { background: linear-gradient(180deg, var(--t1), var(--t2)); }
+.send:hover { transform: scale(1.06); } .send:active { transform: scale(.97); }
+.send .city2 { position: absolute; inset: auto 0 0; width: 100%; height: 13px; fill: #000; }
+[data-theme="light"] .send .city2 { fill: rgb(255 255 255 / 40%); }
+.send .i { position: relative; width: 17px; height: 17px; stroke-width: 2.2; margin-top: -7px; }
+.menu { position: absolute; bottom: 52px; inset-inline-start: 40px; width: 252px; z-index: 20; background: var(--card); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; }
+.menu[hidden] { display: none; }
+.menu button { display: flex; width: 100%; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 8px; }
+.menu button:hover { background: var(--hover); } .menu button span { margin-inline-start: auto; color: var(--text-3); font-size: 12px; }
+.menu button[aria-checked="true"] { background: var(--press); }
+
+/* side pane */
+.pane { min-width: 0; min-height: 0; margin: 0 10px 12px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
+.tabs { flex: none; display: flex; align-items: center; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); }
+.tab { position: relative; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border-radius: 8px; color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.tab:hover { background: var(--hover); color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); background: var(--press); font-weight: 500; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 10px -7px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--s3), var(--s4)); }
+[data-theme="light"] .tab[aria-selected="true"]::after { background: linear-gradient(90deg, var(--t1), var(--t2)); }
+.tab svg { width: 14px; height: 14px; }
+.view { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; } .view[hidden] { display: none; }
+.sum { display: flex; align-items: center; gap: 9px; padding: 12px 14px 8px; font-weight: 500; } .sum .mono { font-size: 12.5px; font-weight: 400; }
+.f { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 14px; color: var(--text-2); font: 12.5px var(--mono); }
+.f:hover { background: var(--hover); } .f.on { color: var(--text); background: var(--hover); }
+.f .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .f .r { margin-inline-start: auto; white-space: nowrap; }
+.f svg { width: 14px; height: 14px; }
+.diff { margin: 10px 0 0; border-top: 1px solid var(--line); padding: 8px 0 14px; font: 12px/1.7 var(--mono); overflow-x: auto; }
+.diff div { display: flex; width: max-content; min-width: 100%; white-space: pre; padding-inline-end: 12px; }
+.diff div > i { font-style: normal; width: 38px; flex: none; text-align: end; padding-inline-end: 12px; color: var(--text-3); }
+.diff .p { background: var(--add-bg); box-shadow: inset 2px 0 var(--add); } .diff .m { background: var(--del-bg); box-shadow: inset 2px 0 var(--del); }
+.diff .h { color: var(--text-3); }
+.scrim { display: none; }
+
+/* pane slides over the chat when three columns do not fit */
+@container app (max-width: 1039px) {
+  .app { grid-template-columns: 252px minmax(0, 1fr); }
+  .app[data-wide-pane] .body { grid-template-columns: minmax(0, 1fr); }
+  .app .pane, .app[data-wide-pane="closed"] .pane { display: flex; position: absolute; inset: 0 0 0 auto; width: min(400px, calc(100% - 28px)); z-index: 4; box-shadow: var(--shadow); visibility: hidden; transform: translateX(105%); transition: transform .22s cubic-bezier(.32,.72,0,1), visibility .22s; }
+  .app[data-over-pane="open"] .pane { visibility: visible; transform: none; }
+}
+@container app (max-width: 860px) { .chip .w, .fig .x { display: none; } }
+/* phone: the rail is a drawer, the views a strip */
+@container app (max-width: 699px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: absolute; inset: 0 auto 0 0; width: min(312px, 86%); visibility: hidden; transform: translateX(-102%); transition: transform .24s cubic-bezier(.32,.72,0,1), visibility .24s; }
+  .app[data-drawer="open"] .rail { visibility: visible; transform: none; }
+  .scrim { display: block; position: absolute; inset: 0; z-index: 4; background: rgb(0 0 0 / 55%); opacity: 0; pointer-events: none; transition: opacity .24s; }
+  .app[data-drawer="open"] .scrim { opacity: 1; pointer-events: auto; }
+  .main { grid-template-rows: 54px auto minmax(0, 1fr); }
+  .title { padding: 0 8px; gap: 4px; }
+  .burger { display: inline-grid; }
+  .crumb { flex-wrap: wrap; gap: 0 6px; line-height: 1.25; }
+  .crumb .mg, .crumb .s { display: none; }
+  .crumb .p { order: 2; flex-basis: 100%; font-size: 12px; } .crumb .n { max-width: 100%; }
+  .title .hide { display: none; }
+  .ib, .title .chip { width: 40px; height: 40px; padding: 0; justify-content: center; } .code header .ib, .afoot .ib { width: 34px; height: 34px; }
+  .strip { display: flex; gap: 4px; padding: 0 10px 8px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+  .strip .tab { height: 34px; } .strip .tab[aria-selected="true"]::after { inset: auto 10px -9px; }
+  .sess { padding-block: 10px; }
+  .app .pane, .app[data-wide-pane="closed"] .pane { inset: 0; width: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; transform: none; transition: none; background: var(--canvas); visibility: hidden; }
+  .app[data-view="pane"] .pane { visibility: visible; } .app[data-view="pane"] .chat { visibility: hidden; }
+  .pane .tabs { display: none; }
+  .scroll { padding: 4px 14px 18px; } .dock { padding: 0 8px 10px; } .bubble { max-width: 90%; }
+  .composer textarea { font-size: 16px; min-height: 50px; }
+  .fig { display: none; } .send { width: 42px; height: 42px; }
+}
+
+/* ---------- note ---------- */
+.note { max-width: 1060px; margin: 26px auto 40px; padding: 0 18px; line-height: 1.6; }
+.note h2 { font-size: 21px; margin: 0 0 4px; letter-spacing: -.01em; } .note h3 { font-size: 14px; margin: 0 0 6px; }
+.note p { margin: 0 0 12px; max-width: 70ch; } .note .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px 32px; margin-top: 18px; }
+.note ul { margin: 0; padding-inline-start: 18px; } .note li { margin: 3px 0; } .note .cols { color: var(--text-2); } .note .cols h3, .note b { color: var(--text); }
+.sws { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: var(--text-2); }
+.sw { display: grid; gap: 5px; } .sw i { display: block; width: 108px; height: 44px; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--line-2); } .sw.sm i { width: 58px; }
+.sw .g { background: linear-gradient(180deg, var(--s1), var(--s2) 40%, var(--s3) 75%, var(--s4)); }
+@media (max-width: 900px) { .bar .hint { display: none; } }
+@media (max-width: 640px) { .stage { padding: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .moon .shade { transform: translateX(-5px); } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2 2 0 0 1 2.9 2.9L13 14.8 9 16l1.200-4z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.300-4.300"/></symbol>
+  <symbol id="inbox" viewBox="0 0 24 24"><path d="M4 13h4.500l1.500 3h4l1.500-3H20"/><path d="M6.500 5h11L20 13v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 4 8 4.500-8 4.500-8-4.500z"/><path d="m4 13.500 8 4.500 8-4.500"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="side" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9.500 5v14"/></symbol>
+  <symbol id="panel" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M14.500 5v14"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 8v8M17 10c0 4-6 3-9.500 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 19c.5-3.500 3-5 6-5s5.500 1.500 6 5M18 8v6M15 11h6"/></symbol>
+  <symbol id="plug" viewBox="0 0 24 24"><path d="M9 4v4M15 4v4M6 8h12v3a6 6 0 0 1-12 0zM12 17v3"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6z"/><circle cx="12" cy="12" r="2.500"/></symbol>
+  <symbol id="term" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 2.500 2L7 14M12.500 14.500H16"/></symbol>
+  <symbol id="diff" viewBox="0 0 24 24"><rect x="5" y="3.500" width="14" height="17" rx="2"/><path d="M12 7.500v5M9.500 10h5M9.500 16h5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M4 18V6h5l2 2.500h9V18z"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3.500h7L18.500 8v12.500H7z"/><path d="M14 3.500V8h4.500"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M5 6h14v10h-7l-4 3.500V16H5z"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-4 3.500V16H4z"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></symbol>
+  <symbol id="desk" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M9 20h6M12 16v4"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.700 5.700l12.600 12.600M18.300 5.700 5.700 18.300"/></symbol>
+</defs></svg>
+
+<div class="bar">
+  <strong>Night Shift</strong><span class="hint">Click a session in another project to change the sky. Press Stop to put a light out.</span>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Theme"><button data-set-theme="dark" aria-pressed="true">Dark</button><button data-set-theme="light" aria-pressed="false">Light</button></div>
+  <div class="seg" role="group" aria-label="Layout"><button data-set-frame="desktop" aria-pressed="true">Full width</button><button data-set-frame="phone" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="stage"><div class="frame"><div class="shell">
+<div class="app" id="app" data-sky="dusk" data-wide-pane="open" data-over-pane="closed" data-drawer="closed" data-view="chat">
+
+  <aside class="rail" aria-label="Sidebar">
+    <div class="sky">
+      <svg class="stars" viewBox="0 0 272 100" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="22" cy="12" r=".8"/><circle cx="131" cy="9" r=".7" opacity=".7"/><circle cx="178" cy="24" r="1"/><circle cx="214" cy="56" r=".8" opacity=".8"/><circle cx="251" cy="17" r=".7" opacity=".6"/><circle cx="154" cy="62" r=".7" opacity=".6"/><circle cx="118" cy="84" r=".8" opacity=".6"/><circle cx="243" cy="82" r=".9" opacity=".5"/></svg>
+      <svg class="city" id="city" viewBox="0 0 272 62" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <div class="railtop">
+        <button class="rowbtn" id="new"><svg class="i"><use href="#edit"/></svg>New session</button>
+        <button class="rowbtn"><svg class="i"><use href="#search"/></svg>Search<kbd>Ctrl K</kbd></button>
+      </div>
+    </div>
+    <div class="lights" id="lights" role="status"></div>
+    <nav class="list" id="list" aria-label="Sessions"></nav>
+    <div class="foot">
+      <button class="ib pi" aria-label="Home">π</button><button class="ib" aria-label="Collapse sidebar"><svg class="i"><use href="#side"/></svg></button><span style="flex:1"></span>
+      <button class="ib" aria-label="Inbox, 1 waiting"><svg class="i"><use href="#inbox"/></svg><span class="dot"></span></button>
+      <button class="ib" aria-label="Things"><svg class="i"><use href="#layers"/></svg></button>
+      <button class="ib" aria-label="Settings"><svg class="i"><use href="#gear"/></svg></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="title">
+      <button class="ib burger" id="burger" aria-label="Open sidebar"><svg class="i"><use href="#menu"/></svg></button>
+      <div class="crumb"><span class="mg" id="cmg">TM</span><span class="p" id="cproj">trail-map</span><span class="s">/</span><h1 class="n" id="cname">Cache map tiles for offline hikes</h1></div>
+      <span class="sp"></span>
+      <button class="chip hide" aria-label="Plugins"><svg class="i"><use href="#plug"/></svg><span class="w">Plugins</span></button>
+      <button class="chip" aria-label="Share"><svg class="i"><use href="#share"/></svg><span class="w hide">Share</span></button>
+      <button class="ib hide" id="paneBtn" aria-label="Side pane" aria-pressed="true"><svg class="i"><use href="#panel"/></svg></button>
+      <span class="me hide" title="Mark">M</span>
+    </header>
+
+    <div class="strip" role="tablist" aria-label="Session views">
+      <button class="tab" role="tab" data-strip="chat" aria-selected="true"><svg class="i"><use href="#chat"/></svg>Chat</button>
+      <button class="tab" role="tab" data-strip="changes" aria-selected="false"><svg class="i"><use href="#diff"/></svg>Changes</button>
+      <button class="tab" role="tab" data-strip="files" aria-selected="false"><svg class="i"><use href="#folder"/></svg>Files</button>
+      <button class="tab" role="tab" data-strip="terminal" aria-selected="false"><svg class="i"><use href="#term"/></svg>Terminal</button>
+    </div>
+
+    <div class="body">
+      <section class="chat" aria-label="Chat">
+        <div class="scroll" id="scroll">
+          <div class="col" id="main">
+            <div class="bubble">The map goes blank once you lose signal on the trail. Keep the tiles people have already looked at, and cap how much space they take.</div>
+            <button class="worked" id="worked" aria-expanded="true" aria-controls="steps"><span class="lab">Worked for 2m 14s</span>
+              <span class="span" role="img" aria-label="Time by kind of work: thinking 24 s, reading 19 s, editing 38 s, running commands 53 s"><i class="k-think" style="flex:12"></i><i class="k-read" style="flex:19"></i><i class="k-think" style="flex:7"></i><i class="k-edit" style="flex:29"></i><i class="k-run" style="flex:22"></i><i class="k-think" style="flex:5"></i><i class="k-edit" style="flex:9"></i><i class="k-run" style="flex:31"></i></span>
+              <svg class="i"><use href="#right"/></svg></button>
+            <div class="steps" id="steps">
+              <div class="step k-read"><svg class="i"><use href="#eye"/></svg><b>Read</b><span class="a">src/sw.js, src/map/layers.js</span><span class="r">19s</span></div>
+              <div class="step k-edit"><svg class="i"><use href="#edit"/></svg><b>Edited</b><span class="a">src/tile-cache.js</span><span class="r"><span class="plus">+42</span></span></div>
+              <div class="step k-edit"><svg class="i"><use href="#edit"/></svg><b>Edited</b><span class="a">src/sw.js</span><span class="r"><span class="plus">+9</span> <span class="minus">-3</span></span></div>
+              <div class="step k-run"><svg class="i"><use href="#term"/></svg><b>Ran</b><span class="a">npm test -- tile-cache</span><span class="r">8 passed</span></div>
+            </div>
+            <div class="answer">
+              <p>Tiles you have viewed now load without a connection. The service worker answers from the cache first and only goes to the network on a miss.</p>
+              <div class="code"><header>src/tile-cache.js<button class="ib" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button></header>
+<pre><span class="kw">export async function</span> <span class="fn">tileResponse</span>(request) {
+  <span class="kw">const</span> cache = <span class="kw">await</span> caches.<span class="fn">open</span>(<span class="str">"tiles-v1"</span>);
+  <span class="kw">const</span> hit = <span class="kw">await</span> cache.<span class="fn">match</span>(request);
+  <span class="kw">if</span> (hit) <span class="kw">return</span> hit;
+
+  <span class="kw">const</span> fresh = <span class="kw">await</span> <span class="fn">fetch</span>(request);
+  <span class="kw">if</span> (fresh.ok) {
+    <span class="kw">await</span> cache.<span class="fn">put</span>(request, fresh.<span class="fn">clone</span>());
+    <span class="kw">await</span> <span class="fn">trimOldest</span>(cache, <span class="str">2000</span>); <span class="c">// about 60 MB</span>
+  }
+  <span class="kw">return</span> fresh;
+}</pre></div>
+              <p>The cap is 2,000 tiles and the oldest go first. It is one number in <button class="file" data-open="changes">tile-cache.js</button> if you want more room.</p>
+            </div>
+            <div class="afoot"><button class="ib" aria-label="Copy answer"><svg class="i"><use href="#copy"/></svg></button><button class="ib" aria-label="Quote"><svg class="i"><use href="#quote"/></svg></button><span style="margin-inline-start:6px">9:41 PM</span></div>
+            <div class="bubble">Good. Add a "Download this area" button too.</div>
+            <div data-live></div>
+          </div>
+          <div class="col" id="other" hidden></div>
+        </div>
+        <div class="dock"><form class="composer" id="composer">
+          <label class="sr" for="msg">Message</label>
+          <textarea id="msg" rows="1" placeholder="Ask for a change. @ to mention, / for commands"></textarea>
+          <div class="menu" id="models" role="menu" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-model="Opus 5.5"><svg class="i spark"><use href="#spark"/></svg>Opus 5.5<span>Anthropic</span></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-model="GPT-5.5"><svg class="i"><use href="#box"/></svg>GPT-5.5<span>OpenAI</span></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-model="Local model"><svg class="i"><use href="#desk"/></svg>Local model<span>This device</span></button>
+          </div>
+          <div class="cfoot">
+            <button type="button" class="ib" aria-label="Attach"><svg class="i"><use href="#plus"/></svg></button>
+            <button type="button" class="model" id="modelBtn" aria-haspopup="menu" aria-expanded="false"><svg class="i spark" style="width:15px;height:15px"><use href="#spark"/></svg><span id="modelName">Opus 5.5</span><em>Medium</em><svg class="i"><use href="#down"/></svg></button>
+            <span class="sp"></span>
+            <span class="fig" title="This device, ~/code/trail-map">37%<span class="x"> of context · $0.84</span></span>
+            <button type="button" class="ib stop" id="stop" aria-label="Stop"><svg class="i"><use href="#box"/></svg></button>
+            <button class="send" aria-label="Send"><svg class="city2" viewBox="0 0 38 13" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13V8h5V4h5v5h4V6h6v3h3V2h5v6h4V5h6v8z"/></svg><svg class="i"><use href="#up"/></svg></button>
+          </div>
+        </form></div>
+      </section>
+
+      <section class="pane" aria-label="Side pane">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-tab="changes" aria-selected="true"><svg class="i"><use href="#diff"/></svg>Changes</button>
+          <button class="tab" role="tab" data-tab="files" aria-selected="false"><svg class="i"><use href="#folder"/></svg>Files</button>
+          <button class="tab" role="tab" data-tab="terminal" aria-selected="false"><svg class="i"><use href="#term"/></svg>Terminal</button>
+          <button class="ib" aria-label="Open a view" style="width:30px;height:30px"><svg class="i" style="width:14px"><use href="#plus"/></svg></button>
+        </div>
+        <div class="view" data-view-id="changes" data-main>
+          <div class="sum">3 changed files <span class="mono"><span class="plus">+71</span> <span class="minus">-4</span></span></div>
+          <div class="f"><svg class="i"><use href="#doc"/></svg><span class="n">src/tile-cache.js</span><span class="r"><span class="plus">+42</span></span></div>
+          <div class="f"><svg class="i"><use href="#doc"/></svg><span class="n">src/map/toolbar.js</span><span class="r"><span class="plus">+20</span> <span class="minus">-1</span></span></div>
+          <div class="f on"><svg class="i"><use href="#doc"/></svg><span class="n">src/sw.js</span><span class="r"><span class="plus">+9</span> <span class="minus">-3</span></span></div>
+          <div class="diff"><div class="h"><i></i>src/sw.js</div><div class="p"><i>1</i>import { tileResponse } from "./tile-cache.js";</div><div class="p"><i>2</i></div><div><i>3</i>const TILES = "tiles.example.org";</div><div><i>4</i></div><div><i>5</i>self.addEventListener("fetch", (event) =&gt; {</div><div><i>6</i>  const url = new URL(event.request.url);</div><div class="m"><i>5</i>  if (url.host === TILES) {</div><div class="m"><i>6</i>    event.respondWith(fetch(event.request));</div><div class="m"><i>7</i>  }</div><div class="p"><i>7</i>  if (url.host !== TILES) return;</div><div class="p"><i>8</i>  if (event.request.method !== "GET") return;</div><div class="p"><i>9</i></div><div class="p"><i>10</i>  // Seen tiles come from the cache.</div><div class="p"><i>11</i>  event.respondWith(</div><div class="p"><i>12</i>    tileResponse(event.request),</div><div class="p"><i>13</i>  );</div><div><i>14</i>});</div></div>
+        </div>
+        <div class="view" data-view-id="files" data-main hidden style="padding:8px 0">
+          <div class="f"><svg class="i"><use href="#folder"/></svg>src</div><div class="f" style="padding-inline-start:34px"><svg class="i"><use href="#folder"/></svg>map</div><div class="f" style="padding-inline-start:54px"><svg class="i"><use href="#doc"/></svg>layers.js</div><div class="f" style="padding-inline-start:54px"><svg class="i"><use href="#doc"/></svg>toolbar.js</div><div class="f" style="padding-inline-start:34px"><svg class="i"><use href="#doc"/></svg>sw.js</div><div class="f on" style="padding-inline-start:34px"><svg class="i"><use href="#doc"/></svg>tile-cache.js</div><div class="f"><svg class="i"><use href="#doc"/></svg>package.json</div><div class="f"><svg class="i"><use href="#doc"/></svg>README.md</div>
+        </div>
+        <div class="view" data-view-id="terminal" data-main hidden><pre><span class="c">~/code/trail-map</span> <span class="kw">$</span> npm test -- tile-cache
+
+<span class="str">✓</span> serves a stored tile without the network
+<span class="str">✓</span> stores a tile after a miss
+<span class="str">✓</span> does not store a failed response
+<span class="str">✓</span> trims the oldest past the cap
+<span class="c">  4 more</span>
+
+8 passed
+
+<span class="c">~/code/trail-map</span> <span class="kw">$</span> ▍</pre></div>
+      </section>
+    </div>
+  </main>
+</div>
+</div></div></div>
+
+<section class="note" id="note">
+  <h2>Night Shift: what makes this one</h2>
+  <p>Agents keep working after you stop looking. The interface stays black and quiet, and the color comes from one sky per project. Open a session in another project and the sidebar, your messages, the composer edge and Send all change with it.</p>
+  <div class="sws">
+    <div class="sw" data-sky="dusk"><i class="g"></i>Dusk</div><div class="sw" data-sky="midnight"><i class="g"></i>Midnight</div><div class="sw" data-sky="small"><i class="g"></i>Small hours</div><div class="sw" data-sky="dawn"><i class="g"></i>Dawn</div>
+    <div class="sw sm"><i style="background:var(--canvas)"></i>Canvas</div><div class="sw sm"><i style="background:var(--card)"></i>Raised</div><div class="sw sm"><i style="background:var(--lamp)"></i>Working</div><div class="sw sm"><i style="background:var(--done)"></i>Done</div><div class="sw sm"><i style="background:var(--primary)"></i>Needs you</div>
+  </div>
+  <div class="cols">
+    <div><h3>Signature elements</h3><ul>
+      <li><b>The skyline.</b> One lit window for each agent working. Stop one and its light goes out.</li>
+      <li><b>A sky for each project,</b> also inside the Send button.</li>
+      <li><b>The moon.</b> It moves through its phases while a session works and is full when there is something to read.</li>
+      <li><b>The work strip.</b> "Worked for 2m 14s" shows how that time split into thinking, reading, editing and running.</li></ul></div>
+    <div><h3>Taken from T3 Code</h3><ul>
+      <li>#000 canvas and sidebar, white hairlines at about 8%, #111 raised surfaces, its blue, emerald and system type.</li>
+      <li>Monogram tiles, status words, the branch under a session's name, the project / title breadcrumb, a 46rem column, a 52px top bar and an inset card at the right.</li>
+      <li>Its night sky art, which its nightly builds draw in the sidebar and in Send. The skyline, moons, work strip and project skies are mine.</li></ul></div>
+    <div><h3>Building it</h3><ul>
+      <li><b>Tokens and CSS:</b> black surfaces, hairlines, type, radii, message color, composer edge, code, pane and tab look, the light theme.</li>
+      <li><b>Component replacement:</b> session rows, the rail with its skyline, the working mark, the work strip. Send needs its own art.</li>
+      <li><b>Small plugin code:</b> a sky chosen per project and set on the page.</li></ul></div>
+    <div><h3>Not verified</h3><ul>
+      <li>I read T3 Code's source and its README screenshot (December 2026). I did not run it, so hover, motion and its light theme come from code alone.</li>
+      <li>In Pi's rail code I found a status mark drawn per row, but no count of working sessions and no branch name. The skyline and the second line of a row need their own data.</li></ul></div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const app = $("#app"), root = document.documentElement;
+  const icon = (n) => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+  let uid = 0;
+  const moon = (full) => { const id = "m" + uid++; return full
+    ? `<svg class="moon" viewBox="0 0 12 12" aria-hidden="true"><circle class="disc" cx="6" cy="6" r="5"/></svg>`
+    : `<svg class="moon" viewBox="0 0 12 12" aria-hidden="true"><mask id="${id}"><rect width="12" height="12" fill="#fff"/><circle class="shade" cx="6" cy="6" r="5.600"/></mask><circle class="disc" cx="6" cy="6" r="5" mask="url(#${id})"/><circle class="ring" cx="6" cy="6" r="5"/></svg>`; };
+
+  const projects = [
+    { name: "trail-map", mg: "TM", sky: "dusk", rows: [
+      { id: "tiles", t: "Cache map tiles for offline hikes", state: "working", since: 41, branch: "feat/offline-tiles", doing: "npm test -- toolbar" },
+      { id: "gpx", files: [["src/map/drop.js", 38, 0], ["src/map/index.js", 4, 1]], t: "Import GPX files by drag and drop", state: "done", branch: "feat/gpx-drop", ask: "Let people drop a GPX file on the map.", say: "Dropping a GPX file now draws the route and zooms to it. A file that isn't GPX shows a short message and leaves the map alone." },
+      { id: "elev", files: [["src/chart/elevation.js", 3, 2]], t: "Elevation chart rounding", state: "idle", when: "3h", ask: "The elevation chart shows 1203.9999 m.", say: "Heights are now rounded to the nearest metre in the chart and in its tooltip." } ] },
+    { name: "webshop", mg: "WS", sky: "midnight", rows: [
+      { id: "tax", files: [["src/tax/rules.js", 96, 0], ["src/checkout/total.js", 6, 41], ["src/checkout/summary.js", 3, 28]], t: "Move tax rules out of checkout", state: "working", since: 372, branch: "refactor/tax-rules", doing: "npm run typecheck", ask: "Tax logic is spread over four checkout files. Put it in one place.", say: "All four files now call one function. I'm checking types before I remove the old helpers." },
+      { id: "mig", doing: "npm run db:migrate", files: [["migrations/014_refunds.sql", 17, 0], ["src/orders/refund.js", 22, 5]], t: "Add a refunds table", state: "needs", branch: "feat/refunds", ask: "We need to store partial refunds.", say: "The migration is written. It changes the orders table, so I need your approval before I run it." },
+      { id: "img", files: [["src/product/picture.js", 14, 6]], t: "Shrink product images", state: "idle", when: "1d", ask: "Product pages load slowly on phones.", say: "Product images are now served at the size they are shown." } ] },
+    { name: "field-guide", mg: "FG", sky: "dawn", rows: [
+      { id: "birds", files: [["scripts/tag-regions.js", 58, 0]], t: "Tag bird calls by region", state: "working", since: 127, branch: "feat/call-regions", doing: "node scripts/tag-regions.js", ask: "Tag every recording with the region it came from.", say: "Most recordings carry coordinates, so I'm matching those to regions first and listing the rest for you." },
+      { id: "print", files: [["src/styles/print.css", 44, 0]], t: "Printable species cards", state: "idle", when: "2d", ask: "Make species pages print on one sheet.", say: "Each species page now prints on one A4 sheet with its picture and map." } ] },
+    { name: "dotfiles", mg: "DF", sky: "small", rows: [
+      { id: "zsh", files: [[".zshrc", 5, 2]], t: "Why is the shell slow to start?", state: "idle", when: "5d", ask: "My shell takes over a second to open.", say: "Completion was rebuilt on every start. It is now rebuilt once a day." } ] },
+  ];
+  const all = projects.flatMap((p) => p.rows.map((r) => Object.assign(r, { p })));
+  let cur = all[0], started = Date.now();
+  const clock = (r) => { const s = r.since + Math.floor((Date.now() - started) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+  // The skyline: [x, width, height]. Its lit windows are the working sessions.
+  const blds = [[0,22,24],[22,16,38],[38,24,18],[62,14,46],[76,26,29],[102,18,15],[120,20,41],[140,12,26],[152,26,34],[178,16,20],[194,18,52],[212,24,27],[236,14,37],[250,22,21]];
+  const lit = ["3-2-0","10-3-1","4-1-2","6-2-1","8-1-0","1-1-1"];
+  function drawCity() {
+    const n = all.filter((r) => r.state === "working").length, on = new Set(lit.slice(0, n));
+    $("#city").innerHTML = blds.map(([x, w, h], b) => {
+      let out = `<rect class="bld" x="${x}" y="${62 - h}" width="${w + .5}" height="${h}"/>`;
+      const cols = Math.floor((w - 5) / 6), pad = (w - cols * 6 + 3) / 2;
+      for (let r = 0; r < Math.floor((h - 8) / 8); r++) for (let c = 0; c < cols; c++)
+        out += `<rect class="win${on.has(`${b}-${r}-${c}`) ? " lit" : ""}" x="${x + pad + c * 6}" y="${62 - h + 5 + r * 8}" width="3" height="4.500"/>`;
+      return out; }).join("") + `<path d="M203 10V3" stroke="var(--rail)" stroke-width="1.500"/>`;
+    const el = $("#lights"); el.className = "lights" + (n ? "" : " off");
+    el.innerHTML = `<i></i>${n ? `${n} agent${n > 1 ? "s" : ""} working` : "All quiet"}`;
+  }
+  function status(r) {
+    if (r.state === "working") return `<span class="st working">${moon()}<span class="sr">Working</span><span data-clock="${r.id}">${clock(r)}</span></span>`;
+    if (r.state === "done") return `<span class="st done">${moon(true)}Done</span>`;
+    if (r.state === "needs") return `<span class="st needs">Needs you</span>`;
+    return `<span class="end">${r.when}</span>`;
+  }
+  function drawList() {
+    $("#list").innerHTML = projects.map((p) => `<div data-sky="${p.sky}"><div class="proj"><span class="mg" aria-hidden="true">${p.mg}</span>${p.name}</div>` + p.rows.map((r) =>
+      `<button class="sess" data-id="${r.id}" data-state="${r.state}" ${r === cur ? 'aria-current="page"' : ""}><span class="t">${r.t}</span>${status(r)}${r.state === "idle" ? "" : `<span class="meta">${icon("branch")}<span>${r.branch}</span></span>`}</button>`).join("") + `</div>`).join("");
+    drawCity();
+  }
+  const row = (k, i, w, a, r = "") => `<div class="step k-${k}">${icon(i)}<b>${w}</b><span class="a">${a}</span><span class="r">${r}</span></div>`;
+  const stat = ([, a, d]) => `<span class="plus">+${a}</span>${d ? ` <span class="minus">-${d}</span>` : ""}`;
+  const parts = [["think", 7], ["read", 5], ["edit", 16], ["run", 12]];
+  function liveHtml(r) {
+    if (r.state === "needs") return `<div class="ask"><b>Run this command?</b><pre>${r.doing}</pre><button class="btn yes" data-allow>Allow once</button><button class="btn no" data-decline>Decline</button></div>`;
+    if (r.state !== "working") return "";
+    const f = r.id === "tiles" ? ["src/map/toolbar.js", 20, 1] : (r.files || [])[0];
+    return `<div class="now">${moon()}<span class="lab">Working for <span data-clock="${r.id}">${clock(r)}</span></span><span class="span" aria-hidden="true">${parts.map(([k, n]) => `<i class="k-${k}" style="flex:${n}"></i>`).join("")}<i style="flex:10;background:var(--hover);animation:none"></i></span></div>`
+      + (f ? row("read", "eye", "Read", f[0], "2s") + row("edit", "edit", "Edited", f[0], stat(f)) : "") + row("run", "term", "Running", r.doing);
+  }
+  // The side pane for sessions other than the first, from their file lists.
+  function drawPane() {
+    const first = cur.id === "tiles", files = cur.files || [], sum = (i) => files.reduce((n, f) => n + f[i], 0);
+    const chosen = $(".pane .tab[aria-selected=true]").dataset.tab;
+    $$(".view:not([data-main])").forEach((v) => v.remove());
+    $$(".view[data-main]").forEach((v) => { v.dataset.viewId = first ? v.dataset.viewId.replace("main-", "") : "main-" + v.dataset.viewId.replace("main-", ""); });
+    if (!first) $(".pane").insertAdjacentHTML("beforeend",
+      `<div class="view" data-view-id="changes"><div class="sum">${files.length} changed file${files.length > 1 ? "s" : ""} <span class="mono">${stat(["", sum(1), sum(2)])}</span></div>${files.map((f) => `<div class="f">${icon("doc")}<span class="n">${f[0]}</span><span class="r">${stat(f)}</span></div>`).join("")}</div>`
+      + `<div class="view" data-view-id="files" style="padding:8px 0">${files.map((f) => `<div class="f">${icon("doc")}<span class="n">${f[0]}</span></div>`).join("")}</div>`
+      + `<div class="view" data-view-id="terminal"><pre><span class="c">~/code/${cur.p.name}</span> <span class="kw">$</span> ${cur.state === "working" ? cur.doing + "\n" : ""}▍</pre></div>`);
+    tab(chosen);
+  }
+  function drawLive() { $$("[data-live]").forEach((e) => { e.innerHTML = liveHtml(cur); }); $("#stop").hidden = cur.state !== "working"; $("#stop").style.display = cur.state === "working" ? "" : "none"; }
+  function bubble(text) { const b = document.createElement("div"); b.className = "bubble"; b.textContent = text; return b; }
+  function open(id) {
+    cur = all.find((r) => r.id === id); if (cur.state === "done") { cur.state = "idle"; cur.when = "now"; }
+    app.dataset.sky = cur.p.sky; $("#cmg").textContent = cur.p.mg; $("#cproj").textContent = cur.p.name; $("#cname").textContent = cur.t;
+    const first = id === "tiles", o = $("#other"); $("#main").hidden = !first; o.hidden = first;
+    if (!first) { const a = document.createElement("div"); a.className = "answer"; const p = document.createElement("p"); p.textContent = cur.say; a.append(p);
+      const l = document.createElement("div"); l.dataset.live = ""; o.replaceChildren(bubble(cur.ask), a, l); }
+    app.dataset.drawer = "closed"; view("chat"); drawPane(); drawList(); drawLive(); bottom();
+  }
+  const bottom = () => { const s = $("#scroll"); s.scrollTop = s.scrollHeight; };
+  function tab(id) { $$(".pane .tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === id)); $$(".view").forEach((v) => { v.hidden = v.dataset.viewId !== id; }); }
+  function view(id) { app.dataset.view = id === "chat" ? "chat" : "pane"; if (id !== "chat") tab(id); $$(".strip .tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.strip === id)); }
+  const width = () => app.clientWidth;
+  function syncPane() { $("#paneBtn").setAttribute("aria-pressed", (width() >= 1040 ? app.dataset.widePane : app.dataset.overPane) === "open"); }
+
+  $("#list").addEventListener("click", (e) => { const b = e.target.closest(".sess"); if (b) open(b.dataset.id); });
+  $("#new").addEventListener("click", () => { app.dataset.drawer = "closed"; $("#msg").focus(); });
+  $("#burger").addEventListener("click", () => { app.dataset.drawer = "open"; });
+  $("#scrim").addEventListener("click", () => { app.dataset.drawer = "closed"; });
+  $("#paneBtn").addEventListener("click", () => { const k = width() >= 1040 ? "widePane" : "overPane"; app.dataset[k] = app.dataset[k] === "open" ? "closed" : "open"; syncPane(); });
+  $$(".pane .tab").forEach((t) => t.addEventListener("click", () => tab(t.dataset.tab)));
+  $$(".strip .tab").forEach((t) => t.addEventListener("click", () => view(t.dataset.strip)));
+  $$("[data-open]").forEach((b) => b.addEventListener("click", () => { if (width() < 700) return view("changes"); tab("changes"); app.dataset[width() >= 1040 ? "widePane" : "overPane"] = "open"; syncPane(); }));
+  $("#worked").addEventListener("click", (e) => { const b = e.currentTarget, o = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", o); $("#steps").hidden = !o; });
+  const models = $("#models"), mb = $("#modelBtn"); const menu = (o) => { models.hidden = !o; mb.setAttribute("aria-expanded", o); };
+  mb.addEventListener("click", (e) => { e.stopPropagation(); menu(models.hidden); });
+  models.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $$("button", models).forEach((x) => x.setAttribute("aria-checked", x === b)); $("#modelName").textContent = b.dataset.model; $("use", mb).setAttribute("href", $("use", b).getAttribute("href")); menu(false); mb.focus(); });
+  document.addEventListener("click", (e) => { if (!models.contains(e.target)) menu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { menu(false); app.dataset.drawer = "closed"; } });
+  $("#scroll").addEventListener("click", (e) => {
+    if (e.target.closest("[data-allow]")) Object.assign(cur, { state: "working", since: -Math.floor((Date.now() - started) / 1000) });
+    else if (e.target.closest("[data-decline]")) Object.assign(cur, { state: "idle", when: "now" }); else return;
+    $(".ib .dot").hidden = true; drawList(); drawLive(); bottom(); });
+  $("#stop").addEventListener("click", () => { cur.state = "idle"; cur.when = "now"; drawList(); drawLive(); });
+  const send = () => { const m = $("#msg"), v = m.value.trim(); if (!v) return m.focus(); m.value = "";
+    const live = $(cur.id === "tiles" ? "#main [data-live]" : "#other [data-live]"); live.before(bubble(v));
+    if (cur.state !== "working") Object.assign(cur, { state: "working", since: -Math.floor((Date.now() - started) / 1000), doing: "git status --short", branch: cur.branch || "main" });
+    drawList(); drawLive(); bottom(); };
+  $("#composer").addEventListener("submit", (e) => { e.preventDefault(); send(); });
+  $("#msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  for (const k of ["theme", "frame"]) $$(`[data-set-${k}]`).forEach((b) => b.addEventListener("click", () => { root.dataset[k] = b.getAttribute(`data-set-${k}`); $$(`[data-set-${k}]`).forEach((x) => x.setAttribute("aria-pressed", x === b)); syncPane(); bottom(); }));
+  setInterval(() => $$("[data-clock]").forEach((e) => { const r = all.find((x) => x.id === e.dataset.clock); if (r) e.textContent = clock(r); }), 1000);
+  new ResizeObserver(syncPane).observe(app);
+  // #light, #phone, #drawer, #session=<id> in the address set a starting state (for screenshots).
+  drawList(); drawLive(); syncPane(); bottom();
+  const h = location.hash; for (const [w, k] of [["light", "theme"], ["phone", "frame"]]) if (h.includes(w)) $(`[data-set-${k}="${w}"]`).click();
+  const s = /session=(\w+)/.exec(h); if (s && all.some((r) => r.id === s[1])) open(s[1]);
+  if (h.includes("drawer")) app.dataset.drawer = "open"; if (h.includes("changes")) view("changes"); if (h.includes("top")) $("#scroll").scrollTop = 0;
+})();
+</script>
+</body>
+</html>
