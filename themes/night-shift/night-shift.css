@@ -1,4 +1,862 @@
-/* Night Shift. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS"). */
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules go by the part of the page they dress, not by weight. */
+/* Night Shift. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS"). Black, quiet surfaces lit by one sky per
+ * project: `--ns-1` to `--ns-4` from its top to its horizon, `--ns-bubble-*` its messages, `--ns-tile-*` its monogram,
+ * `--ns-accent` its words. The parts the theme draws itself are in night-shift.module.css. */
+
+/* Registered, so a sky fades into the next project's. */
+@property --ns-1 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #080d2b;
+}
+@property --ns-2 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #2b2c86;
+}
+@property --ns-3 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #c2477f;
+}
+@property --ns-4 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffa066;
+}
+@property --ns-accent {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffa27f;
+}
+@property --ns-bubble-1 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #2c2b7c;
+}
+@property --ns-bubble-2 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #7a2b63;
+}
+
+/* The four skies: dusk (also where no project shows), midnight, dawn, small hours. On the page for the project shown,
+ * and on each rail row for its own. */
+:root[data-theme-style="night-shift"][data-theme-style],
+:root[data-theme-style="night-shift"][data-theme-style] [data-ns-tone="0"] {
+	--ns-1: light-dark(#d5dcff, #080d2b);
+	--ns-2: light-dark(#dcd3fb, #2b2c86);
+	--ns-3: light-dark(#ffc6cf, #c2477f);
+	--ns-4: light-dark(#ffd3a3, #ffa066);
+	--ns-accent: light-dark(#b0304f, #ffa27f);
+	--ns-bubble-1: light-dark(#e6e5ff, #2c2b7c);
+	--ns-bubble-2: light-dark(#ffe2e4, #7a2b63);
+	--ns-tile-1: #3a3aa0;
+	--ns-tile-2: #b23d74;
+}
+:root[data-theme-style="night-shift"][data-theme-style][data-theme-tone="1"],
+:root[data-theme-style="night-shift"][data-theme-style] [data-ns-tone="1"] {
+	--ns-1: light-dark(#cfe0ff, #040a20);
+	--ns-2: light-dark(#c4ddff, #0f2c78);
+	--ns-3: light-dark(#b0e2ff, #2476ee);
+	--ns-4: light-dark(#d6fbff, #84e4ff);
+	--ns-accent: light-dark(#0b5cad, #7cc7ff);
+	--ns-bubble-1: light-dark(#e0e9ff, #12307e);
+	--ns-bubble-2: light-dark(#d9f1fd, #0d5a86);
+	--ns-tile-1: #1b3f9c;
+	--ns-tile-2: #1f6bd6;
+}
+:root[data-theme-style="night-shift"][data-theme-style][data-theme-tone="2"],
+:root[data-theme-style="night-shift"][data-theme-style] [data-ns-tone="2"] {
+	--ns-1: light-dark(#cdebee, #04161d);
+	--ns-2: light-dark(#c8efe2, #0c4f5c);
+	--ns-3: light-dark(#d9f3c9, #35a184);
+	--ns-4: light-dark(#fff0ae, #ffe38c);
+	--ns-accent: light-dark(#0c6b52, #7fe0b8);
+	--ns-bubble-1: light-dark(#dbf1f1, #0c4654);
+	--ns-bubble-2: light-dark(#e4f5dc, #1d6450);
+	--ns-tile-1: #0f5866;
+	--ns-tile-2: #1d7a5e;
+}
+:root[data-theme-style="night-shift"][data-theme-style][data-theme-tone="3"],
+:root[data-theme-style="night-shift"][data-theme-style] [data-ns-tone="3"] {
+	--ns-1: light-dark(#e0d6ff, #0e0626);
+	--ns-2: light-dark(#e2d0ff, #3a1a80);
+	--ns-3: light-dark(#f0cdfb, #8f45e8);
+	--ns-4: light-dark(#ffd6ea, #ff9fd6);
+	--ns-accent: light-dark(#7430b8, #cda6ff);
+	--ns-bubble-1: light-dark(#ebe3ff, #371c7a);
+	--ns-bubble-2: light-dark(#fae3f5, #6b2a86);
+	--ns-tile-1: #432090;
+	--ns-tile-2: #8540d6;
+}
+
 :root[data-theme-style="night-shift"][data-theme-style] {
+	--ns-card: light-dark(#ffffff, #111112);
+	--ns-rail: light-dark(#f8f8f9, #000000);
+	--ns-text-3: light-dark(#6a6a74, #8f8f8f);
+	--ns-line: light-dark(rgb(24 24 27 / 11%), rgb(255 255 255 / 9%));
+	--ns-line-2: light-dark(rgb(24 24 27 / 20%), rgb(255 255 255 / 15%));
+	--ns-hover: light-dark(rgb(24 24 27 / 5%), rgb(255 255 255 / 7%));
+	--ns-press: light-dark(rgb(24 24 27 / 9%), rgb(255 255 255 / 11%));
+	--ns-lamp: light-dark(#8a5600, #ffd27a);
+	--ns-done: light-dark(#047857, #34d399);
+	--ns-think: light-dark(#9a9aa5, #85858e);
+	--ns-read: light-dark(#2563eb, #6ea8ff);
+	--ns-edit: light-dark(#b45309, #ffb35c);
+	--ns-run: light-dark(#047857, #34d399);
+	/* The composer's edge and Send: the night's own sky, by day the monogram's colours. */
+	--ns-send-1: light-dark(var(--ns-tile-1), var(--ns-1));
+	--ns-edge-1: light-dark(var(--ns-tile-1), var(--ns-2));
+	--ns-edge-2: light-dark(color-mix(in oklab, var(--ns-tile-1), var(--ns-tile-2)), var(--ns-3));
+	--ns-edge-3: light-dark(var(--ns-tile-2), var(--ns-4));
+
+	--semantic-font-family-ui:
+		-apple-system, BlinkMacSystemFont, "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	--semantic-typography-ui-tertiary-font-weight: 500;
+	--semantic-typography-code-secondary-font-size: 0.78125rem;
+	--semantic-typography-ui-primary-font-size: 0.9375rem;
+	--semantic-typography-prose-primary-font-size: 0.9375rem;
+	--semantic-typography-prose-primary-line-height: 1.65;
+
+	--semantic-dimension-size-top-navigation: 3.25rem;
+	--semantic-dimension-radius-small: 0.5rem;
+	--semantic-dimension-radius-medium: 0.75rem;
+	--semantic-dimension-radius-large: 1rem;
+
 	--semantic-color-background-canvas: light-dark(#fdfdfd, #000000);
+	--semantic-color-background-surface: light-dark(#ffffff, #111112);
+	--semantic-color-background-backdrop: light-dark(rgb(24 24 27 / 25%), rgb(0 0 0 / 55%));
+	--semantic-color-background-skeleton: light-dark(#ececf0, #1d1e21);
+	--semantic-color-background-fill-secondary: light-dark(#f1f1f3, #191a1d);
+	--semantic-color-background-fill-secondary-hover: light-dark(#e9e9ed, #212226);
+	--semantic-color-background-fill-secondary-active: light-dark(#e1e1e6, #2a2b30);
+	--semantic-color-background-fill-ghost-hover: var(--ns-hover);
+	--semantic-color-background-fill-ghost-active: var(--ns-press);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--ns-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--ns-press);
+	--semantic-color-background-fill-primary: light-dark(oklch(0.488 0.217 264), oklch(0.571 0.21 264));
+	--semantic-color-background-fill-primary-hover: light-dark(oklch(0.45 0.217 264), oklch(0.61 0.2 264));
+	--semantic-color-background-fill-primary-active: light-dark(oklch(0.41 0.2 264), oklch(0.53 0.2 264));
+	--semantic-color-background-fill-primary-information: var(--semantic-color-background-fill-primary);
+	--semantic-color-background-fill-primary-information-hover: var(--semantic-color-background-fill-primary-hover);
+	--semantic-color-background-fill-primary-information-active: var(--semantic-color-background-fill-primary-active);
+	--semantic-color-background-fill-selected: light-dark(oklch(0.488 0.217 264), oklch(0.62 0.2 264));
+	--semantic-color-background-fill-selected-hover: light-dark(oklch(0.45 0.217 264), oklch(0.66 0.19 264));
+	--semantic-color-background-fill-selected-active: light-dark(oklch(0.41 0.2 264), oklch(0.58 0.2 264));
+	--semantic-color-icon-on-selected-fill: #ffffff;
+	--semantic-color-background-fill-secondary-positive: light-dark(rgb(4 120 87 / 9%), rgb(52 211 153 / 13%));
+	--semantic-color-background-fill-secondary-negative: light-dark(rgb(190 18 60 / 7%), rgb(251 113 133 / 13%));
+
+	--semantic-color-border-primary: light-dark(rgb(24 24 27 / 45%), rgb(255 255 255 / 38%));
+	--semantic-color-border-secondary: var(--ns-line);
+	--semantic-color-border-edge: var(--ns-line-2);
+
+	--semantic-color-focus-ring: light-dark(oklch(0.488 0.217 264), oklch(0.68 0.17 264));
+	--semantic-color-focus-halo: light-dark(oklch(0.488 0.217 264 / 45%), oklch(0.68 0.17 264 / 65%));
+
+	--semantic-color-text-primary: light-dark(#18181b, #f5f5f5);
+	--semantic-color-text-secondary: light-dark(#5c5c66, #a3a3a3);
+	--semantic-color-text-link: var(--ns-accent);
+	--semantic-color-text-positive: light-dark(#047857, #34d399);
+	--semantic-color-text-negative: light-dark(#be123c, #fb7185);
+	--semantic-color-text-warning: var(--ns-lamp);
+	--semantic-color-text-information: light-dark(oklch(0.488 0.217 264), oklch(0.74 0.13 264));
+	--semantic-color-border-information: light-dark(oklch(0.55 0.2 264), oklch(0.62 0.18 264));
+	--semantic-color-background-fill-secondary-information: light-dark(
+		oklch(0.488 0.217 264 / 9%),
+		oklch(0.62 0.2 264 / 20%)
+	);
+	--semantic-color-text-on-secondary-fill-information: var(--semantic-color-text-information);
+	--semantic-color-icon-information: light-dark(oklch(0.52 0.2 264), oklch(0.66 0.18 264));
+
+	--semantic-color-text-code: var(--semantic-color-text-primary);
+	--semantic-color-text-code-comment: var(--ns-text-3);
+	--semantic-color-text-code-keyword: var(--ns-accent);
+	--semantic-color-text-code-function: var(--ns-read);
+	--semantic-color-text-code-string: var(--semantic-color-text-positive);
+	--semantic-color-text-code-number: var(--semantic-color-text-positive);
+	--semantic-color-text-code-type: light-dark(#7430b8, #cda6ff);
+	--semantic-color-text-code-variable: var(--semantic-color-text-primary);
+	--semantic-color-text-code-punctuation: var(--semantic-color-text-secondary);
+
+	--semantic-shadow-popup: 0 24px 60px -20px light-dark(rgb(24 24 60 / 35%), rgb(0 0 0 / 80%));
+
+	transition:
+		--ns-1 0.55s,
+		--ns-2 0.55s,
+		--ns-3 0.55s,
+		--ns-4 0.55s,
+		--ns-accent 0.55s,
+		--ns-bubble-1 0.55s,
+		--ns-bubble-2 0.55s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root[data-theme-style="night-shift"][data-theme-style] {
+		transition: none;
+	}
+}
+
+/* ---- The rail ---- */
+
+:root[data-theme-style="night-shift"][data-theme-style] {
+	& [data-coding-app] {
+		/* As wide as the mockup's until the person drags it (their width is set on the sidebar itself). */
+		--rail-width: 17rem;
+	}
+
+	& :is([data-coding-sidebar], [data-coding-drawer-kept]) {
+		--semantic-color-background-canvas: var(--ns-rail);
+		--rail-row-start: var(--rail-row-end);
+		--ns-lights-height: 1.875rem;
+
+		background: var(--ns-rail);
+	}
+
+	& [data-coding-sidebar][data-row-free] > :has(> * [data-coding-rail-scroll]),
+	& [data-coding-drawer-kept] {
+		padding-block-start: 0;
+	}
+
+	/* The header stays while the list scrolls under it: its sky, New and Search on it, the lights below. */
+	& [data-coding-rail-actions] {
+		position: sticky;
+		z-index: 3;
+		inset-block-start: 0;
+		isolation: isolate;
+		gap: 0.125rem;
+		margin-inline: calc(-1 * var(--rail-inset, 0px));
+		padding: 0.625rem var(--rail-inset, 0px) calc(4.5rem + var(--ns-lights-height));
+		background: var(--ns-rail);
+	}
+
+	& [data-coding-rail-actions] > [data-lights] {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline: var(--rail-inset, 0px);
+	}
+
+	/* On the sky the words are white by night, ink by day. */
+	& [data-coding-rail-actions] :is(button, svg) {
+		color: light-dark(#18181b, #ffffff);
+	}
+
+	& [data-coding-rail-actions] [data-icon-start] {
+		min-block-size: 2.125rem;
+		font: var(--semantic-typography-ui-secondary);
+		font-weight: 500;
+	}
+
+	& [data-coding-rail-actions] {
+		--semantic-color-background-fill-ghost-neutral-hover: light-dark(rgb(255 255 255 / 55%), rgb(255 255 255 / 13%));
+		--semantic-color-background-fill-ghost-neutral-active: light-dark(rgb(255 255 255 / 70%), rgb(255 255 255 / 20%));
+	}
+
+	& [data-coding-rail] {
+		gap: 0;
+	}
+
+	/* A row the keyboard reaches scrolls clear of the header over the list. */
+	& [data-coding-rail-scroll]:has([data-coding-rail]) {
+		scroll-padding-block-start: 11.5rem;
+	}
+
+	/* A row's box takes the fill and the press of the line in it, so a second line is the row's too. */
+	& [data-ns-row] {
+		position: relative;
+		border-radius: 0.5625rem;
+	}
+
+	& [data-ns-row] > :first-child {
+		position: static;
+		background: none;
+		outline: none;
+	}
+
+	& [data-ns-row]:has(> :first-child > a:focus-visible) {
+		outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	}
+
+	& [data-ns-row]:has(> :first-child > [data-active]) {
+		background: var(--ns-press);
+	}
+
+	& [data-ns-row="session"]:has(> :first-child > [data-active]) {
+		background: linear-gradient(
+			100deg,
+			color-mix(in srgb, var(--ns-bubble-1) 88%, transparent),
+			color-mix(in srgb, var(--ns-bubble-2) 46%, transparent) 85%
+		);
+	}
+
+	/* The mark is a letter here; its colours are for the pages where Pi says its name. */
+	& [data-coding-pi-mark] rect {
+		fill: var(--semantic-color-text-primary);
+	}
+
+	/* A project: its monogram for a folder, its name quiet. */
+	& [data-ns-row="place"] {
+		margin-block-start: 0.375rem;
+	}
+
+	& [data-ns-row="place"] a {
+		color: var(--semantic-color-text-secondary);
+	}
+
+	& [data-ns-row="place"] [data-coding-fold] > :first-child > svg {
+		display: none;
+	}
+
+	& [data-ns-row="place"] [data-coding-fold] > :first-child::before {
+		display: grid;
+		place-items: center;
+		inline-size: 1.125rem;
+		block-size: 1.125rem;
+		border-radius: 0.3125rem;
+		background: linear-gradient(155deg, var(--ns-tile-1), var(--ns-tile-2));
+		color: #ffffff;
+		font: 700 0.5625rem / 1 var(--semantic-font-family-code);
+		letter-spacing: -0.02em;
+		content: var(--ns-initials) / "";
+	}
+
+	/* A session at rest is quieter than one with something to say. */
+	& [data-ns-row="session"][data-ns-state="idle"] a:not([data-active]) {
+		color: color-mix(in srgb, var(--semantic-color-text-primary) 78%, var(--ns-rail));
+	}
+
+	& [data-ns-row="session"]:not([data-ns-state="idle"]) a {
+		color: var(--semantic-color-text-primary);
+		font-weight: 500;
+	}
+
+	& [data-coding-session-time] {
+		font-weight: 400;
+	}
+}
+
+@media (hover: hover) {
+	:root[data-theme-style="night-shift"][data-theme-style]
+		[data-ns-row]:hover:not(:has(> :first-child > [data-active]), :has(> [data-coding-inert])) {
+		background: var(--ns-hover);
+	}
+}
+
+/* Touch has no hover to turn a monogram into its chevron: both show, side by side, one button. */
+@media (hover: none) {
+	:root[data-theme-style="night-shift"][data-theme-style] {
+		& [data-ns-row="place"] > :has(> [data-coding-fold]) {
+			grid-template-columns: 2.25rem minmax(0, 1fr) fit-content(40%);
+		}
+
+		& [data-ns-row="place"] [data-coding-fold] {
+			display: inline-flex;
+			gap: 0;
+			inline-size: 2.25rem;
+		}
+
+		& [data-ns-row="place"] [data-coding-fold] > * {
+			display: inline-flex;
+		}
+
+		& [data-ns-row="place"] [data-coding-fold] > :last-child {
+			inline-size: 1rem;
+			block-size: 1rem;
+		}
+	}
+}
+
+/* ---- The window's top row and the session's area ---- */
+
+:root[data-theme-style="night-shift"][data-theme-style] {
+	& [data-bar="row"] {
+		--row-height: var(--titlebar-area-height, 3.25rem);
+	}
+
+	/* The account as its initial in a circle; the link still says the name to those who listen. */
+	& [data-title-bar]:not([data-top-bar="phone"]) [data-account] {
+		display: grid;
+		place-items: center;
+		min-inline-size: 0;
+		min-block-size: 0;
+		inline-size: 1.625rem;
+		block-size: 1.625rem;
+		padding: 0;
+		border-radius: 50%;
+		background: var(--semantic-color-background-fill-secondary);
+		box-shadow: inset 0 0 0 1px var(--ns-line-2);
+		color: var(--semantic-color-text-primary);
+	}
+
+	& [data-title-bar]:not([data-top-bar="phone"]) [data-account] > * {
+		display: block;
+		inline-size: 1.625rem;
+		font-size: 0;
+		line-height: 1.75rem;
+		text-align: center;
+		text-overflow: clip;
+	}
+
+	& [data-title-bar]:not([data-top-bar="phone"]) [data-account] > *::first-letter {
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	/* The tabs: quiet words, the one in use on a soft fill with the sky's line under it. */
+	& [data-pane-tabs] {
+		align-items: center;
+		background: none;
+	}
+
+	& [data-pane-tabs]::after {
+		content: none;
+	}
+
+	& [data-pane-tab] {
+		block-size: 1.875rem;
+		border-radius: 0.5rem;
+		font-size: 0.8125rem;
+	}
+
+	& [data-pane-tab]::before {
+		content: none;
+	}
+
+	& [data-pane-tab][data-active] {
+		background: var(--ns-press);
+	}
+
+	/* The group with the conversation is the page itself: its band is the title bar, the session's tab its title. */
+	& [data-pane-group]:has([data-pane-tab="transcript"]) > [data-pane-tabs] {
+		padding-block: 0;
+		padding-inline-start: max(0.25rem, var(--band-clear-left, 0px));
+	}
+
+	& [data-pane-tab="transcript"] {
+		max-inline-size: 34rem;
+	}
+
+	& [data-pane-tab="transcript"]:only-child {
+		background: none;
+	}
+
+	& [data-pane-tab="transcript"] [data-pane-title] {
+		color: var(--semantic-color-text-primary);
+		font: var(--semantic-typography-ui-secondary);
+		font-weight: 600;
+	}
+
+	/* The cards' own edges part them; the lines between two show where they can be dragged. */
+	& [data-pane-layout] [role="separator"]:not(:hover, :focus-visible, :active) {
+		background: none;
+	}
+
+	/* Every other group is a card set into the page, its band inside it. */
+	& [data-pane-group]:not(:has([data-pane-tab="transcript"])) {
+		--semantic-color-background-canvas: var(--ns-card);
+		--pane-inset: 0.6875rem;
+
+		overflow: hidden;
+		margin: 0 0.625rem 0.75rem 0;
+		border: 1px solid var(--ns-line);
+		border-radius: 1rem;
+		background: var(--ns-card);
+	}
+
+	& [data-pane-group]:not(:has([data-pane-tab="transcript"])) > [data-pane-tabs] {
+		block-size: auto;
+		margin-block-start: 0;
+		padding: 0.375rem;
+		border-block-end: 1px solid var(--ns-line);
+	}
+
+	& [data-pane-group]:not(:has([data-pane-tab="transcript"])) [role="tablist"] {
+		gap: 0.125rem;
+	}
+
+	/* The sky's line under the tab in use, on the band's own hairline: the scroller around the tabs makes room for it. */
+	& [data-pane-group]:not(:has([data-pane-tab="transcript"])) :has(> [role="tablist"]) {
+		margin-block-end: -0.4375rem;
+		padding-block-end: 0.4375rem;
+	}
+
+	& [data-pane-group]:not(:has([data-pane-tab="transcript"])) [data-pane-tab][data-active]::before {
+		inset: auto 0.625rem -0.4375rem;
+		block-size: 2px;
+		border: 0;
+		border-radius: 2px;
+		background: linear-gradient(90deg, var(--ns-edge-2), var(--ns-edge-3));
+		content: "";
+	}
+
+	/* A phone's bar: the session over its project, Share after them. */
+	& [data-standalone-phone-bar] [data-title-bar-slot="items"] {
+		display: contents;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-slot="title"] {
+		order: 1;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-item]:has([data-coding-here]) {
+		order: 2;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-slot="end"] {
+		order: 3;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-title] {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		align-content: center;
+		gap: 0 0.5rem;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-title] > :first-child:not(:has(h1)) > * {
+		grid-row: 1 / 3;
+		align-self: center;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-title] > :has(h1) {
+		display: flex;
+		grid-row: 1;
+		grid-column: 2;
+		block-size: auto;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-title] > :has(h1)::before {
+		content: none;
+	}
+
+	& [data-standalone-phone-bar] h1 {
+		font: var(--semantic-typography-ui-secondary);
+		font-weight: 600;
+	}
+
+	& [data-standalone-phone-bar] [data-title-bar-subtitle] {
+		display: block;
+		grid-row: 2;
+		grid-column: 2;
+		max-inline-size: none;
+		font: var(--semantic-typography-ui-tertiary);
+		font-weight: 400;
+	}
+
+	/* A phone's views: the same tabs, in a row under the bar. */
+	& [data-title-bar][data-top-bar="phone"] {
+		border-block-end: 0;
+	}
+
+	& [data-coding-strip] {
+		gap: 0.25rem;
+		padding: 0 0.625rem 0.5rem;
+		border-block-end: 1px solid var(--ns-line);
+		background: none;
+	}
+
+	& [data-coding-strip]::after {
+		content: none;
+	}
+
+	& [data-coding-chip] {
+		block-size: 2.125rem;
+		border-radius: 0.5rem;
+	}
+
+	& [data-coding-chip]::before {
+		border: 0;
+	}
+
+	& [data-coding-chip][data-active] {
+		background: var(--ns-press);
+	}
+
+	& [data-coding-strip-views] {
+		gap: 0.25rem;
+	}
+}
+
+/* ---- The conversation ---- */
+
+:root[data-theme-style="night-shift"][data-theme-style] {
+	--semantic-dimension-size-max-width-content-medium: 46rem;
+
+	& [data-transcript-user="own"] > :first-child {
+		border-radius: 1rem 1rem 0.3125rem 1rem;
+		background: linear-gradient(105deg, var(--ns-bubble-1), var(--ns-bubble-2));
+	}
+
+	& [data-code-snippet][data-variant="block"] {
+		--semantic-color-background-fill-secondary: var(--ns-card);
+
+		border: 1px solid var(--ns-line);
+		border-radius: 0.75rem;
+	}
+
+	/* A file an answer names: a word in the sky's colour, not a chip. */
+	& [data-transcript-markdown] [data-mention-type="pi.files.file"] {
+		--chip-fill: transparent;
+		--chip-edge: transparent;
+
+		padding: 0;
+		color: var(--ns-accent);
+		font-family: var(--semantic-font-family-code);
+		font-size: 0.9em;
+		font-weight: 500;
+	}
+
+	& [data-transcript-markdown] [data-mention-type="pi.files.file"] > * {
+		font: inherit;
+	}
+
+	& [data-transcript-markdown] [data-mention-type="pi.files.file"] > :has(> svg) {
+		display: none;
+	}
+
+	& [data-transcript-markdown] [data-mention-open="pi.files.file"]:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--ns-accent);
+	}
+
+	& [data-transcript-markdown] li::marker {
+		color: var(--ns-accent);
+	}
+
+	/* The run's line: the moon while it goes on, and its work strip where its times are known (work-strip.tsx). */
+	& [data-transcript-activity]::after {
+		flex: 0 0 clamp(4rem, 32%, 15rem);
+		order: 1;
+		block-size: 0.375rem;
+		border-radius: 0.25rem;
+		background: var(--ns-strip);
+		content: var(--ns-strip-content, none);
+	}
+
+	& [data-transcript-activity] > :last-child {
+		order: 2;
+	}
+
+	& [data-transcript-activity][data-active] > :last-child {
+		color: var(--ns-lamp);
+	}
+
+	/* Pi draws this mark itself, not through `WorkingMark`: the same moon in CSS alone. */
+	& [data-transcript-working] > [data-working] {
+		position: relative;
+		inline-size: 0.9375rem;
+		block-size: 0.9375rem;
+		border-radius: 50%;
+		background: none;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ns-lamp) 50%, transparent);
+		animation: none;
+	}
+
+	& [data-transcript-working] > [data-working]::before {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: var(--ns-lamp);
+		mask: radial-gradient(circle at 50% 50%, transparent 0.45rem, #000000 0.47rem) 35% 50% / 300% 100% no-repeat;
+		content: "";
+		animation: ns-phases 3.2s steps(12) infinite;
+	}
+}
+
+@keyframes ns-phases {
+	from {
+		mask-position: 0% 50%;
+	}
+
+	to {
+		mask-position: 100% 50%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root[data-theme-style="night-shift"][data-theme-style] [data-transcript-working] > [data-working]::before {
+		animation: none;
+	}
+}
+
+/* ---- The composer ---- */
+
+:root[data-theme-style="night-shift"][data-theme-style] {
+	/* One card: the field, and Pi's footer row (the model, where it works, the figures) on the field's own row of
+	 * buttons, between Attach and Send. The footer comes after the field in the page, so it lies over it; only its
+	 * controls take presses. */
+	& [data-composer] {
+		--composer-hang: 0px;
+		--ns-start: 2.875rem;
+		--ns-end: 3.25rem;
+
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+
+	& [data-composer] > * {
+		grid-column: 1;
+	}
+
+	& [data-composer-field] {
+		grid-row: 2;
+		padding: 0.375rem 0.5rem 0.5rem;
+		border: 1px solid transparent;
+		border-radius: 1.125rem;
+		background:
+			linear-gradient(var(--ns-card), var(--ns-card)) padding-box,
+			linear-gradient(100deg, var(--ns-edge-1), var(--ns-edge-2) 55%, var(--ns-edge-3)) border-box;
+	}
+
+	& [data-message] {
+		min-block-size: 3.5rem;
+	}
+
+	& [data-composer-stop] {
+		color: var(--semantic-color-text-negative);
+	}
+
+	& [data-composer-stop] svg {
+		inline-size: 0.75rem;
+		block-size: 0.75rem;
+		border-radius: 0.125rem;
+		background: currentColor;
+	}
+
+	& [data-composer-field]:focus-within {
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--ns-edge-2) 32%, transparent);
+	}
+
+	& [data-composer] > :first-child:not(:empty) {
+		margin-block-end: 0.5rem;
+	}
+
+	& [data-composer-footer] {
+		grid-row: 2;
+		align-items: center;
+		align-self: end;
+		flex-wrap: nowrap;
+		min-block-size: 2.25rem;
+		margin: 0 var(--ns-end) 0.5rem var(--ns-start);
+		pointer-events: none;
+	}
+
+	& [data-composer-footer] > * > *,
+	& [data-composer-footer] > :is(button, a) {
+		pointer-events: auto;
+	}
+
+	/* One line: a long model name gives way, never the figures. */
+	& [data-composer-footer] > :has([data-composer-figures]):not(:has([data-error-line])) {
+		flex: none;
+		flex-wrap: nowrap;
+	}
+
+	& [data-composer-below] {
+		grid-row: 3;
+	}
+
+	/* Room for the buttons a plugin or a shared session adds to the row. */
+	& [data-composer]:has([data-composer-chat-mode]) {
+		--ns-start: 5.25rem;
+	}
+
+	& [data-composer]:has([data-composer-attach] ~ :not(:last-child, [data-composer-chat-mode])) {
+		--ns-end: 5.75rem;
+	}
+
+	&
+		[data-composer]:has(
+			[data-composer-attach]
+				~ :not(:last-child, [data-composer-chat-mode])
+				~ :not(:last-child, [data-composer-chat-mode])
+		) {
+		--ns-end: 8.25rem;
+	}
+
+	/* Send: the sky over the city, small. */
+	& [data-composer-send] {
+		position: relative;
+		overflow: hidden;
+		inline-size: 2.375rem;
+		block-size: 2.375rem;
+		border-radius: 50%;
+		background: linear-gradient(
+			180deg,
+			var(--ns-send-1),
+			var(--ns-edge-1) 42%,
+			var(--ns-edge-2) 72%,
+			var(--ns-edge-3) 92%
+		);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%);
+		color: #ffffff;
+	}
+
+	/* Its city, as a clip: a style sheet here can carry no picture. */
+	& [data-composer-send]::after {
+		position: absolute;
+		inset: auto 0 0;
+		block-size: 0.8125rem;
+		border-radius: 0;
+		background: light-dark(rgb(255 255 255 / 40%), #000000);
+		clip-path: polygon(
+			0% 100%,
+			0% 61.54%,
+			13.16% 61.54%,
+			13.16% 30.77%,
+			26.32% 30.77%,
+			26.32% 69.23%,
+			36.84% 69.23%,
+			36.84% 46.15%,
+			52.63% 46.15%,
+			52.63% 69.23%,
+			60.53% 69.23%,
+			60.53% 15.38%,
+			73.68% 15.38%,
+			73.68% 61.54%,
+			84.21% 61.54%,
+			84.21% 38.46%,
+			100% 38.46%,
+			100% 100%
+		);
+		content: "";
+	}
+
+	& [data-composer-send] svg {
+		position: relative;
+		z-index: 1;
+		inline-size: 1.0625rem;
+		block-size: 1.0625rem;
+		margin-block-start: -0.4375rem;
+	}
+}
+
+/* A phone's fields at 16px, so none makes the browser zoom in. */
+@media (width < 48rem) {
+	:root[data-theme-style="night-shift"][data-theme-style] {
+		--semantic-typography-ui-primary-font-size: 1rem;
+
+		& [data-coding-chip] {
+			font-size: 0.8125rem;
+		}
+	}
+}
+
+/* A narrow composer: a shorter meter, and pickers cut before they reach the figures. */
+@container composer (inline-size < 28rem) {
+	:root[data-theme-style="night-shift"][data-theme-style] {
+		& [data-composer-figures] [data-figure="context"] * {
+			max-inline-size: 1.25rem;
+		}
+
+		& [data-composer-footer] > :not(:has([data-composer-figures])) {
+			overflow: clip;
+			overflow-clip-margin: 0.25rem;
+		}
+	}
 }
