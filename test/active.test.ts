@@ -96,6 +96,35 @@ it("draws the theme from a load's first frame, before any plugin runs", async ()
 	assert.deepEqual(browser.errors, []);
 });
 
+it("offers Pi's own look and every theme in the person's settings, and saves a pick", async () => {
+	const { browser } = world.page;
+	await world.pick("default");
+	await world.page.open("/?modal=pi.chrome.me/preferences");
+	await browser.wait(`${CHOSEN} === "default"`);
+	assert.deepEqual(
+		await browser.evaluate(
+			`[...document.querySelectorAll("[data-style-option]")].map((option) => option.textContent)`,
+		),
+		["Pi default", "Airglow", "Overprint", "Night Shift"],
+	);
+	// The chrome's own Theme row stands in the same group.
+	assert.equal(
+		await browser.evaluate(
+			`document.querySelector("[data-style-option]").closest("[data-preference-group]").querySelectorAll('[data-preference-choice="pi.chrome.theme"]').length`,
+		),
+		1,
+	);
+	await browser.click('[data-style-option="overprint"]');
+	await browser.wait(`${STYLE} === "overprint"`);
+	assert.equal(await browser.evaluate(CHOSEN), "overprint");
+	await browser.reload();
+	await browser.wait(`${CHOSEN} === "overprint"`);
+	assert.deepEqual(browser.errors, []);
+});
+
+/** The style chosen in the settings row. */
+const CHOSEN = `document.querySelector("[data-style-option] input:checked")?.value`;
+
 /** The style on `<html>`. */
 const STYLE = `document.documentElement.getAttribute("data-theme-style")`;
 

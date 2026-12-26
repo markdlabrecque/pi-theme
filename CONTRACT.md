@@ -20,10 +20,10 @@ Your folder is yours alone: add any files you like. Three names in it are fixed,
 ## Rules
 
 1. Edit nothing outside your folder: not the shared files, not another theme's. If you need a change in one, message
-   `foundation` with what and why.
-2. Don't install, apply or restart anything in Mark's running Pi. Only `foundation` does, at integration. Preview with
+   `switcher` with what and why.
+2. Don't install, apply or restart anything in Mark's running Pi. Only `switcher` does, at integration. Preview with
    `npm run shot` (below).
-3. Don't run `npm install`, and don't commit. `foundation` commits.
+3. Don't run `npm install`, and don't commit. `switcher` commits.
 4. No request leaves the page: no web fonts, images or scripts by URL. Use the fonts Pi ships, system fonts, inline SVG
    in JSX, or `data:` images in CSS.
 5. Pi default must stay exactly as it is. Every CSS rule hangs on your theme's attribute; every component goes through
@@ -63,7 +63,7 @@ Any component token (`docs/ui-extension-points.md` in Pi Roam's folder lists the
 on:
 
 ```tsx
-import { TranscriptDock, WorkingMark } from "@earendil-works/pi-roam/v1/web/transcript";
+import { TranscriptDock, type TranscriptDockProps, WorkingMark } from "@earendil-works/pi-roam/v1/web/transcript";
 import { type ThemeModule, themed, type WithBuiltIn } from "../../theme.ts";
 
 function Dock({ BuiltIn, ...props }: WithBuiltIn<TranscriptDockProps>) {

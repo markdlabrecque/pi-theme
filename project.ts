@@ -8,17 +8,12 @@ import { useWorkspace } from "@earendil-works/pi-roam/v1/web";
 import type { RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { useRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { useLayoutEffect } from "react";
+import { toneOf } from "./tone.ts";
+
+export { toneOf };
 
 /** The attribute on `<html>` with the look of the project shown; absent where no project shows. */
 export const TONE_ATTRIBUTE = "data-theme-tone";
-
-/** The look of `project`, from 0 to `tones - 1`. */
-export function toneOf(project: WorkspaceId, tones: number): number {
-	// FNV-1a: ids made one after the other differ in few characters, and still spread.
-	let hash = 0x811c9dc5;
-	for (let i = 0; i < project.length; i++) hash = Math.imul(hash ^ project.charCodeAt(i), 0x01000193);
-	return ((hash ^ (hash >>> 15)) >>> 0) % tones;
-}
 
 /** The project a rail row belongs to: itself, or the place its session or thing is in. */
 export function projectOfRow(row: RailRow): WorkspaceId {
