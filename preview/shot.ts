@@ -10,12 +10,15 @@ import type { StyleValue } from "../style.ts";
 import { THEME_ABOUTS } from "../themes/about.ts";
 import { type PreviewWorld, previewWorld } from "./world.ts";
 
+/** The "+" menu's Changes: a menu's item on a desktop, a sheet's row on a phone. */
+const CHANGES = `[...document.querySelectorAll('[role="menuitem"], [data-coding-add-item]')].find((item) => item.textContent.trim() === "Changes")`;
+
 const { values } = parseArgs({
 	options: {
 		style: { type: "string", default: "default" },
 		scheme: { type: "string", default: "dark,light" },
 		size: { type: "string", default: "desktop,phone" },
-		screen: { type: "string", default: "main,done,running,start,home,settings" },
+		screen: { type: "string", default: "main,pane,done,running,start,home,settings" },
 		out: { type: "string" },
 		eval: { type: "string", multiple: true, default: [] },
 		serve: { type: "boolean", default: false },
@@ -70,6 +73,9 @@ async function show({ page, pi, projects, sessions }: PreviewWorld, screen: stri
 		switch (screen) {
 			case "main":
 				return [session(tidewatch, sessions.main), "[data-composer]"];
+			// The Changes view open beside the long session (on a phone, over it).
+			case "pane":
+				return [session(tidewatch, sessions.main), "[data-composer]"];
 			case "done":
 				return [session(tidewatch, sessions.done), "[data-composer]"];
 			case "running":
@@ -88,8 +94,18 @@ async function show({ page, pi, projects, sessions }: PreviewWorld, screen: stri
 				throw new Error(`no screen ${screen}`);
 		}
 	})();
+	// Each picture starts afresh: what the one before left open is forgotten, the sign-in and the style are not.
+	await page.browser.evaluate(`(() => {
+		for (const kept of [localStorage, sessionStorage])
+			for (const key of Object.keys(kept)) if (key.startsWith("pi.page-slot:")) kept.removeItem(key);
+	})()`);
 	await page.open(path);
 	await page.browser.wait(`document.querySelector(${JSON.stringify(shown)}) !== null`);
+	if (screen === "pane") {
+		await page.browser.click("[data-coding-add]");
+		await page.browser.wait(`${CHANGES} !== undefined`);
+		await page.browser.evaluate(`${CHANGES}.click()`);
+	}
 	await page.browser.evaluate("document.fonts.ready.then(() => true)");
 	// A picture for the eye: a moment for what fades or slides in.
 	await new Promise((resolve) => setTimeout(resolve, 1200));

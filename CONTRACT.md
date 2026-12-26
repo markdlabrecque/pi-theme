@@ -142,7 +142,7 @@ tool.
 | `--style` | `default`, `airglow`, `overprint`, `night-shift` (default: `default`) |
 | `--scheme` | `dark,light` |
 | `--size` | `desktop,phone` (1440 by 900, 390 by 844) |
-| `--screen` | `main` (long answer, a run going), `done`, `running` (another project), `unread`, `project`, `start`, `home`, `settings`. Default: all but `unread` and `project` |
+| `--screen` | `main` (long answer, a run going), `pane` (the same with Changes open), `done`, `running` (another project), `unread`, `project`, `start`, `home`, `settings`. Default: all but `unread` and `project` |
 | `--out` | a folder (default `shots/<style>`, ignored by git) |
 | `--eval` | JavaScript run in the page just before each picture, its result printed; repeatable |
 | `--serve` | keeps the Pi running afterwards and prints its address and sign-in |
