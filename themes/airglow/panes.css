@@ -1,0 +1,243 @@
+/* A session's area: the conversation on the bare sky under its title (`tab.tsx`), every other pane a sheet that rises
+ * in front of the horizon below the window's title row, its shown tab on a small horizon of its own. On a phone the
+ * tabs are pills. */
+:root[data-theme-style="airglow"][data-theme-style] {
+	[data-pane-layout]:has([data-pane-tab="transcript"]) {
+		[data-pane-tabs] {
+			background: transparent;
+		}
+
+		[data-pane-tab] {
+			background: transparent;
+		}
+
+		[data-pane-tab]::before,
+		[data-pane-group]:has([data-pane-tab="transcript"]) > [data-pane-tabs]::after {
+			border-color: transparent;
+		}
+
+		[data-pane-divider]:not(:hover, :focus-visible) {
+			background: transparent;
+		}
+
+		/* The conversation's group showing another view: that one needs a ground. */
+		[data-pane-group]:has([data-pane-tab="transcript"]) > [data-pane-body]:not([data-pane="transcript"]) {
+			border-radius: 18px 18px 0 0;
+			background: var(--airglow-sheet);
+			box-shadow:
+				0 0 0 1px var(--airglow-edge),
+				inset 0 1px 0 var(--airglow-sheen);
+		}
+
+		[data-pane-group]:not(:has([data-pane-tab="transcript"])) {
+			position: relative;
+			z-index: 1;
+			overflow: clip;
+			border-start-start-radius: 18px;
+			background: var(--airglow-sheet);
+			box-shadow:
+				0 0 0 1px var(--airglow-edge),
+				inset 0 1px 0 var(--airglow-sheen),
+				var(--airglow-shadow);
+
+			/* The tabs stand on the sheet, not up in the title row, which stays the sky's. */
+			& > [data-pane-tabs] {
+				--tab-height: 43px;
+
+				box-sizing: border-box;
+				block-size: 44px;
+				margin-block-start: 0;
+				padding: 0 6px;
+			}
+		}
+
+		/* A shown tab's light: a soft glow, and a line of the sky under it. */
+		[data-pane-tabs]:not([data-pane-solo="transcript"]) > * [data-pane-tab][data-active] {
+			color: var(--semantic-color-text-primary);
+
+			&::before {
+				inset-block-start: 10px;
+				border: 0;
+				background: radial-gradient(
+					60% 90% at 50% 100%,
+					color-mix(in oklab, var(--airglow-3) 30%, transparent),
+					transparent
+				);
+			}
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset-inline: 6px;
+				inset-block-end: 0;
+				block-size: 2px;
+				border-radius: 2px;
+				background: linear-gradient(
+					90deg,
+					transparent,
+					var(--airglow-4),
+					var(--airglow-3),
+					var(--airglow-2),
+					transparent
+				);
+				pointer-events: none;
+			}
+
+			[data-pane-title] {
+				font-weight: 600;
+			}
+		}
+
+		/* A group without the keys' focus: its light is lower. */
+		[data-pane-tabs]:not([data-focused], [data-pane-solo="transcript"]) > * [data-pane-tab][data-active] {
+			&::before,
+			&::after {
+				opacity: 0.6;
+			}
+		}
+	}
+
+	[data-airglow-title] {
+		display: contents;
+
+		& > [data-pane-tab] {
+			max-inline-size: min(34rem, 100%);
+		}
+
+		[data-pane-title] {
+			color: var(--semantic-color-text-primary);
+			font-size: 15px;
+			font-weight: 600;
+		}
+
+		/* The project after the name. */
+		[data-pane-title]::after {
+			content: var(--airglow-place, none) / "";
+			margin-inline-start: 10px;
+			color: var(--airglow-text-3);
+			font-size: 13px;
+			font-weight: 400;
+		}
+	}
+
+	/* The Changes pane: a file is a card with its code in a well. */
+	[data-coding-view] {
+		padding-block-start: 12px;
+	}
+
+	[data-vcs-file] {
+		overflow: clip;
+		background: var(--airglow-well);
+
+		& > header {
+			background: transparent;
+		}
+	}
+
+	[data-change="add"] {
+		box-shadow: inset 2px 0 0 var(--airglow-edit);
+	}
+
+	[data-change="remove"] {
+		box-shadow: inset 2px 0 0 var(--airglow-agent);
+	}
+
+	/* A phone's title: the session over its project. */
+	[data-standalone-phone-bar] [data-title-bar-title]:has(> [data-title-bar-subtitle]) {
+		display: grid;
+		grid-template: 1fr auto auto 1fr / auto minmax(0, 1fr);
+		gap: 0 8px;
+
+		& > :has([data-coding-title-mark]) {
+			display: inline-flex;
+			grid-area: 2 / 1 / 4 / 2;
+			align-self: center;
+			block-size: 20px;
+			inline-size: auto;
+			margin: 0;
+		}
+
+		& > :has(> h1) {
+			grid-area: 2 / 2;
+			block-size: 20px;
+			line-height: 20px;
+
+			&::before {
+				content: none;
+			}
+
+			& > h1 {
+				font-size: 15px;
+				line-height: 20px;
+			}
+		}
+
+		& > [data-title-bar-subtitle] {
+			grid-area: 3 / 2;
+			max-inline-size: 100%;
+			color: var(--airglow-text-3);
+			font-size: 12px;
+			line-height: 16px;
+		}
+	}
+
+	/* A phone's tabs. */
+	[data-coding-strip] {
+		gap: 6px;
+		padding: 6px 12px;
+		background: transparent;
+
+		&::after {
+			content: none;
+		}
+
+		& > [role="tablist"],
+		[data-coding-strip-views] {
+			gap: 6px;
+		}
+	}
+
+	[data-coding-chip] {
+		block-size: 34px;
+		border-radius: 17px;
+		background: var(--airglow-hover);
+
+		&::before {
+			content: none;
+		}
+
+		& > [role="tab"] {
+			border-radius: 17px;
+			padding-inline: 13px;
+		}
+
+		&[data-active] {
+			background: linear-gradient(
+				90deg,
+				color-mix(in oklab, var(--airglow-4) 30%, var(--airglow-sheet)),
+				color-mix(in oklab, var(--airglow-3) 22%, var(--airglow-sheet))
+			);
+			box-shadow: inset 0 0 0 1px var(--airglow-edge-strong);
+			color: var(--semantic-color-text-primary);
+			font-weight: 600;
+		}
+	}
+
+	/* Its head keeps clear of the screen's edges; the files take the whole width, as a file's tools need it. */
+	[data-coding-strip-body] [data-vcs-pane] {
+		padding-inline: 10px;
+
+		[data-vcs-diffs] {
+			margin-inline: -10px;
+		}
+	}
+
+	/* A view on a phone other than the conversation, on its sheet. */
+	[data-coding-strip-body]:not([data-coding-strip-body="transcript"]) {
+		border-radius: 18px 18px 0 0;
+		background: var(--airglow-sheet);
+		box-shadow:
+			0 0 0 1px var(--airglow-edge),
+			inset 0 1px 0 var(--airglow-sheen);
+	}
+}

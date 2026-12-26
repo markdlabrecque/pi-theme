@@ -1,4 +1,206 @@
-/* Airglow. Every rule hangs on the theme's attribute (CONTRACT.md, "CSS"). */
+/* Airglow's tokens: Pi's own set on a night sky and on daybreak. Every rule of the theme hangs on its attribute
+ * (CONTRACT.md, "CSS"). What the tokens can't say stands beside this file, a part of the window each. */
 :root[data-theme-style="airglow"][data-theme-style] {
+	/* The ground behind everything, from the window's top to its foot. */
+	--airglow-ground-0: light-dark(#eef4fb, #080d17);
+	--airglow-ground-1: light-dark(#f6f8fb, #0c1523);
+	--airglow-ground-2: light-dark(#fdf4ec, #102033);
+	/* Sheets on it: a pane, a raised part of one, a control's fill; and the well code stands in. */
+	--airglow-sheet: light-dark(#ffffff, #111c2c);
+	--airglow-sheet-2: light-dark(#ffffff, #17253a);
+	--airglow-sheet-3: light-dark(#edf2f8, #1f3049);
+	--airglow-well: light-dark(#f3f7fb, #0a121e);
+	--airglow-edge: light-dark(rgb(28 58 98 / 0.12), rgb(170 205 255 / 0.11));
+	--airglow-edge-strong: light-dark(rgb(28 58 98 / 0.22), rgb(170 205 255 / 0.2));
+	--airglow-sheen: light-dark(#ffffff, rgb(210 230 255 / 0.1));
+	--airglow-text-3: light-dark(#5b6c82, #8a9bb2);
+	--airglow-hover: light-dark(rgb(30 80 140 / 0.06), rgb(160 200 255 / 0.07));
+	--airglow-press: light-dark(rgb(30 80 140 / 0.11), rgb(160 200 255 / 0.13));
+	--airglow-shadow:
+		0 18px 50px -18px light-dark(rgb(38 70 112 / 0.32), rgb(0 0 0 / 0.7)), 0 2px 8px
+		light-dark(rgb(38 70 112 / 0.08), rgb(0 0 0 / 0.25));
+	/* One hue per kind of step: read, search, edit, command, agent. The lights, then the same as text. */
+	--airglow-read: light-dark(#2580dc, #62adf8);
+	--airglow-search: light-dark(#6c63dd, #a7a5ff);
+	--airglow-edit: light-dark(#0fa678, #63e6b8);
+	--airglow-command: light-dark(#e39312, #ffc065);
+	--airglow-agent: light-dark(#ea5e4c, #ff8272);
+	--airglow-read-text: light-dark(#1b62ab, #8cc3fa);
+	--airglow-search-text: light-dark(#554cc0, #bab8ff);
+	--airglow-edit-text: light-dark(#0a7152, #7debc4);
+	--airglow-command-text: light-dark(#8a5600, #ffcf8a);
+	--airglow-agent-text: light-dark(#b33a2a, #ff9f92);
+
 	--semantic-color-background-canvas: light-dark(#eef4fb, #0c1523);
+	--semantic-color-background-surface: var(--airglow-sheet-2);
+	--semantic-color-background-activity: var(--airglow-hover);
+	--semantic-color-background-backdrop: light-dark(rgb(28 58 98 / 0.22), rgb(4 8 16 / 0.55));
+	--semantic-color-background-skeleton: light-dark(#dfe8f2, #1b2a40);
+	--semantic-color-background-switch: light-dark(#7b8ca1, #5f7592);
+
+	--semantic-color-background-fill-ghost-hover: var(--airglow-hover);
+	--semantic-color-background-fill-ghost-active: var(--airglow-press);
+	--semantic-color-background-fill-ghost-information-hover: var(--airglow-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--airglow-press);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--airglow-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--airglow-press);
+
+	--semantic-color-background-fill-primary: light-dark(#1f6fc0, #2a74c2);
+	--semantic-color-background-fill-primary-hover: light-dark(#1b62ab, #3480d0);
+	--semantic-color-background-fill-primary-active: light-dark(#175594, #246ab4);
+	--semantic-color-background-fill-primary-information: var(--semantic-color-background-fill-primary);
+	--semantic-color-background-fill-primary-information-hover: var(--semantic-color-background-fill-primary-hover);
+	--semantic-color-background-fill-primary-information-active: var(--semantic-color-background-fill-primary-active);
+	--semantic-color-background-fill-selected: light-dark(#2580dc, #3a88db);
+	--semantic-color-background-fill-selected-hover: light-dark(#1f72c8, #4a95e5);
+	--semantic-color-background-fill-selected-active: light-dark(#1b66b4, #327ccc);
+	--semantic-color-background-fill-data-viz-100: var(--airglow-read);
+
+	--semantic-color-background-fill-secondary: var(--airglow-sheet-3);
+	--semantic-color-background-fill-secondary-hover: light-dark(#e3ebf4, #263a56);
+	--semantic-color-background-fill-secondary-active: light-dark(#d6e1ed, #2e4464);
+	--semantic-color-background-fill-secondary-information: light-dark(#e1edfa, #17324f);
+	--semantic-color-background-fill-secondary-information-hover: light-dark(#d5e6f8, #1c3b5d);
+	--semantic-color-background-fill-secondary-information-active: light-dark(#c5dcf5, #22466e);
+	--semantic-color-background-fill-secondary-positive: light-dark(rgb(15 166 120 / 0.11), rgb(99 230 184 / 0.11));
+	--semantic-color-background-fill-secondary-positive-hover: light-dark(
+		rgb(15 166 120 / 0.17),
+		rgb(99 230 184 / 0.17)
+	);
+	--semantic-color-background-fill-secondary-positive-active: light-dark(
+		rgb(15 166 120 / 0.25),
+		rgb(99 230 184 / 0.25)
+	);
+	--semantic-color-background-fill-secondary-negative: light-dark(rgb(234 94 76 / 0.1), rgb(255 130 114 / 0.12));
+	--semantic-color-background-fill-secondary-negative-hover: light-dark(
+		rgb(234 94 76 / 0.16),
+		rgb(255 130 114 / 0.18)
+	);
+	--semantic-color-background-fill-secondary-negative-active: light-dark(
+		rgb(234 94 76 / 0.24),
+		rgb(255 130 114 / 0.27)
+	);
+	--semantic-color-background-fill-secondary-warning: light-dark(#fdf0d9, #3a3020);
+	--semantic-color-background-fill-secondary-warning-hover: light-dark(#fae6c2, #473a26);
+	--semantic-color-background-fill-secondary-warning-active: light-dark(#f6d9a5, #56462d);
+
+	--semantic-color-border-edge: var(--airglow-edge-strong);
+	--semantic-color-border-secondary: var(--airglow-edge);
+	--semantic-color-border-primary: light-dark(#74869c, #647a97);
+	--semantic-color-border-information: var(--airglow-read);
+	--semantic-color-border-positive: var(--airglow-edit);
+	--semantic-color-border-warning: var(--airglow-command);
+	--semantic-color-border-negative: var(--airglow-agent);
+
+	--semantic-color-focus-ring: light-dark(#2580dc, #62adf8);
+	--semantic-color-focus-halo: light-dark(rgb(37 128 220 / 0.5), rgb(98 173 248 / 0.6));
+
+	--semantic-color-text-primary: light-dark(#122033, #ebf2fb);
+	--semantic-color-text-secondary: light-dark(#46576d, #abbace);
+	--semantic-color-text-on-secondary-fill: light-dark(#46576d, #c3d0e0);
+	--semantic-color-text-link: var(--airglow-read-text);
+	--semantic-color-text-information: var(--airglow-read-text);
+	--semantic-color-text-positive: var(--airglow-edit-text);
+	--semantic-color-text-warning: var(--airglow-command-text);
+	--semantic-color-text-negative: var(--airglow-agent-text);
+	--semantic-color-text-on-secondary-fill-information: var(--airglow-read-text);
+	--semantic-color-text-on-secondary-fill-positive: var(--airglow-edit-text);
+	--semantic-color-text-on-secondary-fill-warning: var(--airglow-command-text);
+	--semantic-color-text-on-secondary-fill-negative: var(--airglow-agent-text);
+
+	--semantic-color-text-code: var(--semantic-color-text-primary);
+	--semantic-color-text-code-comment: var(--airglow-text-3);
+	--semantic-color-text-code-function: var(--airglow-read-text);
+	--semantic-color-text-code-keyword: var(--airglow-search-text);
+	--semantic-color-text-code-number: var(--airglow-command-text);
+	--semantic-color-text-code-punctuation: var(--semantic-color-text-secondary);
+	--semantic-color-text-code-string: var(--airglow-edit-text);
+	--semantic-color-text-code-type: var(--airglow-command-text);
+	--semantic-color-text-code-variable: var(--semantic-color-text-primary);
+
+	--semantic-dimension-radius-small: 8px;
+	--semantic-dimension-radius-medium: 12px;
+	--semantic-dimension-radius-large: 16px;
+	--semantic-shadow-popup: inset 0 1px 0 var(--airglow-sheen), var(--airglow-shadow);
+
+	/* The page stands on the sky, so its own boxes have no ground of their own. */
+	body {
+		background: transparent;
+	}
+
+	background: linear-gradient(var(--airglow-ground-0), var(--airglow-ground-1) 45%, var(--airglow-ground-2)) fixed;
+
+	[data-area][data-frame],
+	[data-frame] > [data-title-bar],
+	[data-coding-sidebar] {
+		background: transparent;
+	}
+
+	[data-frame] > [data-title-bar] {
+		border-block-end-color: transparent;
+	}
+
+	/* What opens over the page is a sheet, not a hole in the sky. */
+	:is([role="dialog"], [role="alertdialog"]) {
+		--semantic-color-background-canvas: var(--airglow-sheet);
+	}
+
+	/* The part of a switch in use stands up from it. */
+	[role="group"][data-density] > [data-pressed] {
+		--semantic-color-background-canvas: light-dark(#ffffff, #35507a);
+
+		box-shadow: 0 0 0 1px var(--airglow-edge-strong);
+	}
+
+	/* Small marks keep small corners. */
+	:is([role="checkbox"], kbd, code) {
+		--semantic-dimension-radius-small: 5px;
+	}
+
+	::selection {
+		background: light-dark(rgb(37 128 220 / 0.24), rgb(98 173 248 / 0.35));
+	}
+
+	/* People are warm light; agents are cool. */
+	[data-person-initial] {
+		background: linear-gradient(140deg, #ff9a7e, #ffc877);
+		color: #3a1608;
+	}
+
+	/* The account in a desktop's bar: the person's first letter in the same light. Its link keeps the whole name. */
+	[data-title-bar]:not([data-top-bar="phone"]) [data-account] {
+		inline-size: 28px;
+		min-inline-size: 28px;
+		block-size: 28px;
+		min-block-size: 28px;
+		flex: none;
+		justify-content: center;
+		padding: 0;
+		border-radius: 50%;
+		background: linear-gradient(140deg, #ff9a7e, #ffc877);
+		color: #3a1608;
+
+		& > span {
+			block-size: 28px;
+			overflow: visible;
+			font-size: 0;
+			line-height: 28px;
+		}
+
+		& > span::first-letter {
+			font-size: 13px;
+			font-weight: 700;
+			text-transform: uppercase;
+		}
+
+		&:hover {
+			filter: brightness(1.06);
+		}
+	}
+}
+
+@media (forced-colors: active) {
+	:root[data-theme-style="airglow"][data-theme-style] {
+		background: Canvas;
+	}
 }

@@ -1,0 +1,180 @@
+/* The rail on the sky: no edge between it and the conversation, a planet per project (`rail.tsx`), the shown session in
+ * its project's light. The same on a phone, in a drawer of its own ground. */
+:root[data-theme-style="airglow"][data-theme-style] {
+	[data-coding-sidebar] {
+		border-inline-end-color: transparent;
+		border-image: none;
+	}
+
+	[data-coding-splitter]:not(:hover, :focus-visible) {
+		background: transparent;
+	}
+
+	[data-coding-rail-foot] {
+		border-block-start-color: transparent;
+	}
+
+	/* New and Search in one line: Search keeps its name for assistive technology. */
+	[data-coding-rail-actions] {
+		flex-flow: row wrap;
+		align-items: center;
+		gap: 2px;
+		padding-block-start: 6px;
+
+		& > * {
+			flex: 1 1 100%;
+		}
+
+		& > :has(> [data-coding-new]) {
+			flex: 1 1 0;
+			min-inline-size: 60%;
+		}
+
+		& > [data-command-menu-button] {
+			flex: none;
+			justify-content: center;
+			inline-size: var(--semantic-dimension-size-medium);
+			margin-inline-start: auto;
+			padding: 0;
+
+			& > span:last-child {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+			}
+		}
+	}
+
+	[data-coding-new] {
+		color: var(--semantic-color-text-primary);
+		font-weight: 550;
+	}
+
+	[data-coding-section="pi-theme.airglow-heading"] > * {
+		padding: 10px var(--rail-row-end) 0 var(--rail-row-start);
+		color: var(--airglow-text-3);
+		font: var(--semantic-typography-ui-tertiary);
+		letter-spacing: normal;
+	}
+
+	/* A project's planet: its own sky seen small, a thin crescent round a dark disc. */
+	[data-airglow-planet] {
+		margin-block-start: 6px;
+
+		& > * {
+			min-block-size: 34px;
+		}
+
+		[data-coding-row-name] {
+			color: var(--semantic-color-text-primary);
+			font-weight: 550;
+		}
+
+		[data-coding-fold] {
+			position: relative;
+
+			/* The folder's place: the planet's light, then its disc. */
+			& > span:first-child {
+				position: relative;
+				display: inline-flex;
+				inline-size: 18px;
+				block-size: 18px;
+				overflow: hidden;
+				border-radius: 50%;
+				background: linear-gradient(115deg, var(--airglow-1), var(--airglow-2) 45%, var(--airglow-3));
+				opacity: 0.72;
+				transition:
+					opacity 0.6s ease,
+					box-shadow 0.6s ease;
+			}
+
+			& > span:first-child::after {
+				content: "";
+				position: absolute;
+				inset: 2.4px -0.4px -0.4px 2.2px;
+				border-radius: 50%;
+				background: radial-gradient(circle at 30% 25%, light-dark(#fff, #1c2c42), light-dark(#dfe8f2, #0a121e) 80%);
+			}
+
+			& > span:first-child > svg {
+				display: none;
+			}
+
+			/* The fold's chevron stands on the disc instead of taking its place. */
+			& > [aria-hidden] {
+				position: absolute;
+				z-index: 1;
+				inset: 0;
+				margin: auto;
+				inline-size: 14px;
+				block-size: 14px;
+				color: var(--semantic-color-text-primary);
+			}
+		}
+	}
+
+	/* Lit while a session in it runs. */
+	[data-airglow-planet][data-airglow-lit] [data-coding-fold] > span:first-child {
+		opacity: 1;
+		box-shadow:
+			0 0 12px -1px light-dark(transparent, var(--airglow-2)),
+			0 0 5px -1px var(--airglow-2),
+			0 0 0 0.5px var(--airglow-2);
+	}
+
+	@media (width < 48rem) {
+		[data-airglow-planet] > * {
+			min-block-size: var(--semantic-dimension-size-large);
+		}
+	}
+
+	/* The row shown stands in its project's light. */
+	[data-coding-rail] :has(> [data-coding-row][data-active], > [data-coding-thing][data-active]) {
+		background: linear-gradient(
+			90deg,
+			color-mix(in oklab, var(--airglow-4) 24%, transparent),
+			color-mix(in oklab, var(--airglow-3) 11%, transparent) 60%,
+			var(--airglow-hover)
+		);
+		box-shadow:
+			inset 0 1px 0 var(--airglow-edge),
+			inset 0 0 0 1px var(--airglow-edge);
+	}
+
+	:is([data-coding-row], [data-coding-thing])[data-active] {
+		color: var(--semantic-color-text-primary);
+		font-weight: 600;
+	}
+
+	/* Unread: an ember, and the name at full strength. A running session's name too. */
+	[data-coding-rail] :has(> [data-coding-row]):has([data-session-mark="unread"]) [data-coding-row-name] {
+		color: var(--semantic-color-text-primary);
+		font-weight: 600;
+	}
+
+	[data-coding-rail] :has(> [data-coding-row]):has([data-session-mark="working"]) [data-coding-row-name] {
+		color: var(--semantic-color-text-primary);
+	}
+
+	[data-session-mark="unread"] > span {
+		background: var(--airglow-command);
+		box-shadow: 0 0 10px light-dark(transparent, var(--airglow-command));
+	}
+
+	/* Waiting requests, warm as everything that asks for a person. */
+	[data-coding-inbox-entry] > span > :not(svg) {
+		background: var(--airglow-agent);
+		box-shadow: 0 0 0 2px var(--airglow-ground-1);
+	}
+
+	[data-coding-drawer-kept] {
+		border-start-end-radius: 22px;
+		border-end-end-radius: 22px;
+		background: linear-gradient(var(--airglow-ground-1), var(--airglow-ground-2));
+		box-shadow:
+			0 0 0 1px var(--airglow-edge),
+			30px 0 60px rgb(0 0 0 / 0.25);
+	}
+}

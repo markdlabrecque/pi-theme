@@ -1,0 +1,214 @@
+/* The conversation: what people say is warm light, a run is one bar in the project's sky, the working mark takes its
+ * hues, code stands in a well. The lines fade out at both edges by a mask, as the sky behind them is no flat colour. */
+@property --airglow-turn {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@property --airglow-settled {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 100%;
+}
+
+:root[data-theme-style="airglow"][data-theme-style] {
+	/* Room above the horizon for the last line. */
+	[data-transcript] > :has(> [data-transcript-scroller]) {
+		--transcript-dock-overlap: 64px;
+	}
+
+	[data-transcript-scroller] {
+		scrollbar-width: thin;
+		scrollbar-color: var(--airglow-press) transparent;
+		mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 76px), transparent calc(100% - 20px));
+	}
+
+	/* Pi's own fades paint the canvas over the lines. */
+	[data-transcript-scroller] + :empty,
+	[data-main-foot] > :not([data-composer]):has([data-coding-here], [data-subagents-bar])::before {
+		content: none;
+		display: none;
+	}
+
+	[data-coding-here]:not(:hover, :active) {
+		background: transparent;
+	}
+
+	/* People: coral to amber. Another agent's message keeps the cool fill. */
+	:is([data-transcript-user="own"], [data-transcript-user="person"]) > [class*="message-module_bubble"] {
+		--semantic-color-text-secondary: light-dark(#7a5a38, #e9cdb9);
+		--semantic-color-background-canvas: light-dark(#ffeada, #6f3e33);
+
+		border-radius: 16px 16px 5px;
+		background: linear-gradient(
+			120deg,
+			light-dark(#ffe4dc, #77343f),
+			light-dark(#ffeada, #763f31) 60%,
+			light-dark(#fff0d4, #74502c)
+		);
+		box-shadow:
+			inset 0 1px 0 var(--airglow-sheen),
+			inset 0 0 0 1px light-dark(rgb(214 130 60 / 0.24), rgb(255 184 130 / 0.28)),
+			0 8px 24px -14px light-dark(transparent, rgb(0 0 0 / 0.5));
+	}
+
+	[data-transcript-user="person"] > [class*="message-module_bubble"] {
+		border-radius: 16px 16px 16px 5px;
+	}
+
+	/* A run of the agent's work: one smooth bar in the project's sky colours. How far a run has come is not known, so
+	 * the bar is always whole: while the agent works its colours flow, and as it ends they settle into their order.
+	 * Two gradients: the flowing one, twice as wide, and the settled one over it, faded in once the run is over. */
+	[data-transcript-activity] {
+		margin-block-end: 14px;
+	}
+
+	[data-transcript-activity]::after {
+		--airglow-settled: 100%;
+		--one: color-mix(in srgb, var(--airglow-1) var(--airglow-settled), transparent);
+		--two: color-mix(in srgb, var(--airglow-2) var(--airglow-settled), transparent);
+		--three: color-mix(in srgb, var(--airglow-3) var(--airglow-settled), transparent);
+		--four: color-mix(in srgb, var(--airglow-4) var(--airglow-settled), transparent);
+
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: calc(100% + 1px);
+		block-size: 8px;
+		border-radius: 99px;
+		background:
+			linear-gradient(90deg in oklab, var(--four), var(--three), var(--two), var(--one)) 0 0 / 100% 100%,
+			linear-gradient(
+				90deg in oklab,
+				var(--airglow-4),
+				var(--airglow-3),
+				var(--airglow-2),
+				var(--airglow-1),
+				var(--airglow-2),
+				var(--airglow-3),
+				var(--airglow-4)
+			)
+			0 0 / 200% 100%;
+		transition: --airglow-settled 1.4s ease;
+		animation: airglow-flow 7s linear infinite paused;
+	}
+
+	[data-transcript-activity]:has(> [data-transcript-working])::after {
+		--airglow-settled: 0%;
+
+		transition-duration: 0.4s;
+		animation-play-state: running;
+	}
+
+	/* An answer taking the place of a waiting line keeps the line's room, its bar's too. */
+	[data-transcript-alone] {
+		min-block-size: calc(var(--semantic-dimension-size-large) + 14px);
+	}
+
+	[data-transcript-activity] > :not([data-transcript-working]):first-child {
+		color: var(--semantic-color-text-primary);
+	}
+
+	/* The comet: Pi's six dots, each its own hue, a bright head going round them. */
+	[data-transcript-working] > span,
+	[data-session-mark="working"] > span {
+		--dot: 1.7px;
+		--off: 2.2px;
+
+		background:
+			radial-gradient(circle at 31% 18%, var(--airglow-agent) var(--dot), transparent var(--off)),
+			radial-gradient(circle at 69% 18%, var(--airglow-command) var(--dot), transparent var(--off)),
+			radial-gradient(circle at 31% 50%, var(--airglow-read) var(--dot), transparent var(--off)),
+			radial-gradient(circle at 69% 50%, var(--airglow-edit) var(--dot), transparent var(--off)),
+			radial-gradient(circle at 31% 82%, var(--airglow-read) var(--dot), transparent var(--off)),
+			radial-gradient(circle at 69% 82%, var(--airglow-edit) var(--dot), transparent var(--off));
+		mask-image: conic-gradient(
+			from var(--airglow-turn),
+			rgb(0 0 0 / 0.24),
+			rgb(0 0 0 / 0.24) 55%,
+			#000 88%,
+			#000 96%,
+			rgb(0 0 0 / 0.24)
+		);
+		animation: airglow-turn 1s linear infinite;
+	}
+
+	/* Code in a well. */
+	[data-code-snippet][data-variant="block"] {
+		--semantic-color-background-fill-secondary: var(--airglow-well);
+		--semantic-dimension-radius-small: 13px;
+
+		box-shadow:
+			inset 0 0 0 1px var(--airglow-edge),
+			inset 0 1px 0 var(--airglow-edge);
+	}
+
+	/* A run's steps, opened: each kind in its own hue. */
+	[data-transcript-step]:not([data-status="failed"]) > :first-child > :first-child {
+		color: var(--airglow-search-text);
+	}
+
+	[data-transcript-step="read"]:not([data-status="failed"]) > :first-child > :first-child {
+		color: var(--airglow-read-text);
+	}
+
+	:is([data-transcript-step="edit"], [data-transcript-step="write"]):not([data-status="failed"])
+		> :first-child
+		> :first-child {
+		color: var(--airglow-edit-text);
+	}
+
+	[data-transcript-step="bash"]:not([data-status="failed"]) > :first-child > :first-child {
+		color: var(--airglow-command-text);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-transcript-activity]::after {
+			transition: none;
+			animation: none;
+		}
+
+		[data-transcript-working] > span,
+		[data-session-mark="working"] > span {
+			mask-image: none;
+			animation: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		[data-transcript-scroller] {
+			mask-image: none;
+		}
+
+		[data-transcript-activity]::after {
+			background: CanvasText;
+		}
+
+		[data-transcript-working] > span,
+		[data-session-mark="working"] > span {
+			forced-color-adjust: none;
+		}
+	}
+}
+
+/* Half of the wide gradient's own round: it ends as it began. */
+@keyframes airglow-flow {
+	from {
+		background-position:
+			0 0,
+			200% 0;
+	}
+
+	to {
+		background-position:
+			0 0,
+			0% 0;
+	}
+}
+
+@keyframes airglow-turn {
+	to {
+		--airglow-turn: 360deg;
+	}
+}

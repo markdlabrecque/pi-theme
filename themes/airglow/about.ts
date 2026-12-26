@@ -11,9 +11,10 @@ export const airglow: ThemeAbout = {
 			light: "linear-gradient(135deg, #ffe4dc, #fff0d4)",
 			dark: "linear-gradient(120deg, #77343f, #74502c)",
 		},
+		// The first project's sky, as its horizon and its runs' bars draw it (`sky.css`).
 		accent: {
-			light: "linear-gradient(90deg, #a7a5ff, #62adf8, #63e6b8, #ffc065)",
-			dark: "linear-gradient(90deg, #a7a5ff, #62adf8, #63e6b8, #ffc065)",
+			light: "linear-gradient(90deg, #4a9cf0, #36cf9f, #ffb340, #ff7a66)",
+			dark: "linear-gradient(90deg, #5aa8f5, #63e6b8, #ffc065, #ff8272)",
 		},
 	},
 };
