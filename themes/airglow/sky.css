@@ -49,6 +49,30 @@
 		--airglow-4: light-dark(#4a7df0, #5b8df7);
 	}
 
+	/* A project with a colour of its own (`project-color.ts`): its sky is that colour, a little to either side of it. */
+	&[data-theme-color] {
+		--airglow-1: light-dark(
+			oklch(from var(--project-light) 0.7 c calc(h - 16)),
+			oklch(from var(--project-dark) 0.74 c calc(h - 16))
+		);
+		--airglow-2: light-dark(oklch(from var(--project-light) 0.76 c h), oklch(from var(--project-dark) 0.8 c h));
+		--airglow-3: light-dark(
+			oklch(from var(--project-light) 0.72 c calc(h + 12)),
+			oklch(from var(--project-dark) 0.77 c calc(h + 12))
+		);
+		--airglow-4: light-dark(oklch(from var(--project-light) 0.68 c h), oklch(from var(--project-dark) 0.66 c h));
+	}
+
+	/* Its planet is the colour itself, as it was picked. */
+	& [data-airglow-planet][data-theme-color] {
+		--airglow-1: light-dark(var(--project-light), var(--project-dark));
+		--airglow-2: var(--airglow-1);
+		--airglow-3: light-dark(
+			oklch(from var(--project-light) calc(l + 0.08) c calc(h + 12)),
+			oklch(from var(--project-dark) calc(l - 0.08) c calc(h + 12))
+		);
+	}
+
 	/* One wide ellipse, drawn three times: a glow above its edge, the ground below it, a thin line on it. Its box keeps
 	 * the window's foot and grows by the dock's distance from it, so a pane below the conversation lifts the curve. */
 	[data-airglow-sky] {

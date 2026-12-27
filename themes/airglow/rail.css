@@ -116,6 +116,19 @@
 		}
 	}
 
+	/* One with a colour of its own shows it at full strength, its disc tinted too. */
+	[data-airglow-planet][data-theme-color] [data-coding-fold] > span:first-child {
+		opacity: 1;
+
+		&::after {
+			background: radial-gradient(
+				circle at 30% 25%,
+				color-mix(in oklab, var(--airglow-1) 26%, light-dark(#fff, #1c2c42)),
+				color-mix(in oklab, var(--airglow-1) 34%, light-dark(#dfe8f2, #0a121e)) 80%
+			);
+		}
+	}
+
 	/* Lit while a session in it runs. */
 	[data-airglow-planet][data-airglow-lit] [data-coding-fold] > span:first-child {
 		opacity: 1;

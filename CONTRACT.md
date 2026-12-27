@@ -120,6 +120,15 @@ one.
   same custom properties on both.
 - Elsewhere: `useShownProject()`, `toneOf(project, tones)`.
 
+A project may have a colour of its own, one of the twelve in `colors.ts` (`ProjectColorKind`). It takes the look's place,
+so give your CSS both:
+
+- `<html data-theme-color="teal">` stands in place of `data-theme-tone`, with the colour's hex for a light page and for a
+  dark one in `--project-light` and `--project-dark`. Make your shades of them: `light-dark(oklch(from
+  var(--project-light) 0.7 c h), oklch(from var(--project-dark) 0.8 c h))`.
+- In your own rail row, `useRowColor(row)` gives the row's, and `{...colored(color)}` (`project-color.ts`) puts the same
+  attribute and properties on your element. Without a colour it adds nothing.
+
 ## Check it
 
 ```sh
@@ -146,7 +155,8 @@ tool.
 | `--style` | `default`, `airglow`, `overprint`, `night-shift` (default: `default`) |
 | `--scheme` | `dark,light` |
 | `--size` | `desktop,phone` (1440 by 900, 390 by 844) |
-| `--screen` | `main` (long answer, a run going), `pane` (the same with Changes open), `done`, `running` (another project), `unread`, `project`, `start`, `home`, `settings`. Default: all but `unread` and `project` |
+| `--screen` | `main` (long answer, a run going), `pane` (the same with Changes open), `done`, `running` (another project), `unread`, `project`, `start`, `home`, `settings`, `color` (a project's dots), `color-settings` (needs `--color`). Default: all but `unread`, `project` and the last two |
+| `--color` | the projects' own colours in turn, tidewatch, field-notes, nix-setup: `teal,orange` (default: none) |
 | `--out` | a folder (default `shots/<style>`, ignored by git) |
 | `--eval` | JavaScript run in the page just before each picture, its result printed; repeatable |
 | `--serve` | keeps the Pi running afterwards and prints its address and sign-in |

@@ -1,4 +1,4 @@
-// A row of the rail: Pi's own, in a box of the theme's that carries the project's sky, its monogram, and under an active
+// A row of the rail: Pi's own, in a box of the theme's that carries the project's sky or colour, its monogram, and under an active
 // session's name a second line of what goes on. The box takes the row's fill (`night-shift.css`), so both lines are the
 // row's, and the whole of it opens the session.
 
@@ -14,7 +14,8 @@ import { useMessages, useThing, useThings } from "@earendil-works/pi-roam/v1/web
 import type { RailModel, RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { markOf, reasonOf, TimeAgo, useFailureWords } from "@earendil-works/pi-roam/v1/web/sessions";
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from "react";
-import { rowTone } from "../../project.ts";
+import { rowTone, useRowColor } from "../../project.ts";
+import { colored } from "../../project-color.ts";
 import type { WithBuiltIn } from "../../theme.ts";
 import { initials, TONES } from "./monogram.ts";
 import { InRow, NeedsYou, type RowFacts } from "./moon.tsx";
@@ -65,12 +66,21 @@ function Box({
 	readonly state?: string;
 	readonly children: ReactNode;
 }) {
+	const color = useRowColor(row);
+	const own = colored(color);
 	const style = {
+		...own.style,
 		...(depth === undefined ? undefined : { "--rail-depth": depth }),
 		...(kind === "place" ? { "--ns-initials": JSON.stringify(initials(row.name)) } : undefined),
 	} as CSSProperties;
 	return (
-		<div data-ns-row={kind} data-ns-state={state} data-ns-tone={rowTone(row, TONES)} style={style}>
+		<div
+			{...own}
+			data-ns-row={kind}
+			data-ns-state={state}
+			data-ns-tone={color === undefined ? rowTone(row, TONES) : undefined}
+			style={style}
+		>
 			{children}
 		</div>
 	);

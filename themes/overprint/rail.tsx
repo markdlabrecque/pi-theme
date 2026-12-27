@@ -3,9 +3,11 @@
 
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import type { RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
 import type { CSSProperties } from "react";
-import { rowTone } from "../../project.ts";
+import { rowTone, useRowColor } from "../../project.ts";
+import { colored } from "../../project-color.ts";
 import { type ThemedComponent, themed } from "../../theme.ts";
 import { STAMPS, type Stamp } from "./stamps.ts";
 
@@ -14,22 +16,24 @@ export const railRow: ThemedComponent = themed(RailRowView, ({ BuiltIn, ...props
 	const { row } = props;
 	const kind = row.kind === "workspace" ? row.workspaceKind : undefined;
 	const project = kind === Project.name;
-	const stamp = project ? STAMPS[rowTone(row, STAMPS.length)] : undefined;
 	const what = kind === SessionWorkspace.name ? "session" : project ? "project" : "other";
 	return (
 		<div data-op-row={what}>
 			<BuiltIn {...props} />
-			{stamp === undefined ? null : <StampMark stamp={stamp} />}
+			{project ? <StampMark row={row} /> : null}
 		</div>
 	);
 });
 
-/** Two discs on a square of paper, plum where they overlap; decorative. */
-function StampMark({ stamp: [ax, ay, as, bx, by, bs, a, b] }: { readonly stamp: Stamp }) {
+/** Two discs on a square of paper, plum where they overlap; the project's colour and a tint of it, where it has one. Decorative. */
+function StampMark({ row }: { readonly row: RailRow }) {
+	const color = useRowColor(row);
+	const [ax, ay, as, bx, by, bs, a, b] = STAMPS[rowTone(row, STAMPS.length)] as Stamp;
+	const [first, second] = color === undefined ? [a, b] : ["project", "project-2"];
 	return (
-		<span aria-hidden="true" data-op-stamp="">
-			<i style={disc(ax, ay, as, `var(--op-${a})`)} />
-			<i style={disc(bx, by, bs, `var(--op-${b})`)} />
+		<span aria-hidden="true" data-op-stamp="" {...colored(color)}>
+			<i style={disc(ax, ay, as, `var(--op-${first})`)} />
+			<i style={disc(bx, by, bs, `var(--op-${second})`)} />
 			<i style={{ ...disc(ax, ay, as, "none"), overflow: "hidden" }}>
 				<i style={disc(bx - ax, by - ay, bs, "var(--op-lens)")} />
 			</i>

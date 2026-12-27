@@ -91,6 +91,38 @@
 	--ns-tile-2: #8540d6;
 }
 
+/* A project with a colour of its own (`project-color.ts`): a sky of that colour, warmer towards its horizon. */
+:root[data-theme-style="night-shift"][data-theme-style][data-theme-color],
+:root[data-theme-style="night-shift"][data-theme-style] [data-ns-row][data-theme-color] {
+	--ns-1: light-dark(
+		oklch(from var(--project-light) 0.89 min(c, 0.05) calc(h - 12)),
+		oklch(from var(--project-dark) 0.16 min(c, 0.05) calc(h - 12))
+	);
+	--ns-2: light-dark(
+		oklch(from var(--project-light) 0.89 min(c, 0.06) h),
+		oklch(from var(--project-dark) 0.36 min(c, 0.12) h)
+	);
+	--ns-3: light-dark(oklch(from var(--project-light) 0.86 min(c, 0.09) h), oklch(from var(--project-dark) 0.62 c h));
+	--ns-4: light-dark(
+		oklch(from var(--project-light) 0.93 min(c, 0.07) calc(h + 24)),
+		oklch(from var(--project-dark) 0.86 min(c, 0.12) calc(h + 24))
+	);
+	--ns-accent: light-dark(
+		oklch(from var(--project-light) 0.46 c h),
+		oklch(from var(--project-dark) 0.82 min(c, 0.13) h)
+	);
+	--ns-bubble-1: light-dark(
+		oklch(from var(--project-light) 0.94 min(c, 0.03) h),
+		oklch(from var(--project-dark) 0.33 min(c, 0.09) h)
+	);
+	--ns-bubble-2: light-dark(
+		oklch(from var(--project-light) 0.94 min(c, 0.04) calc(h + 20)),
+		oklch(from var(--project-dark) 0.4 min(c, 0.1) calc(h + 20))
+	);
+	--ns-tile-1: oklch(from var(--project-light) 0.46 min(c, 0.13) h);
+	--ns-tile-2: oklch(from var(--project-light) 0.55 min(c, 0.18) h);
+}
+
 :root[data-theme-style="night-shift"][data-theme-style] {
 	--ns-card: light-dark(#ffffff, #111112);
 	--ns-rail: light-dark(#f8f8f9, #000000);

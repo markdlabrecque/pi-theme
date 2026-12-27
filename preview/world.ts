@@ -15,6 +15,7 @@ import {
 	idOf,
 	type SessionId,
 	sessionOf,
+	type ThingId,
 	ThingsList,
 	until,
 	uuidv7,
@@ -23,7 +24,7 @@ import {
 } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
 	callAnswer,
@@ -39,6 +40,8 @@ import {
 	within,
 } from "@earendil-works/pi-roam/v1/testing";
 import type { ConversationView } from "@earendil-works/pi-roam/v1/web";
+import { ProjectColorKind } from "../color-kind.ts";
+import type { ColorChoice } from "../colors.ts";
 import { type StyleValue, ThemeStyle } from "../style.ts";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -60,6 +63,10 @@ export type PreviewWorld = {
 	};
 	/** Saves `style` as the person's preference, as the settings row does. */
 	pick(style: StyleValue): Promise<void>;
+	/** Makes a project named `name` inside `parent`. */
+	project(name: string, parent: WorkspaceId): Promise<WorkspaceId>;
+	/** Gives a project without one its own "Project color", as + New here and a pick do; its id. */
+	color(project: WorkspaceId, color: ColorChoice): Promise<ThingId>;
 	close(): Promise<void>;
 };
 
@@ -108,14 +115,14 @@ export async function previewWorld(options: {
 	};
 	try {
 		const pi = await asServer(async (ctx) => (await ctx.get(Things, {})).pi({}, ctx));
-		const project = async (name: string) => {
+		const project = async (name: string, parent = pi) => {
 			const path = join(folder, name);
 			await mkdir(path);
 			return asServer(async (ctx) => {
 				const made = await makeWorkspace(
 					await ctx.get(Things, {}),
 					Project,
-					{ workspace: pi, name, input: { folder: ids.folder(path) }, by },
+					{ workspace: parent, name, input: { folder: ids.folder(path) }, by },
 					ctx,
 				);
 				return made.workspace;
@@ -213,6 +220,13 @@ export async function previewWorld(options: {
 			pi,
 			projects,
 			sessions,
+			project,
+			color: (workspace, color) =>
+				asServer(async (ctx) => {
+					const things = await ctx.get(Things, {});
+					const made = { workspace, name: "Project color", input: { color }, by };
+					return (await makeThing(things, ProjectColorKind, made, ctx)).thing;
+				}),
 			pick: (style) =>
 				asOwner(async (ctx) => {
 					const mine = await ctx.get(MyPreferences, { key: ThemeStyle.name });
@@ -224,6 +238,21 @@ export async function previewWorld(options: {
 		await close();
 		throw error;
 	}
+}
+
+/** Opens the colours of `project` from its row's menu, as a person does: ⋯ on a desktop, the drawer and its ⋯ on a phone. */
+export async function openColors(browser: OpenedPage["browser"], project: WorkspaceId): Promise<void> {
+	const row = `document.querySelector('[data-coding-row="${project}"]')`;
+	const phone = await browser.evaluate<boolean>("innerWidth < 768");
+	if (phone) await browser.click("[data-coding-rail-open]");
+	await browser.wait(`${row} !== null`);
+	await browser.evaluate(
+		`${row}.closest("[data-coding-item] > *").parentElement.querySelector("[data-coding-more]").click()`,
+	);
+	const item = '[data-coding-action="pi-theme.project-color"]';
+	await browser.wait(`document.querySelector('${item}') !== null`);
+	await browser.evaluate(`document.querySelector('${item}').click()`);
+	await browser.wait(`document.querySelector("[data-project-colors]") !== null`);
 }
 
 /** Whether the conversation answered its last message and rests. */

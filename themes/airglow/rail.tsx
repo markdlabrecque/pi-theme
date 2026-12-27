@@ -1,10 +1,11 @@
 // A project's row in the rail: Pi's own row with a small planet in place of its folder (`rail.css`), in the project's
-// sky, lit while a session in the project runs, folded or open.
+// sky or its own colour, lit while a session in the project runs, folded or open.
 
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import type { RailModel, RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import type { ComponentType } from "react";
-import { rowTone } from "../../project.ts";
+import { rowTone, useRowColor } from "../../project.ts";
+import { colored } from "../../project-color.ts";
 import type { WithBuiltIn } from "../../theme.ts";
 import { SKIES } from "./tones.ts";
 
@@ -18,11 +19,16 @@ export function PlanetRow({ BuiltIn, row, model }: WithBuiltIn<RowProps>) {
 
 /** A project's row: its level is followed while the row shows, as an open one's is. */
 function ProjectRow({ BuiltIn, row, model }: RowProps & { readonly BuiltIn: ComponentType<RowProps> }) {
+	const color = useRowColor(row);
 	const level = model.source.useRowLevel(row.workspace, row.path);
 	const children = level.kind === "ready" ? level.value.children : undefined;
 	const lit = children?.some(({ presence }) => presence.kind === "present" && presence.attention === "working");
 	return (
-		<div data-airglow-lit={lit === true ? "" : undefined} data-airglow-planet={rowTone(row, SKIES)}>
+		<div
+			data-airglow-lit={lit === true ? "" : undefined}
+			data-airglow-planet={color === undefined ? rowTone(row, SKIES) : "own"}
+			{...colored(color)}
+		>
 			<BuiltIn model={model} row={row} />
 		</div>
 	);

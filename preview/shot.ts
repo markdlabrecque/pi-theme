@@ -3,12 +3,13 @@
 import { mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import type { SessionId, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import type { SessionId, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import { DESKTOP, PHONE, targetPath } from "@earendil-works/pi-roam/v1/testing";
+import { choiceOf } from "../colors.ts";
 import type { StyleValue } from "../style.ts";
 import { THEME_ABOUTS } from "../themes/about.ts";
-import { type PreviewWorld, previewWorld } from "./world.ts";
+import { openColors, type PreviewWorld, previewWorld } from "./world.ts";
 
 /** The "+" menu's Changes: a menu's item on a desktop, a sheet's row on a phone. */
 const CHANGES = `[...document.querySelectorAll('[role="menuitem"], [data-coding-add-item]')].find((item) => item.textContent.trim() === "Changes")`;
@@ -19,6 +20,7 @@ const { values } = parseArgs({
 		scheme: { type: "string", default: "dark,light" },
 		size: { type: "string", default: "desktop,phone" },
 		screen: { type: "string", default: "main,pane,done,running,start,home,settings" },
+		color: { type: "string", default: "" },
 		out: { type: "string" },
 		eval: { type: "string", multiple: true, default: [] },
 		serve: { type: "boolean", default: false },
@@ -38,12 +40,17 @@ const world = await previewWorld({ files: Object.fromEntries(others) });
 try {
 	await world.pick(style);
 	const { browser } = world.page;
+	// `--color teal,orange`: the projects' own colours, in the order they were made.
+	const names = values.color.split(",").filter((name) => name !== "");
+	const colors = new Map<WorkspaceId, ThingId>();
+	for (const [index, project] of Object.values(world.projects).entries())
+		if (names[index] !== undefined) colors.set(project, await world.color(project, choiceOf(names[index])));
 	for (const size of values.size.split(",")) {
 		await browser.size(size === "phone" ? PHONE : { ...DESKTOP, width: 1440 });
 		for (const scheme of values.scheme.split(",")) {
 			await browser.colorScheme(scheme === "light" ? "light" : "dark");
 			for (const screen of values.screen.split(",")) {
-				await show(world, screen);
+				await show(world, screen, colors.get(world.projects.tidewatch));
 				for (const expression of values.eval)
 					console.log(JSON.stringify(await browser.evaluate(expression), null, 2));
 				const file = join(out, `${screen}-${size}-${scheme}.png`);
@@ -65,7 +72,7 @@ try {
 }
 
 /** Opens `screen` and waits until it shows and its fonts are in. */
-async function show({ page, pi, projects, sessions }: PreviewWorld, screen: string): Promise<void> {
+async function show({ page, pi, projects, sessions }: PreviewWorld, screen: string, color?: ThingId): Promise<void> {
 	const { tidewatch, notes, nix } = projects;
 	// A session's workspace has its id.
 	const session = (project: WorkspaceId, id: SessionId) => place([pi, project, id as string as WorkspaceId]);
@@ -86,6 +93,15 @@ async function show({ page, pi, projects, sessions }: PreviewWorld, screen: stri
 				return [place([pi, tidewatch]), "main, [data-composer]"];
 			case "start":
 				return [`${place([pi])}?app=${CodingApp}`, "[data-composer]"];
+			// The sheet a project's menu opens, and the Settings of its "Project color" (with `--color`).
+			case "color":
+				return [place([pi, tidewatch]), "main, [data-composer]"];
+			case "color-settings":
+				if (color === undefined) throw new Error("color-settings needs --color");
+				return [
+					`${targetPath([pi, tidewatch], { kind: "thing", workspace: tidewatch, thing: color })}/settings`,
+					"[data-project-colors]",
+				];
 			case "home":
 				return ["/", "main"];
 			case "settings":
@@ -106,6 +122,7 @@ async function show({ page, pi, projects, sessions }: PreviewWorld, screen: stri
 		await page.browser.wait(`${CHANGES} !== undefined`);
 		await page.browser.evaluate(`${CHANGES}.click()`);
 	}
+	if (screen === "color") await openColors(page.browser, tidewatch);
 	await page.browser.evaluate("document.fonts.ready.then(() => true)");
 	// A picture for the eye: a moment for what fades or slides in.
 	await new Promise((resolve) => setTimeout(resolve, 1200));

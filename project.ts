@@ -1,6 +1,8 @@
 // How a theme colours per project. A theme says how many looks it has (`ThemeModule.tones`); a project gets one of them
 // by its id, the same on every page and device. The project shown is on `<html>` (`data-theme-tone="2"`); a rail row's
-// is `rowTone(row, tones)`, for the theme's own row to put on its element. Two projects may share a look.
+// is `rowTone(row, tones)`, for the theme's own row to put on its element. Two projects may share a look. A project with
+// a colour of its own (`project-color.ts`) has that in place of the look: `<html data-theme-color="teal">`, and
+// `useRowColor(row)` for a row.
 
 import { PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
@@ -8,6 +10,8 @@ import { useWorkspace } from "@earendil-works/pi-roam/v1/web";
 import type { RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { useRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { useLayoutEffect } from "react";
+import type { ProjectColor } from "./colors.ts";
+import { COLOR_ATTRIBUTE, colorProperties, useProjectColor } from "./project-color.ts";
 import { toneOf } from "./tone.ts";
 
 export { toneOf };
@@ -26,6 +30,11 @@ export function rowTone(row: RailRow, tones: number): number {
 	return toneOf(projectOfRow(row), tones);
 }
 
+/** The colour of the project a rail row belongs to; none without one. */
+export function useRowColor(row: RailRow): ProjectColor | undefined {
+	return useProjectColor(projectOfRow(row));
+}
+
 /** The project the page shows: the place, or the one its session is in; `undefined` on Home, Pi's own page and while unknown. */
 export function useShownProject(): WorkspaceId | undefined {
 	const route = useRoute();
@@ -38,16 +47,22 @@ export function useShownProject(): WorkspaceId | undefined {
 	return path.length > 2 ? path.at(-2) : undefined;
 }
 
-/** Keeps the shown project's look on `<html>` while the caller is mounted; nothing for a theme with none (0). */
-export function useToneOnRoot(tones: number): void {
-	const project = useShownProject();
-	const tone = tones === 0 || project === undefined ? undefined : toneOf(project, tones);
+/** Keeps `project`'s colour on `<html>` while mounted, else its look among `tones`. Draws nothing. */
+export function ProjectOnRoot({ project, tones }: { readonly project: WorkspaceId; readonly tones: number }): null {
+	const color = useProjectColor(project);
+	const tone = toneOf(project, tones);
 	useLayoutEffect(() => {
-		if (tone === undefined) return;
 		const root = document.documentElement;
-		root.setAttribute(TONE_ATTRIBUTE, String(tone));
-		return () => root.removeAttribute(TONE_ATTRIBUTE);
-	}, [tone]);
+		const [name, value] = color === undefined ? [TONE_ATTRIBUTE, String(tone)] : [COLOR_ATTRIBUTE, color];
+		const properties = Object.entries(colorProperties(color));
+		root.setAttribute(name, value);
+		for (const [property, hex] of properties) root.style.setProperty(property, hex);
+		return () => {
+			root.removeAttribute(name);
+			for (const [property] of properties) root.style.removeProperty(property);
+		};
+	}, [color, tone]);
+	return null;
 }
 
 /** What the shown place's hold reads. */

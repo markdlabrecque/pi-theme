@@ -144,6 +144,12 @@
 		pointer-events: none;
 	}
 
+	/* A project with a colour of its own is printed in it and in a tint of it. */
+	[data-op-stamp][data-theme-color] {
+		--op-project: light-dark(var(--project-light), var(--project-dark));
+		--op-project-2: color-mix(in oklab, var(--op-project) 50%, var(--op-paper));
+	}
+
 	[data-op-stamp] i {
 		position: absolute;
 		border-radius: 50%;

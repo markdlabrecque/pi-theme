@@ -1,7 +1,8 @@
-// What the theme in effect mounts for the page's life: the shown project's look on `<html>`, and its own hold.
+// What the theme in effect mounts for the page's life: the shown project's colour or look on
+// `<html>`, and its own hold.
 
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import { useToneOnRoot } from "./project.ts";
+import { ProjectOnRoot, useShownProject } from "./project.ts";
 import { ThemeStyle } from "./style.ts";
 import type { ThemeModule } from "./theme.ts";
 import { THEMES } from "./themes/index.ts";
@@ -15,7 +16,12 @@ export function ThemeHold() {
 
 /** The hold of a theme in effect. */
 function ActiveThemeHold({ theme }: { readonly theme: ThemeModule }) {
-	useToneOnRoot(theme.tones ?? 0);
-	const { Hold } = theme;
-	return Hold === undefined ? null : <Hold />;
+	const project = useShownProject();
+	const { Hold, tones = 0 } = theme;
+	return (
+		<>
+			{project === undefined || tones === 0 ? null : <ProjectOnRoot project={project} tones={tones} />}
+			{Hold === undefined ? null : <Hold />}
+		</>
+	);
 }

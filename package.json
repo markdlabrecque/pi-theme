@@ -1,6 +1,6 @@
 {
 	"name": "pi-theme",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Themes for Pi Roam (Airglow, Overprint, Night Shift), each light and dark, chosen in your settings.",
 	"keywords": [
 		"pi-roam-plugin"
