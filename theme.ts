@@ -2,7 +2,7 @@
 // adds to registries. All of it is in effect only while the theme is the person's style; under Pi's own look, or for a
 // token no theme names, the page draws exactly what it drew without this plugin (`active.ts`).
 
-import type { Registry } from "@earendil-works/pi-roam/v1";
+import type { Registry, Translation } from "@earendil-works/pi-roam/v1";
 import type { ComponentToken } from "@earendil-works/pi-roam/v1/web/kit";
 import type { ComponentType } from "react";
 import type { ThemeAbout } from "./about.ts";
@@ -55,6 +55,8 @@ export type ThemeModule = {
 	readonly components?: readonly ThemedComponent[];
 	/** What it adds to registries. Never a registry whose entries are keyed by what Pi's own plugins contribute already. */
 	readonly entries?: readonly ThemeEntries[];
+	/** Its own texts in every language: `catalog.translations` of each catalog it makes. */
+	readonly translations?: readonly Translation[];
 	/** Mounted once for the page's life while the theme is in effect: live data for its CSS, set on `<html>`. */
 	readonly Hold?: ComponentType;
 };

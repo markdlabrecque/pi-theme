@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules go by the part of the page they dress, not by weight. */
 /* A session's area: the conversation on the bare sky under its title (`tab.tsx`), every other pane a sheet that rises
  * in front of the horizon below the window's title row, its shown tab on a small horizon of its own. On a phone the
  * tabs are pills. */

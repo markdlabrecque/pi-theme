@@ -12,7 +12,11 @@ import { StylePicker } from "./switcher.tsx";
 import { THEMES } from "./themes/index.ts";
 
 export default defineFacet((host, self) => {
-	self.contribute(Translations, messages.translations);
+	// One contribution a facet: the switcher's texts and every theme's.
+	self.contribute(Translations, [
+		...messages.translations,
+		...THEMES.flatMap(({ translations = [] }) => translations),
+	]);
 	preferenceView(self, {
 		preference: ThemeStyle,
 		title: messages.message("style"),

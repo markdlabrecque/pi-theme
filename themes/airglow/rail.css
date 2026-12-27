@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules go by the part of the page they dress, not by weight. */
 /* The rail on the sky: no edge between it and the conversation, a planet per project (`rail.tsx`), the shown session in
  * its project's light. The same on a phone, in a drawer of its own ground. */
 :root[data-theme-style="airglow"][data-theme-style] {

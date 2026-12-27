@@ -25,7 +25,7 @@ Your folder is yours alone: add any files you like. Three names in it are fixed,
    `npm run shot` (below).
 3. Don't run `npm install`, and don't commit. `switcher` commits.
 4. No request leaves the page: no web fonts, images or scripts by URL. Use the fonts Pi ships, system fonts, inline SVG
-   in JSX, or `data:` images in CSS.
+   in JSX, or an image file in your folder: `url("./halftone.svg")` in CSS. The bundler refuses `data:` URLs in CSS.
 5. Pi default must stay exactly as it is. Every CSS rule hangs on your theme's attribute; every component goes through
    `components` or `entries`. Do nothing at a module's top level but define things.
 6. Never fake data. A mockup element that needs data or an extension point Pi doesn't have gets an honest approximation
@@ -103,6 +103,9 @@ Any registry that takes a list works: `CodingRailSections`, `SessionParts`, `Com
 `part` with `pi-theme.<theme>-`. Avoid a key Pi's own plugins already fill (`ToolCards` for `bash`, `CodingRailRows` for
 sessions): every page would report a conflict.
 
+A theme with texts of its own makes a catalog (`themePlugin.messages({ … }, "<theme>")`) and names its `translations` in
+its module, or every language but English is lost.
+
 `Hold` is a component mounted once for the page's life while your theme is on. Use it to follow live data and put it on
 `<html>` as `data-pi-theme-…` for your CSS. Clean it up on unmount.
 
@@ -122,7 +125,8 @@ one.
 ```sh
 npx tsc -p .                                    # types, all themes; only errors in your folder are yours
 npx biome check --write themes/<id>             # format and lint, your folder only
-npm test                                        # the switcher's own tests
+npm test                                        # the switcher's tests, and that no theme leaves anything behind
+npm run leaks -- --style <id>                   # the old code is let go of when the plugin is applied again
 ```
 
 ## See it

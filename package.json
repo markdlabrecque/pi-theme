@@ -21,6 +21,7 @@
 	"scripts": {
 		"format": "biome check --write .",
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"leaks": "CHROMIUM_BIN=\"${CHROMIUM_BIN:-$(command -v chromium || command -v google-chrome)}\" node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register preview/leaks.ts",
 		"shot": "CHROMIUM_BIN=\"${CHROMIUM_BIN:-$(command -v chromium || command -v google-chrome)}\" node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register preview/shot.ts",
 		"test": "CHROMIUM_BIN=\"${CHROMIUM_BIN:-$(command -v chromium || command -v google-chrome)}\" node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=240000 \"test/*.test.ts\""
 	},

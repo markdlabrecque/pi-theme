@@ -14,6 +14,7 @@ import { ScreenTitle, Tab } from "./session-tab.tsx";
 import { Share } from "./share.tsx";
 import { Skyline } from "./skyline.tsx";
 import { FollowRequests } from "./waiting.ts";
+import { words } from "./words.ts";
 import { TranscriptWithStrips } from "./work-strip.tsx";
 
 /** The theme. */
@@ -34,5 +35,6 @@ export const nightShiftTheme: ThemeModule = {
 			{ slot: "header", part: "pi-theme.night-shift-skyline", order: 100, component: Skyline },
 		]),
 	],
+	translations: words.translations,
 	Hold: FollowRequests,
 };

@@ -64,7 +64,7 @@ export type PreviewWorld = {
 };
 
 /** This plugin's files alone, `files` written over them, in a folder of its own: its own holds Pi Roam in `node_modules`. */
-async function pluginCopy(files: Readonly<Record<string, string>>): Promise<string> {
+export async function pluginCopy(files: Readonly<Record<string, string>>): Promise<string> {
 	const copy = await realpath(await mkdtemp(join(tmpdir(), "pi-theme-")));
 	await cp(ROOT, copy, {
 		recursive: true,

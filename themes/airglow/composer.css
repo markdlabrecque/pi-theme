@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules go by the part of the page they dress, not by weight. */
 /* The composer: a raised sheet in front of the horizon. Focus lights its rim with the sky, Send is warm as what people
  * say, Stop is cool. */
 :root[data-theme-style="airglow"][data-theme-style] {

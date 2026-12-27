@@ -8,6 +8,7 @@ import { overprint } from "./about.ts";
 import { composer } from "./composer.tsx";
 import { transcript } from "./cover.tsx";
 import { Discs } from "./marks.tsx";
+import { messages } from "./messages.ts";
 import { railRow } from "./rail.tsx";
 import { STAMPS } from "./stamps.ts";
 import "./overprint.css";
@@ -21,4 +22,5 @@ export const overprintTheme: ThemeModule = {
 	about: overprint,
 	tones: STAMPS.length,
 	components: [railRow, transcript, composer, themed(WorkingMark, Discs)],
+	translations: messages.translations,
 };
