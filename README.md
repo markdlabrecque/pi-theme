@@ -18,7 +18,7 @@ projects can share one.
 ## Install
 
 ```sh
-pi-roam plugin install <this folder>
+pi-roam plugin install git:github.com/markdlabrecque/pi-theme
 ```
 
 ## Develop
