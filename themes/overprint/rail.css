@@ -279,7 +279,7 @@
 		pointer-events: none;
 	}
 
-	[data-op-row]:has(> * [data-active]) > :first-child {
+	[data-op-row] > :first-child:has([data-active]) {
 		background: transparent;
 	}
 

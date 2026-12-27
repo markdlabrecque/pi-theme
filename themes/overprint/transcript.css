@@ -96,15 +96,15 @@
 	}
 
 	/* While the cover says the session's name, the bar says only where it is. Both stay for a screen reader. */
-	[data-title-bar-title]:has([data-coding-title="session"]) > :has(> h1) {
+	[data-title-bar-title] > :has(> h1 [data-coding-title="session"]) {
 		transition:
 			opacity 0.2s,
 			transform 0.2s;
 	}
 
 	&[data-pi-theme-op-cover]
-		[data-title-bar-title]:has([data-title-bar-subtitle]):has([data-coding-title="session"])
-		> :has(> h1) {
+		[data-title-bar-title]
+		> :has(> h1 [data-coding-title="session"]):has(~ [data-title-bar-subtitle]) {
 		opacity: 0;
 		transform: translateY(5px);
 	}

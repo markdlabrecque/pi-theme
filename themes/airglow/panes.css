@@ -149,36 +149,40 @@
 		grid-template: 1fr auto auto 1fr / auto minmax(0, 1fr);
 		gap: 0 8px;
 
-		& > :has([data-coding-title-mark]) {
-			display: inline-flex;
-			grid-area: 2 / 1 / 4 / 2;
-			align-self: center;
-			block-size: 20px;
-			inline-size: auto;
-			margin: 0;
-		}
-
-		& > :has(> h1) {
-			grid-area: 2 / 2;
-			block-size: 20px;
-			line-height: 20px;
-
-			&::before {
-				content: none;
-			}
-
-			& > h1 {
-				font-size: 15px;
-				line-height: 20px;
-			}
-		}
-
 		& > [data-title-bar-subtitle] {
 			grid-area: 3 / 2;
 			max-inline-size: 100%;
 			color: var(--airglow-text-3);
 			font-size: 12px;
 			line-height: 16px;
+		}
+	}
+
+	/* The parts beside that project. Each looks for it itself, never from the title above it: `x:has(y) > :has(z)` makes
+	 * Chromium restyle the whole page at each typed letter. */
+	[data-standalone-phone-bar]
+		[data-title-bar-title]
+		> :has([data-coding-title-mark]):has(~ [data-title-bar-subtitle]) {
+		display: inline-flex;
+		grid-area: 2 / 1 / 4 / 2;
+		align-self: center;
+		block-size: 20px;
+		inline-size: auto;
+		margin: 0;
+	}
+
+	[data-standalone-phone-bar] [data-title-bar-title] > :has(> h1):has(~ [data-title-bar-subtitle]) {
+		grid-area: 2 / 2;
+		block-size: 20px;
+		line-height: 20px;
+
+		&::before {
+			content: none;
+		}
+
+		& > h1 {
+			font-size: 15px;
+			line-height: 20px;
 		}
 	}
 

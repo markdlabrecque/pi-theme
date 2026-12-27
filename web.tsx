@@ -6,12 +6,14 @@ import { pageHold, thingPage } from "@earendil-works/pi-roam/v1/web";
 import { messages as chromeMessages } from "@earendil-works/pi-roam/v1/web/chrome";
 import { CodingRailActions, CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
+import { useLayoutEffect } from "react";
 import { contributeActiveTheme } from "./active.ts";
 import { ProjectColorKind } from "./color-kind.ts";
 import { ColorSettings, colorSheet, DotsIcon } from "./color-picker.tsx";
 import { RailTints } from "./color-rail.tsx";
 import { ThemeHold } from "./hold.tsx";
 import { messages } from "./messages.ts";
+import { followPiRules } from "./pi-rules.ts";
 import { themePlugin } from "./plugin.ts";
 import { COLOR } from "./project-color.ts";
 import { ThemeStyle } from "./style.ts";
@@ -42,11 +44,12 @@ export default defineFacet((host, self) => {
 		hiddenLine: messages.message("projectColorHidden"),
 	});
 	const sheet = colorSheet();
-	// One hold a facet: the theme's and the sheet's.
+	// One hold a facet: the theme's, the sheet's and Pi's rules', which hold under Pi's own look too.
 	pageHold(self, () => (
 		<>
 			<ThemeHold />
 			<sheet.Hold />
+			<PiRules />
 		</>
 	));
 	self.contribute(CodingRailActions, [sheet.action]);
@@ -55,3 +58,8 @@ export default defineFacet((host, self) => {
 		{ slot: "header", part: themePlugin.id("project-colors"), order: 99, component: RailTints },
 	]);
 });
+
+function PiRules() {
+	useLayoutEffect(followPiRules, []);
+	return null;
+}

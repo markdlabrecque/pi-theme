@@ -1,3 +1,10 @@
+## [0.2.1]
+
+### Fixed
+
+- Typing no longer lags. Airglow's selection colour, six of the themes' rules and four of Pi's own made the browser
+  restyle the whole page at each letter.
+
 ## [0.2.0]
 
 ### Added

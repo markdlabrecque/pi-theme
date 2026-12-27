@@ -54,6 +54,10 @@ brand's tokens and the built-in plugins' modules, whose stylesheets may load aft
   `[data-transcript-user]`, `[data-transcript-answer]`, `[data-composer-field]`, `[data-pane-tabs]`. Print the ones on a
   screen with `--eval` (below). Built-in class names contain a hash that changes with a release. If nothing else reaches
   an element, use `[class*="side-navigation-module_link"]`, and say so in your report.
+- **Never `x:has(y) > *`,** nor any rule with `:has()` on an element above a last part without a tag, class or
+  attribute, such as `> :first-child` or `> :has(h1)`. In Chromium one such rule restyles the whole page at each typed
+  letter, also while its theme is off. Ask on the styled element itself: `x > :has(~ y)`. The same goes for
+  `::selection` on every element: set it on the root, `&::selection`. `test/restyle.test.ts` finds both.
 - `.module.css` files work for your own components (`import styles from "./x.module.css"`).
 - The page's CSP blocks `<style>` elements and `style="…"` in markup strings. React's `style` prop works.
 

@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "pi-theme",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"title": "Themes",
 	"description": "Themes for Pi Roam (Airglow, Overprint, Night Shift), each light and dark, chosen in your settings.",
 	"icon": "auto_awesome",

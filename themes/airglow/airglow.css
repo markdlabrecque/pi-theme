@@ -157,7 +157,9 @@
 		--semantic-dimension-radius-small: 5px;
 	}
 
-	::selection {
+	/* On the root alone, from where every element takes it. A rule for every element (`::selection` without the `&`) makes
+	 * each restyle of the page, one per typed letter, three times slower. */
+	&::selection {
 		background: light-dark(rgb(37 128 220 / 0.24), rgb(98 173 248 / 0.35));
 	}
 

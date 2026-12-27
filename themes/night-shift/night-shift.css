@@ -510,7 +510,7 @@
 	}
 
 	/* The sky's line under the tab in use, on the band's own hairline: the scroller around the tabs makes room for it. */
-	& [data-pane-group]:not(:has([data-pane-tab="transcript"])) :has(> [role="tablist"]) {
+	& [data-pane-tabs] :has(> [role="tablist"]):not(:has([data-pane-tab="transcript"])) {
 		margin-block-end: -0.4375rem;
 		padding-block-end: 0.4375rem;
 	}
@@ -549,7 +549,7 @@
 		gap: 0 0.5rem;
 	}
 
-	& [data-standalone-phone-bar] [data-title-bar-title] > :first-child:not(:has(h1)) > * {
+	& [data-standalone-phone-bar] [data-title-bar-title] > :first-child > :not(h1) {
 		grid-row: 1 / 3;
 		align-self: center;
 	}
